@@ -1,0 +1,27 @@
+title: Process Executed from Temporary or Shared Memory Directory
+id: f40a9b05-d3ec-459b-a878-f949b6901f41
+status: test
+description: Detects binaries executed directly from /tmp, /var/tmp, or /dev/shm inside Linux hosts or containers.
+references:
+    - https://attack.mitre.org/tactics/TA0002/
+    - https://attack.mitre.org/tactics/TA0005/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.execution
+    - attack.defense_evasion
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection:
+        Image|startswith:
+            - '/tmp/'
+            - '/var/tmp/'
+            - '/dev/shm/'
+    filter_go_build:
+        Image|contains: '/go-build'
+    condition: selection and not filter_go_build
+falsepositives:
+    - Compiler toolchains or self-extracting installers using /tmp
+level: medium

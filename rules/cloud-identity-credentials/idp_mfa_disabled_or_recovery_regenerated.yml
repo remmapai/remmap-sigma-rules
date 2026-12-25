@@ -1,0 +1,25 @@
+title: Identity Provider MFA Disabled or Virtual MFA Device Deleted
+id: 05c48bd5-1ead-4d24-9744-6245efd48078
+status: test
+description: Detects IAM or identity provider audit events deactivating or deleting MFA devices.
+references:
+    - https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html
+    - https://attack.mitre.org/tactics/TA0005/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.defense_evasion
+    - attack.persistence
+logsource:
+    product: aws
+    service: cloudtrail
+detection:
+    selection:
+        eventSource: 'iam.amazonaws.com'
+        eventName:
+            - 'DeactivateMFADevice'
+            - 'DeleteVirtualMFADevice'
+    condition: selection
+falsepositives:
+    - Helpdesk-assisted hardware token replacement
+level: high

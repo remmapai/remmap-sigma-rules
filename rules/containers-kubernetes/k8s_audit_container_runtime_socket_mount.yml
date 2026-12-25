@@ -1,0 +1,26 @@
+title: Kubernetes Pod Mounting Container Runtime Socket
+id: c3336a48-cb23-4caf-8f7f-f8aa075eae21
+status: test
+description: Detects pods mounting docker.sock, containerd.sock, or crio.sock via hostPath.
+references:
+    - https://kubernetes.io/docs/concepts/security/pod-security-standards/
+    - https://attack.mitre.org/tactics/TA0004/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.privilege_escalation
+logsource:
+    product: kubernetes
+    service: audit
+detection:
+    selection:
+        verb: 'create'
+        objectRef.resource: 'pods'
+        requestObject.spec.volumes.hostPath.path|contains:
+            - '/var/run/docker.sock'
+            - '/run/containerd/containerd.sock'
+            - '/var/run/crio/crio.sock'
+    condition: selection
+falsepositives:
+    - Legacy CI runners or runtime security agents requiring socket access
+level: critical

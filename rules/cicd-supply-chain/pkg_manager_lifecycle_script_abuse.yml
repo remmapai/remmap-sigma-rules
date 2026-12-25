@@ -1,0 +1,40 @@
+title: Package Manager Lifecycle Script Spawning Shell or Reading Credentials
+id: 81bdc5eb-e403-49c9-90e0-ee1f04a5305e
+status: test
+description: Detects npm, pip, or cargo install hooks spawning interactive shells or reading SSH/AWS credential files.
+references:
+    - https://owasp.org/www-project-top-10-ci-cd-security-risks/
+    - https://attack.mitre.org/tactics/TA0002/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.execution
+    - attack.credential_access
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_parent:
+        ParentImage|endswith:
+            - '/npm'
+            - '/pnpm'
+            - '/yarn'
+            - '/pip'
+            - '/pip3'
+            - '/cargo'
+    selection_suspicious:
+        CommandLine|contains:
+            - '/.ssh/'
+            - '/.aws/'
+            - '/.npmrc'
+            - 'curl '
+            - 'wget '
+            - 'nc '
+    filter_registry_fetch:
+        CommandLine|contains:
+            - 'registry.npmjs.org'
+            - 'pypi.org'
+    condition: selection_parent and selection_suspicious and not filter_registry_fetch
+falsepositives:
+    - Native addon build scripts fetching prebuilt binaries from GitHub
+level: high

@@ -1,0 +1,36 @@
+title: CI Runner Exfiltrating Pipeline or OIDC Token Variables
+id: 857a3c94-0b0e-49ba-9c0c-2b2ce6fbfd4e
+status: test
+description: Detects CI build steps transmitting GITHUB_TOKEN, ACTIONS_RUNTIME_TOKEN, or OIDC tokens over outbound network utilities.
+references:
+    - https://owasp.org/www-project-top-10-ci-cd-security-risks/
+    - https://attack.mitre.org/tactics/TA0010/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.credential_access
+    - attack.exfiltration
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_net:
+        Image|endswith:
+            - '/curl'
+            - '/wget'
+            - '/python3'
+            - '/node'
+    selection_tokens:
+        CommandLine|contains:
+            - 'GITHUB_TOKEN'
+            - 'ACTIONS_RUNTIME_TOKEN'
+            - 'ACTIONS_ID_TOKEN_REQUEST_TOKEN'
+            - 'CI_JOB_TOKEN'
+    filter_github_api:
+        CommandLine|contains:
+            - 'https://api.github.com/'
+            - 'https://uploads.github.com/'
+    condition: selection_net and selection_tokens and not filter_github_api
+falsepositives:
+    - Custom internal release tools calling private artifact APIs
+level: critical

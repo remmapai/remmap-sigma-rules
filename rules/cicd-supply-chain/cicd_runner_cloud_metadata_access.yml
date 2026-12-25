@@ -1,0 +1,31 @@
+title: CI Runner Querying Cloud Instance Metadata Service
+id: 395e7310-b47d-442c-92c9-50f2fe6267f1
+status: test
+description: Detects CI build jobs querying cloud metadata endpoints to steal runner IAM credentials.
+references:
+    - https://owasp.org/www-project-top-10-ci-cd-security-risks/
+    - https://attack.mitre.org/tactics/TA0006/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.credential_access
+logsource:
+    category: network_connection
+    product: linux
+detection:
+    selection_runner:
+        ParentCommandLine|contains:
+            - 'Runner.Worker'
+            - 'gitlab-runner'
+            - 'jenkins'
+    selection_imds:
+        DestinationIp:
+            - '169.254.169.254'
+            - '169.254.170.2'
+    selection_imds_host:
+        DestinationHostname|contains:
+            - 'metadata.google.internal'
+    condition: selection_runner and (selection_imds or selection_imds_host)
+falsepositives:
+    - Self-hosted runners using instance roles for authorized deployments
+level: high

@@ -1,0 +1,47 @@
+title: AI Agent or MCP Server Spawning Shell or Remote Script Execution
+id: 904cb47d-08a3-4f5d-9116-4e296f5b02a6
+status: test
+description: Detects AI IDE or MCP server processes spawning an interactive shell or piping remote downloads directly to a shell.
+references:
+    - https://genai.owasp.org/llmrisk/llm06-excessive-agency/
+    - https://attack.mitre.org/tactics/TA0002/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.execution
+    - attack.initial_access
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_parent:
+        ParentImage|endswith:
+            - '/node'
+            - '/python3'
+            - '/uv'
+            - '/cursor'
+            - '/claude'
+        ParentCommandLine|contains:
+            - 'mcp'
+            - 'modelcontextprotocol'
+            - 'agent'
+    selection_shell:
+        Image|endswith:
+            - '/sh'
+            - '/bash'
+            - '/zsh'
+            - '/dash'
+        CommandLine|contains:
+            - 'curl '
+            - 'wget '
+            - '| sh'
+            - '| bash'
+            - '-i'
+    filter_legit_healthcheck:
+        CommandLine|contains:
+            - 'localhost'
+            - '127.0.0.1'
+    condition: selection_parent and selection_shell and not filter_legit_healthcheck
+falsepositives:
+    - Developer-approved MCP tools that wrap local shell automation
+level: high

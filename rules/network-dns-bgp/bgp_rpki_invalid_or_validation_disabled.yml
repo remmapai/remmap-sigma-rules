@@ -1,0 +1,26 @@
+title: BGP RPKI Invalid Route or RPKI Validation Disabled
+id: 68d3cb73-25a6-4b08-8f98-ceb858328c94
+status: test
+description: Detects router syslog messages reporting RPKI Invalid prefixes or removal of RPKI route origin validation.
+references:
+    - https://datatracker.ietf.org/doc/html/rfc6811
+    - https://attack.mitre.org/tactics/TA0040/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.impact
+    - attack.defense_evasion
+logsource:
+    category: firewall
+detection:
+    selection:
+        message|contains:
+            - 'RPKI state Invalid'
+            - 'rpki validation-state invalid'
+            - 'no bgp rpki'
+            - 'no rpki'
+            - 'RPKI cache disconnected'
+    condition: selection
+falsepositives:
+    - Upstream ASN ROA misconfiguration during prefix migration
+level: high

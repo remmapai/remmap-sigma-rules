@@ -1,0 +1,25 @@
+title: OSPF Authentication Disabled or Rogue Neighbor Adjacency
+id: 08e2f143-d2c0-4672-a4bc-f31da9854540
+status: test
+description: Detects router syslog alerts for OSPF authentication mismatches, disabled authentication, or unexpected neighbor states.
+references:
+    - https://datatracker.ietf.org/doc/html/rfc2328
+    - https://attack.mitre.org/tactics/TA0008/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.lateral_movement
+    - attack.impact
+logsource:
+    category: firewall
+detection:
+    selection:
+        message|contains:
+            - 'OSPF-4-ERRRCV'
+            - 'OSPF authentication failure'
+            - 'no ip ospf authentication'
+            - 'Mismatch Authentication Type'
+    condition: selection
+falsepositives:
+    - Router interface reprovisioning during scheduled maintenance
+level: high

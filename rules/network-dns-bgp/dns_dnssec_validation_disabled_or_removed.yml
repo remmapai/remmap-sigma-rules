@@ -1,0 +1,26 @@
+title: DNSSEC Validation Disabled or DS/DNSKEY Record Removed
+id: 83e23e0a-d16e-4d39-8af0-30dd314c052c
+status: test
+description: Detects DNS server audit logs showing DNSSEC validation disabled or DS/DNSKEY records deleted.
+references:
+    - https://datatracker.ietf.org/doc/html/rfc4033
+    - https://attack.mitre.org/tactics/TA0005/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.defense_evasion
+    - attack.impact
+logsource:
+    category: dns
+detection:
+    selection:
+        message|contains:
+            - 'dnssec-validation no'
+            - 'dnssec-enable no'
+            - 'DELETE DS'
+            - 'DELETE DNSKEY'
+            - 'validation disabled'
+    condition: selection
+falsepositives:
+    - Planned DNSSEC key rollover or registrar migration
+level: high

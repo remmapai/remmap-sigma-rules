@@ -1,0 +1,32 @@
+title: Container Escape Attempt via Namespace or Chroot Utilities
+id: 1fea4e17-b316-4280-b2f4-ab5d1867b30d
+status: test
+description: Detects nsenter, unshare, or chroot targeting /proc/1/root or host mount namespaces.
+references:
+    - https://attack.mitre.org/tactics/TA0004/
+    - https://kubernetes.io/docs/concepts/security/pod-security-standards/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.privilege_escalation
+    - attack.defense_evasion
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_tools:
+        Image|endswith:
+            - '/nsenter'
+            - '/unshare'
+            - '/chroot'
+    selection_target:
+        CommandLine|contains:
+            - '--target 1'
+            - '-t 1'
+            - '/proc/1/ns'
+            - '/proc/1/root'
+            - '--mount'
+    condition: selection_tools and selection_target
+falsepositives:
+    - Authorized node debugging sessions by cluster administrators
+level: critical

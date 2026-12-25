@@ -1,0 +1,26 @@
+title: GitHub Workflow Modified with Dangerous pull_request_target Checkout
+id: b681acad-02fb-4759-828b-94023736205d
+status: test
+description: Detects workflow files modified to combine pull_request_target with untrusted PR head checkout.
+references:
+    - https://securitylab.github.com/resources/github-actions-preventing-pwn-requests/
+    - https://attack.mitre.org/tactics/TA0002/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.execution
+    - attack.privilege_escalation
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_workflow:
+        CommandLine|contains: '.github/workflows/'
+    selection_risky:
+        CommandLine|contains|all:
+            - 'pull_request_target'
+            - 'github.event.pull_request.head'
+    condition: selection_workflow and selection_risky
+falsepositives:
+    - Security audit tools inspecting workflow files on disk
+level: high

@@ -1,0 +1,28 @@
+title: Kubernetes Pod Created with Host Network, PID, or IPC Namespace
+id: db9daae3-3c03-4ee2-8ecd-9fb6865b4bd9
+status: test
+description: Detects pods requesting hostNetwork, hostPID, or hostIPC access outside kube-system.
+references:
+    - https://kubernetes.io/docs/concepts/security/pod-security-standards/
+    - https://attack.mitre.org/tactics/TA0004/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.privilege_escalation
+logsource:
+    product: kubernetes
+    service: audit
+detection:
+    selection_base:
+        verb: 'create'
+        objectRef.resource: 'pods'
+    selection_host_ns:
+        - requestObject.spec.hostNetwork: true
+        - requestObject.spec.hostPID: true
+        - requestObject.spec.hostIPC: true
+    filter_system:
+        objectRef.namespace: 'kube-system'
+    condition: selection_base and selection_host_ns and not filter_system
+falsepositives:
+    - Node-level monitoring or ingress DaemonSets
+level: high

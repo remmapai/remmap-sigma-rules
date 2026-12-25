@@ -1,0 +1,33 @@
+title: Persistence Mechanism Created by AI Agent Subprocess
+id: 38e2e171-7a30-4152-9b57-95e1e7b20486
+status: test
+description: Detects AI agent subprocesses modifying crontab, LaunchAgents, systemd units, or shell startup profiles.
+references:
+    - https://genai.owasp.org/llmrisk/llm06-excessive-agency/
+    - https://attack.mitre.org/tactics/TA0003/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.persistence
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_parent:
+        ParentCommandLine|contains:
+            - 'mcp'
+            - 'claude'
+            - 'cursor'
+            - 'agent'
+    selection_persist:
+        CommandLine|contains:
+            - 'crontab'
+            - 'LaunchAgents'
+            - '/etc/systemd/system'
+            - '.config/systemd/user'
+            - '.bashrc'
+            - '.zshrc'
+    condition: selection_parent and selection_persist
+falsepositives:
+    - User-requested workstation setup via an AI coding assistant
+level: high

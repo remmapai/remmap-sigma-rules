@@ -1,0 +1,27 @@
+title: DNS Query to Dynamic DNS or OAST Callback Domain
+id: d2e9a751-d607-4113-b323-5a05143b3af1
+status: test
+description: Detects DNS lookups to free dynamic DNS providers or out-of-band interaction domains.
+references:
+    - https://attack.mitre.org/tactics/TA0011/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.command_and_control
+    - attack.exfiltration
+logsource:
+    category: dns
+detection:
+    selection:
+        query|endswith:
+            - '.duckdns.org'
+            - '.no-ip.org'
+            - '.ddns.net'
+            - '.oast.fun'
+            - '.oast.live'
+            - '.interact.sh'
+            - '.dnslog.cn'
+    condition: selection
+falsepositives:
+    - Authorized penetration tests or remote lab VPN endpoints
+level: medium

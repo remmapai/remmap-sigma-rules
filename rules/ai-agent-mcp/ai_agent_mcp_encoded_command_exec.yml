@@ -1,0 +1,33 @@
+title: Encoded or Obfuscated Command Spawned by AI Agent Process
+id: 801f8521-6ea8-4d52-ad80-44ceed21ffca
+status: test
+description: Detects base64-decoded or encoded PowerShell/shell payloads executed by an AI IDE or agent runtime.
+references:
+    - https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+    - https://attack.mitre.org/tactics/TA0005/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.execution
+    - attack.defense_evasion
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_parent:
+        ParentCommandLine|contains:
+            - 'mcp'
+            - 'cursor'
+            - 'claude'
+            - 'copilot'
+    selection_encoded:
+        CommandLine|contains:
+            - 'base64 -d'
+            - 'base64 --decode'
+            - 'powershell -enc'
+            - 'pwsh -e '
+            - 'eval $(echo'
+    condition: selection_parent and selection_encoded
+falsepositives:
+    - Build scripts decoding non-executable certificates or fixtures
+level: high

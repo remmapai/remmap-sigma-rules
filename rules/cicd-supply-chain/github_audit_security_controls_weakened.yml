@@ -1,0 +1,28 @@
+title: GitHub Repository Security Controls Disabled or Weakened
+id: 38185486-e318-477a-8604-d377a8e3dc6a
+status: test
+description: Detects GitHub audit events disabling branch protection, secret scanning, or weakening OIDC trust policies.
+references:
+    - https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization
+    - https://attack.mitre.org/tactics/TA0005/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.defense_evasion
+    - attack.impact
+logsource:
+    product: github
+    service: audit
+detection:
+    selection:
+        action:
+            - 'protected_branch.destroy'
+            - 'protected_branch.dismiss_stale_reviews'
+            - 'secret_scanning.disable'
+            - 'secret_scanning_push_protection.disable'
+            - 'repository_vulnerability_alerts.disable'
+            - 'org.update_oidc_custom_sub_template'
+    condition: selection
+falsepositives:
+    - Planned repository archival or organization policy migration
+level: high

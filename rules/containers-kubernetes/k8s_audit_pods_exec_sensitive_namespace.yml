@@ -1,0 +1,31 @@
+title: Kubernetes Pod Exec into Sensitive System Namespace
+id: 8871f07c-ae9c-4576-826c-aa637cc4b8fc
+status: test
+description: Detects interactive pods/exec invocations targeting kube-system, cert-manager, or ingress namespaces.
+references:
+    - https://kubernetes.io/docs/tasks/debug/debug-application/audit/
+    - https://attack.mitre.org/tactics/TA0002/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.execution
+    - attack.lateral_movement
+logsource:
+    product: kubernetes
+    service: audit
+detection:
+    selection:
+        verb:
+            - 'create'
+            - 'get'
+        objectRef.resource: 'pods'
+        objectRef.subresource: 'exec'
+        objectRef.namespace:
+            - 'kube-system'
+            - 'kube-public'
+            - 'cert-manager'
+            - 'ingress-nginx'
+    condition: selection
+falsepositives:
+    - Incident response or emergency troubleshooting by cluster admins
+level: high

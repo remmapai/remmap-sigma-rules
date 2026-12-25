@@ -1,0 +1,25 @@
+title: Kubernetes Privileged Container Created
+id: 8e6e5a99-9c47-474a-aa88-deff42eb8ea6
+status: test
+description: Detects Kubernetes audit events creating a pod with securityContext.privileged set to true.
+references:
+    - https://kubernetes.io/docs/concepts/security/pod-security-standards/
+    - https://attack.mitre.org/tactics/TA0004/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.privilege_escalation
+logsource:
+    product: kubernetes
+    service: audit
+detection:
+    selection:
+        verb: 'create'
+        objectRef.resource: 'pods'
+        requestObject.spec.containers.securityContext.privileged: true
+    filter_kube_system:
+        objectRef.namespace: 'kube-system'
+    condition: selection and not filter_kube_system
+falsepositives:
+    - Authorized CNI or CSI DaemonSets deployed outside kube-system
+level: high

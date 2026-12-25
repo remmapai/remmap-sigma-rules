@@ -1,0 +1,30 @@
+title: Cleartext API Key or Token Written to Shell History or Temporary Directory
+id: 394d4b15-7185-47cf-8221-a35885b43ffa
+status: test
+description: Detects commands writing API keys, GitHub tokens, or AWS secret keys into /tmp or shell history files.
+references:
+    - https://attack.mitre.org/tactics/TA0006/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.credential_access
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_secret:
+        CommandLine|contains:
+            - 'AKIA'
+            - 'ghp_'
+            - 'gho_'
+            - 'sk-proj-'
+            - 'AWS_SECRET_ACCESS_KEY='
+    selection_target:
+        CommandLine|contains:
+            - '/tmp/'
+            - '/dev/shm/'
+            - '_history'
+    condition: selection_secret and selection_target
+falsepositives:
+    - Local debugging scripts using synthetic test fixtures
+level: high

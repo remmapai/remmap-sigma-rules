@@ -1,0 +1,30 @@
+title: BGP Unauthorized Neighbor Configuration or Session Reset
+id: 71bfe1ef-2695-4571-b87f-42b642164b2a
+status: test
+description: Detects router syslog events indicating new BGP neighbor changes, unauthorized peers, or MD5 authentication failures.
+references:
+    - https://datatracker.ietf.org/doc/html/rfc4271
+    - https://attack.mitre.org/tactics/TA0040/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.impact
+    - attack.initial_access
+logsource:
+    category: firewall
+detection:
+    selection:
+        message|contains:
+            - 'BGP-3-NOTIFICATION'
+            - 'BGP-5-ADJCHANGE'
+            - 'invalid MD5 digest'
+            - 'neighbor'
+        message|contains|all:
+            - 'BGP'
+    filter_planned_down:
+        message|contains:
+            - 'Administrative Shutdown'
+    condition: selection and not filter_planned_down
+falsepositives:
+    - Scheduled ISP peering maintenance or planned BGP session resets
+level: high

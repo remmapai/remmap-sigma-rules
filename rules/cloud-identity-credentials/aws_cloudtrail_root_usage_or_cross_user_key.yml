@@ -1,0 +1,27 @@
+title: AWS Root Account Usage or Cross-User IAM Access Key Creation
+id: 4b8c40d1-de57-4ac2-8e03-8d4d50675e04
+status: test
+description: Detects AWS CloudTrail events initiated by the root account or IAM access key creation.
+references:
+    - https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+    - https://attack.mitre.org/tactics/TA0003/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.privilege_escalation
+    - attack.persistence
+logsource:
+    product: aws
+    service: cloudtrail
+detection:
+    selection_root:
+        userIdentity.type: 'Root'
+    selection_key_create:
+        eventSource: 'iam.amazonaws.com'
+        eventName: 'CreateAccessKey'
+    filter_aws_service:
+        eventType: 'AwsServiceEvent'
+    condition: (selection_root or selection_key_create) and not filter_aws_service
+falsepositives:
+    - Break-glass root billing tasks or automated IAM onboarding
+level: high

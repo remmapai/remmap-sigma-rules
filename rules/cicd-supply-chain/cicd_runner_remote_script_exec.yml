@@ -1,0 +1,39 @@
+title: CI Runner Executing Unverified Remote Shell One-Liner
+id: d379a258-debe-4a94-b714-17d681d87950
+status: test
+description: Detects CI runner processes piping remote curl or wget downloads directly into bash or sh.
+references:
+    - https://owasp.org/www-project-top-10-ci-cd-security-risks/
+    - https://attack.mitre.org/tactics/TA0002/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.execution
+    - attack.initial_access
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_parent:
+        ParentCommandLine|contains:
+            - 'Runner.Worker'
+            - 'gitlab-runner'
+            - 'buildkite-agent'
+    selection_fetch:
+        CommandLine|contains:
+            - 'curl '
+            - 'wget '
+    selection_pipe_shell:
+        CommandLine|contains:
+            - '| sh'
+            - '| bash'
+            - '| zsh'
+            - '| dash'
+            - '| sudo sh'
+            - '| sudo bash'
+            - '|sh'
+            - '|bash'
+    condition: selection_parent and selection_fetch and selection_pipe_shell
+falsepositives:
+    - Legacy CI jobs using vendor curl-to-shell installers instead of pinned actions
+level: high

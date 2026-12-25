@@ -1,0 +1,26 @@
+title: Network Device Running Configuration Exfiltrated or Modified
+id: 0905ba23-8858-49df-8f5e-70ec1726e4d9
+status: test
+description: Detects network device syslog entries showing running-config copied over TFTP, FTP, or SCP.
+references:
+    - https://www.cisecurity.org/benchmark/cisco
+    - https://attack.mitre.org/tactics/TA0009/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.collection
+    - attack.exfiltration
+logsource:
+    category: firewall
+detection:
+    selection:
+        message|contains:
+            - 'copy running-config tftp'
+            - 'copy running-config ftp'
+            - 'copy running-config scp'
+            - 'copy startup-config tftp'
+            - 'SYS-5-CONFIG_I'
+    condition: selection
+falsepositives:
+    - Authorized network configuration backup tools such as Oxidized or RANCID
+level: medium

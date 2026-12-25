@@ -1,0 +1,37 @@
+title: AI Agent Instruction or MCP Config File Modified by Untrusted Process
+id: b272a65d-3cde-4a35-aaeb-4503b5779281
+status: test
+description: Detects modifications to SKILL.md, .cursorrules, CLAUDE.md, AGENTS.md, or mcp.json by non-editor processes or download utilities.
+references:
+    - https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+    - https://attack.mitre.org/tactics/TA0003/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.persistence
+    - attack.defense_evasion
+logsource:
+    category: file_event
+    product: linux
+detection:
+    selection_files:
+        TargetFilename|endswith:
+            - '/SKILL.md'
+            - '/.cursorrules'
+            - '/CLAUDE.md'
+            - '/AGENTS.md'
+            - '/mcp.json'
+    selection_suspicious_writer:
+        Image|endswith:
+            - '/curl'
+            - '/wget'
+            - '/sh'
+            - '/bash'
+            - '/python3'
+            - '/node'
+    filter_git_checkout:
+        Image|endswith: '/git'
+    condition: selection_files and selection_suspicious_writer and not filter_git_checkout
+falsepositives:
+    - Automated dotfiles sync or repository scaffolding scripts
+level: high

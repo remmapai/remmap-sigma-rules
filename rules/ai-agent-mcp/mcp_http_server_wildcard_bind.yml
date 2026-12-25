@@ -1,0 +1,34 @@
+title: MCP HTTP or SSE Server Bound to Wildcard Interface
+id: de2f5f06-1bfb-4543-9b3c-aca4a34b20f4
+status: test
+description: Detects an MCP HTTP or SSE server binding to 0.0.0.0 or wildcard interfaces instead of loopback.
+references:
+    - https://modelcontextprotocol.io/specification/
+    - https://attack.mitre.org/tactics/TA0001/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.initial_access
+    - attack.lateral_movement
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_mcp:
+        CommandLine|contains:
+            - 'mcp'
+            - 'modelcontextprotocol'
+    selection_bind:
+        CommandLine|contains:
+            - '0.0.0.0'
+            - '--host ::'
+            - '--bind 0.0.0.0'
+            - 'HOST=0.0.0.0'
+    filter_loopback:
+        CommandLine|contains:
+            - '127.0.0.1'
+            - 'localhost'
+    condition: selection_mcp and selection_bind and not filter_loopback
+falsepositives:
+    - Containerized MCP servers intentionally exposed behind an authenticated reverse proxy
+level: medium

@@ -1,0 +1,28 @@
+title: Release Pipeline Bypassing Artifact Signing or Provenance Attestation
+id: 47e33424-936a-472e-bbc9-d9fed786638b
+status: test
+description: Detects release commands or audit events explicitly skipping cosign, GPG signing, or SBOM provenance verification.
+references:
+    - https://slsa.dev/spec/v1.0/
+    - https://attack.mitre.org/tactics/TA0005/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.defense_evasion
+    - attack.impact
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_bypass:
+        CommandLine|contains:
+            - '--no-gpg-sign'
+            - '--skip-sign'
+            - '--skip-attestation'
+            - '--insecure-ignore-tlog'
+            - 'COSIGN_SKIP=1'
+            - 'SKIP_SBOM=1'
+    condition: selection_bypass
+falsepositives:
+    - Local developer dry-run builds outside production release pipelines
+level: medium

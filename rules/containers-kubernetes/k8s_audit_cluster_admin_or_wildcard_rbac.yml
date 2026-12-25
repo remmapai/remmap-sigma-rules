@@ -1,0 +1,32 @@
+title: Kubernetes ClusterRoleBinding Granting Cluster-Admin or Wildcard Permissions
+id: 9276a490-a7fb-4681-ba38-cdf427a30617
+status: test
+description: Detects creation or modification of ClusterRoleBindings granting cluster-admin or wildcard verbs/resources.
+references:
+    - https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+    - https://attack.mitre.org/tactics/TA0004/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.privilege_escalation
+    - attack.persistence
+logsource:
+    product: kubernetes
+    service: audit
+detection:
+    selection_verb:
+        verb:
+            - 'create'
+            - 'update'
+            - 'patch'
+    selection_admin_binding:
+        objectRef.resource: 'clusterrolebindings'
+        requestObject.roleRef.name: 'cluster-admin'
+    selection_wildcard_role:
+        objectRef.resource: 'clusterroles'
+        requestObject.rules.verbs: '*'
+        requestObject.rules.resources: '*'
+    condition: selection_verb and (selection_admin_binding or selection_wildcard_role)
+falsepositives:
+    - Cluster bootstrap or GitOps controller upgrades
+level: critical

@@ -1,0 +1,32 @@
+title: Kubernetes Pod Mounting Sensitive Host Paths
+id: 11ebeef3-c6e6-4ae0-b914-71c873873eba
+status: test
+description: Detects pods mounting /etc, /root, /proc/sys, or /var/log from the underlying Kubernetes node.
+references:
+    - https://kubernetes.io/docs/concepts/security/pod-security-standards/
+    - https://attack.mitre.org/tactics/TA0004/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.privilege_escalation
+    - attack.credential_access
+logsource:
+    product: kubernetes
+    service: audit
+detection:
+    selection:
+        verb: 'create'
+        objectRef.resource: 'pods'
+        requestObject.spec.volumes.hostPath.path|startswith:
+            - '/etc'
+            - '/root'
+            - '/proc/sys'
+            - '/var/log'
+    filter_logging_ns:
+        objectRef.namespace:
+            - 'kube-system'
+            - 'logging'
+    condition: selection and not filter_logging_ns
+falsepositives:
+    - Authorized log shippers or host configuration DaemonSets
+level: high

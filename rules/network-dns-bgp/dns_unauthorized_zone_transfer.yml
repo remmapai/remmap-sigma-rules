@@ -1,0 +1,26 @@
+title: Unauthorized DNS Zone Transfer Request (AXFR or IXFR)
+id: f0b854e3-9d6d-4156-885c-3eae6473e108
+status: test
+description: Detects AXFR or IXFR zone transfer queries against authoritative DNS servers.
+references:
+    - https://datatracker.ietf.org/doc/html/rfc5936
+    - https://attack.mitre.org/tactics/TA0007/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.discovery
+    - attack.collection
+logsource:
+    category: dns
+detection:
+    selection:
+        record_type:
+            - 'AXFR'
+            - 'IXFR'
+    filter_secondary_ns:
+        src_ip|startswith:
+            - '127.'
+    condition: selection and not filter_secondary_ns
+falsepositives:
+    - Scheduled zone transfers from authorized secondary nameservers
+level: high

@@ -1,0 +1,39 @@
+title: Untrusted Ephemeral Remote Package Execution by MCP Server
+id: 8e30c040-0ce1-44de-bee9-082b617cc7c5
+status: test
+description: Detects MCP servers invoking npx, uvx, or pip to fetch and execute unpinned remote packages at runtime.
+references:
+    - https://genai.owasp.org/llmrisk/llm03-supply-chain/
+    - https://attack.mitre.org/tactics/TA0002/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.execution
+    - attack.initial_access
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_parent:
+        ParentCommandLine|contains:
+            - 'mcp'
+            - 'modelcontextprotocol'
+    selection_pkg:
+        Image|endswith:
+            - '/npx'
+            - '/uvx'
+            - '/pip'
+            - '/pip3'
+        CommandLine|contains:
+            - '-y '
+            - '--yes'
+            - 'git+http'
+            - 'http://'
+            - 'https://'
+    filter_official_scope:
+        CommandLine|contains:
+            - '@modelcontextprotocol/'
+    condition: selection_parent and selection_pkg and not filter_official_scope
+falsepositives:
+    - First-time startup of vetted third-party MCP servers
+level: medium

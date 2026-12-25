@@ -1,0 +1,30 @@
+title: Kubernetes Admission Webhook Deleted or Set to Ignore Failures
+id: 5b2f1871-a79d-45d7-95ef-19dea4c7a4f6
+status: test
+description: Detects deletion of ValidatingWebhookConfiguration or modification of failurePolicy to Ignore.
+references:
+    - https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/
+    - https://attack.mitre.org/tactics/TA0005/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.defense_evasion
+logsource:
+    product: kubernetes
+    service: audit
+detection:
+    selection_resource:
+        objectRef.resource:
+            - 'validatingwebhookconfigurations'
+            - 'mutatingwebhookconfigurations'
+    selection_delete:
+        verb: 'delete'
+    selection_ignore:
+        verb:
+            - 'update'
+            - 'patch'
+        requestObject.webhooks.failurePolicy: 'Ignore'
+    condition: selection_resource and (selection_delete or selection_ignore)
+falsepositives:
+    - Planned Kyverno or OPA Gatekeeper upgrades
+level: high

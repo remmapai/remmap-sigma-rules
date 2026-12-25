@@ -1,0 +1,30 @@
+title: SSH authorized_keys Tampering or sshd_config Weakening
+id: 1ca73eee-e8ce-413f-a930-f7231c5e9393
+status: test
+description: Detects modifications to authorized_keys or weakening sshd_config with PermitRootLogin or PasswordAuthentication.
+references:
+    - https://www.cisecurity.org/cis-benchmarks
+    - https://attack.mitre.org/tactics/TA0003/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.persistence
+    - attack.defense_evasion
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_authkeys:
+        CommandLine|contains:
+            - 'authorized_keys'
+        CommandLine|contains|all:
+            - 'ssh-'
+    selection_sshd:
+        CommandLine|contains:
+            - '/etc/ssh/sshd_config'
+        CommandLine|contains|all:
+            - 'yes'
+    condition: selection_authkeys or selection_sshd
+falsepositives:
+    - Configuration management tools provisioning authorized SSH keys
+level: high

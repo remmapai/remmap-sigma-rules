@@ -1,0 +1,28 @@
+title: Unexpected Self-Hosted CI Runner Registration
+id: 2a285c38-2b3b-4d0c-8035-e75d71dd102e
+status: test
+description: Detects new self-hosted GitHub Actions runner registrations that may indicate persistence or rogue compute injection.
+references:
+    - https://docs.github.com/en/actions/hosting-your-own-runners/managing-self-hosted-runners/about-self-hosted-runners
+    - https://attack.mitre.org/tactics/TA0003/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.persistence
+    - attack.execution
+logsource:
+    product: github
+    service: audit
+detection:
+    selection:
+        action:
+            - 'org.register_self_hosted_runner'
+            - 'repo.register_self_hosted_runner'
+            - 'actions.register_self_hosted_runner'
+    filter_expected_actor:
+        actor|endswith:
+            - '[bot]'
+    condition: selection and not filter_expected_actor
+falsepositives:
+    - Manual onboarding of a sanctioned self-hosted build machine
+level: medium

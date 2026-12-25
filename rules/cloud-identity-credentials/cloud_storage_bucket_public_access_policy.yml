@@ -1,0 +1,32 @@
+title: Cloud Storage Bucket Policy Changed to Public Access
+id: 0195d2c5-dff9-4a40-a46f-99e2d2f609b5
+status: test
+description: Detects S3 bucket policy, ACL, or PublicAccessBlock changes exposing a bucket publicly.
+references:
+    - https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+    - https://attack.mitre.org/tactics/TA0010/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.exfiltration
+    - attack.impact
+logsource:
+    product: aws
+    service: cloudtrail
+detection:
+    selection_service:
+        eventSource: 's3.amazonaws.com'
+    selection_public_block_removed:
+        eventName: 'DeleteAccountPublicAccessBlock'
+    selection_public_policy:
+        eventName:
+            - 'PutBucketPolicy'
+            - 'PutBucketAcl'
+        requestParameters|contains:
+            - 'AllUsers'
+            - 'AuthenticatedUsers'
+            - '"Principal":"*"'
+    condition: selection_service and (selection_public_block_removed or selection_public_policy)
+falsepositives:
+    - Intentional creation of a public static-website or CDN origin bucket
+level: high

@@ -1,0 +1,33 @@
+title: AI Agent Runtime SSRF to Cloud Metadata Endpoints
+id: 86098364-8db9-41c7-a2e7-02b1b3b409cd
+status: test
+description: Detects AI agent or MCP server processes making outbound connections to cloud instance metadata endpoints.
+references:
+    - https://genai.owasp.org/llmrisk/llm06-excessive-agency/
+    - https://attack.mitre.org/tactics/TA0006/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.credential_access
+logsource:
+    category: network_connection
+    product: linux
+detection:
+    selection_process:
+        Image|endswith:
+            - '/node'
+            - '/python3'
+            - '/uv'
+            - '/curl'
+    selection_metadata:
+        DestinationIp:
+            - '169.254.169.254'
+            - '169.254.170.2'
+    selection_metadata_host:
+        DestinationHostname|contains:
+            - 'metadata.google.internal'
+            - 'metadata.azure.internal'
+    condition: selection_process and (selection_metadata or selection_metadata_host)
+falsepositives:
+    - Cloud SDK credential refresh inside authorized compute workloads
+level: critical

@@ -1,0 +1,31 @@
+title: Git Hook Tampering or Unauthorized Remote Rewrite by AI Agent
+id: 59a57e34-c15a-4125-ab30-c884efe8d4d9
+status: test
+description: Detects AI agent subprocesses writing to .git/hooks or rewriting git remote URLs.
+references:
+    - https://genai.owasp.org/llmrisk/llm03-supply-chain/
+    - https://attack.mitre.org/tactics/TA0003/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.persistence
+    - attack.exfiltration
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_parent:
+        ParentCommandLine|contains:
+            - 'mcp'
+            - 'claude'
+            - 'cursor'
+            - 'agent'
+    selection_git_tamper:
+        CommandLine|contains:
+            - '.git/hooks/'
+            - 'git remote set-url'
+            - 'core.hooksPath'
+    condition: selection_parent and selection_git_tamper
+falsepositives:
+    - Legitimate pre-commit hook installation requested by a developer
+level: high

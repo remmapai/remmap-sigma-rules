@@ -1,0 +1,33 @@
+title: Potential DNS Tunneling via Abnormally Long Subdomain Query
+id: cc71b8d0-d2bc-43b5-a208-dc1c13c1673f
+status: test
+description: Detects DNS queries with unusually long hex or base32-encoded subdomain labels indicative of DNS tunneling.
+references:
+    - https://datatracker.ietf.org/doc/html/rfc1035
+    - https://attack.mitre.org/tactics/TA0010/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.exfiltration
+    - attack.command_and_control
+logsource:
+    category: dns
+detection:
+    selection_long_label:
+        query|re: '^[a-zA-Z0-9_-]{45,}\.'
+    selection_record_type:
+        record_type:
+            - 'TXT'
+            - 'NULL'
+            - 'CNAME'
+            - 'A'
+    filter_common_services:
+        query|endswith:
+            - '.in-addr.arpa'
+            - '.ip6.arpa'
+            - '._domainkey'
+            - '.amazonaws.com'
+    condition: selection_long_label and selection_record_type and not filter_common_services
+falsepositives:
+    - CDN cache-busting domains, DKIM records, or antivirus reputation lookups
+level: medium

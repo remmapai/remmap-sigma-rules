@@ -1,0 +1,27 @@
+title: Cloud Service Account Key or OIDC Federated Identity Provider Added
+id: 6520d33b-2547-4cbe-8020-a0d882d40d84
+status: test
+description: Detects creation of external OIDC identity providers or long-lived IAM/service account federation credentials.
+references:
+    - https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc.html
+    - https://attack.mitre.org/tactics/TA0003/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.persistence
+    - attack.privilege_escalation
+logsource:
+    product: aws
+    service: cloudtrail
+detection:
+    selection:
+        eventSource: 'iam.amazonaws.com'
+        eventName:
+            - 'CreateOpenIDConnectProvider'
+            - 'UpdateAssumeRolePolicy'
+            - 'CreateSAMLProvider'
+            - 'CreateServiceSpecificCredential'
+    condition: selection
+falsepositives:
+    - Authorized CI/CD OIDC federation setup
+level: high

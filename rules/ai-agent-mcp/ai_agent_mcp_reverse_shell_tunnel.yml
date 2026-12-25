@@ -1,0 +1,35 @@
+title: Reverse Shell or Tunnel Binary Spawned by AI Agent or MCP Process
+id: 604ce39e-497e-4fcc-a88f-103f45b917ba
+status: test
+description: Detects netcat, socat, ngrok, cloudflared, or chisel spawned under an AI agent or MCP server.
+references:
+    - https://genai.owasp.org/llmrisk/llm06-excessive-agency/
+    - https://attack.mitre.org/tactics/TA0011/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.command_and_control
+    - attack.execution
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_parent:
+        ParentCommandLine|contains:
+            - 'mcp'
+            - 'modelcontextprotocol'
+            - 'agent'
+            - 'claude'
+            - 'cursor'
+    selection_tools:
+        Image|endswith:
+            - '/nc'
+            - '/ncat'
+            - '/socat'
+            - '/ngrok'
+            - '/cloudflared'
+            - '/chisel'
+    condition: selection_parent and selection_tools
+falsepositives:
+    - Authorized local webhook testing via ngrok or cloudflared
+level: critical

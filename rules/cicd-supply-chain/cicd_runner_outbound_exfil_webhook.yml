@@ -1,0 +1,28 @@
+title: CI Runner Outbound Connection to Webhook or OAST Exfiltration Endpoint
+id: 73de2386-125d-4702-95d2-7d50bd715fcd
+status: test
+description: Detects CI runner connections to common out-of-band testing or webhook capture domains.
+references:
+    - https://owasp.org/www-project-top-10-ci-cd-security-risks/
+    - https://attack.mitre.org/tactics/TA0010/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.exfiltration
+    - attack.command_and_control
+logsource:
+    category: dns_query
+    product: linux
+detection:
+    selection:
+        QueryName|endswith:
+            - '.webhook.site'
+            - '.pipedream.net'
+            - '.oastify.com'
+            - '.interact.sh'
+            - '.burpcollaborator.net'
+            - '.requestbin.net'
+    condition: selection
+falsepositives:
+    - Authorized DAST security testing jobs in dedicated staging pipelines
+level: critical

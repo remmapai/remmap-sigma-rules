@@ -1,0 +1,26 @@
+title: Cloud Audit Trail Stopped, Deleted, or Logging Disabled
+id: 10e61e87-f02b-4ba9-8575-be707d5072be
+status: test
+description: Detects CloudTrail stop/delete operations or cloud audit sink removals attempting to impair visibility.
+references:
+    - https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
+    - https://attack.mitre.org/tactics/TA0005/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.defense_evasion
+logsource:
+    product: aws
+    service: cloudtrail
+detection:
+    selection:
+        eventSource: 'cloudtrail.amazonaws.com'
+        eventName:
+            - 'StopLogging'
+            - 'DeleteTrail'
+            - 'UpdateTrail'
+            - 'PutEventSelectors'
+    condition: selection
+falsepositives:
+    - Authorized Terraform or CloudFormation audit-logging refactoring
+level: critical

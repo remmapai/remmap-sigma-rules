@@ -1,0 +1,29 @@
+title: Proxy or Ingress TLS Downgrade or Certificate Verification Bypass
+id: 560c67b1-02b3-41f8-9e84-7b55e40a5d3f
+status: test
+description: Detects deprecated TLSv1.0/TLSv1.1 negotiations or explicit TLS verification bypasses in proxy logs.
+references:
+    - https://datatracker.ietf.org/doc/html/rfc8996
+    - https://attack.mitre.org/tactics/TA0005/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.defense_evasion
+    - attack.credential_access
+logsource:
+    category: proxy
+detection:
+    selection_tls:
+        ssl_protocol:
+            - 'TLSv1'
+            - 'TLSv1.0'
+            - 'TLSv1.1'
+            - 'SSLv3'
+    selection_bypass:
+        cs-uri-query|contains:
+            - 'verify=false'
+            - 'insecure=true'
+    condition: selection_tls or selection_bypass
+falsepositives:
+    - Legacy embedded appliances pending TLS 1.2+ migration
+level: medium
