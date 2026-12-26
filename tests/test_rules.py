@@ -79,16 +79,17 @@ def evaluate_rule(rule_rel_path: str, event: dict[str, Any]) -> bool:
 
 def test_expected_rule_counts() -> None:
     rules = discover_rules()
-    assert len(rules) == 104, f"Expected 104 rules, found {len(rules)}"
+    assert len(rules) == 111, f"Expected 111 rules, found {len(rules)}"
 
 
 def test_validate_and_compile_all_backends(tmp_path: Path) -> None:
     export_dir = tmp_path / "dist"
     result = validate_and_compile(export_dir=export_dir)
     assert result["errors"] == [], f"Validation/compilation errors: {result['errors']}"
-    assert result["total_rules"] == 104
+    assert result["total_rules"] == 111
     assert result["categories"] == {
         "ai-agent-mcp": 20,
+        "aof-defense": 7,
         "cicd-supply-chain": 16,
         "cloud-identity-credentials": 20,
         "containers-kubernetes": 16,
@@ -96,9 +97,9 @@ def test_validate_and_compile_all_backends(tmp_path: Path) -> None:
         "zeek": 14,
     }
     assert result["compiled"] == {
-        "splunk": 104,
-        "elastic": 104,
-        "sentinel": 104,
+        "splunk": 111,
+        "elastic": 111,
+        "sentinel": 111,
     }
     for backend in ("splunk", "elastic", "sentinel"):
         assert (export_dir / f"{backend}.json").is_file()
@@ -288,6 +289,42 @@ POSITIVE_NEGATIVE_CASES = [
         "containers-kubernetes/k8s_audit_kyverno_or_opa_policy_deleted.yml",
         {"verb": "delete", "objectRef.resource": "clusterpolicies", "user.username": "ops-user@example.com"},
         {"verb": "delete", "objectRef.resource": "clusterpolicies", "user.username": "system:serviceaccount:argocd:argocd-application-controller"},
+    ),
+    # --- AOF Defense (ARTEX, CyberStrikeAI, PentAGI, HexStrike, Strix) ---
+    (
+        "aof-defense/aof_artex_github_actions_secret_exfil.yml",
+        {"CommandLine": "echo '${{ toJSON(secrets) }}' > /app/data/tasks/t42/i7/raw/out.json"},
+        {"CommandLine": "echo 'build succeeded' > /tmp/build.log"},
+    ),
+    (
+        "aof-defense/aof_artex_disposable_self_hosted_runner.yml",
+        {"action": "org.register_self_hosted_runner", "runner_name": "grw48219"},
+        {"action": "org.register_self_hosted_runner", "runner_name": "prod-linux-runner-01"},
+    ),
+    (
+        "aof-defense/aof_ai_platform_exploitation_probes.yml",
+        {"cs-uri-stem": "/api/v1/validate/code", "cs-method": "POST", "c-ip": "198.51.100.44"},
+        {"cs-uri-stem": "/api/v1/validate/code", "cs-method": "POST", "c-ip": "127.0.0.1"},
+    ),
+    (
+        "aof-defense/aof_post_exploit_gpu_and_key_recon.yml",
+        {"CommandLine": "nvidia-smi -L || echo NO_NVSMI"},
+        {"CommandLine": "uname -a"},
+    ),
+    (
+        "aof-defense/aof_zeek_notice_remmap_aof_alerts.yml",
+        {"note": "RemMap::AOF_Tool_Family_Burst"},
+        {"note": "RemMap::Shadow_AI_Egress"},
+    ),
+    (
+        "aof-defense/aof_hexstrike_fastmcp_unauth_exposure.yml",
+        {"cs-uri-stem": "/hexstrike/api/run"},
+        {"cs-uri-stem": "/api/v1/health"},
+    ),
+    (
+        "aof-defense/aof_framework_http_user_agent_artifact.yml",
+        {"cs-user-agent": "ARTEX_UA/2.1"},
+        {"cs-user-agent": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"},
     ),
 ]
 

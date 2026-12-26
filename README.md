@@ -2,14 +2,14 @@
 
 Open-source Sigma 2.0 detection rule pack by [RemMap](https://remmap.com) covering Zeek network & AI protocol telemetry, AI agents/MCP runtimes, cloud IAM & credentials, network/DNS/BGP infrastructure, CI/CD supply chain, and containers/Kubernetes.
 
-All **104 rules** are validated with `pySigma`, verified with positive/negative event matching tests, and compiled cleanly to **Splunk SPL**, **Elasticsearch Lucene**, and **Microsoft Sentinel KQL**.
+All **111 rules** are validated with `pySigma`, verified with positive/negative event matching tests, and compiled cleanly to **Splunk SPL**, **Elasticsearch Lucene**, and **Microsoft Sentinel KQL**.
 
 ## Quick Start
 
 ```bash
 pip install pysigma pysigma-backend-splunk pysigma-backend-elasticsearch pysigma-backend-kusto pytest pyyaml
 
-# Validate all 104 rules and export compiled SIEM query packs to dist/
+# Validate all 111 rules and export compiled SIEM query packs to dist/
 python scripts/validate_and_compile.py --export dist
 
 # Run validation, backend compilation, and positive/negative matching tests
@@ -39,7 +39,8 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Network, DNS & BGP Infrastructure (paired with remmap-netconfig-audit) | `rules/network-dns-bgp/` | 18 |
 | CI/CD & Supply Chain (paired with remmap-ci-audit) | `rules/cicd-supply-chain/` | 16 |
 | Containers & Kubernetes (paired with remmap-kyverno-policies) | `rules/containers-kubernetes/` | 16 |
-| **Total** | | **104** |
+| Agentic Offensive Framework (AOF) Defense (ARTEX, CyberStrikeAI, PentAGI, HexStrike, Strix) | `rules/aof-defense/` | 7 |
+| **Total** | | **111** |
 
 ## Related RemMap Ecosystem Tools
 
@@ -190,3 +191,15 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 ## License
 
 MIT License — Copyright (c) 2026 RemMap. See [LICENSE](LICENSE).
+
+### Agentic Offensive Framework (AOF) Defense (7 rules)
+
+| Rule | Level | Status | File |
+| --- | --- | --- | --- |
+| ARTEX GitHub Actions Secret Exfiltration to Task Raw Output Path | `critical` | `test` | [`aof_artex_github_actions_secret_exfil.yml`](rules/aof-defense/aof_artex_github_actions_secret_exfil.yml) |
+| ARTEX Disposable Self-Hosted GitHub Actions Runner Registration or Execution | `high` | `test` | [`aof_artex_disposable_self_hosted_runner.yml`](rules/aof-defense/aof_artex_disposable_self_hosted_runner.yml) |
+| AOF Exploitation Probe Against Internet-Facing AI Platforms | `high` | `test` | [`aof_ai_platform_exploitation_probes.yml`](rules/aof-defense/aof_ai_platform_exploitation_probes.yml) |
+| AOF Post-Exploit GPU Inventory and Cloud Container Credential Reconnaissance | `high` | `test` | [`aof_post_exploit_gpu_and_key_recon.yml`](rules/aof-defense/aof_post_exploit_gpu_and_key_recon.yml) |
+| Zeek RemMap Notice for Agentic Offensive Framework Activity | `high` | `test` | [`aof_zeek_notice_remmap_aof_alerts.yml`](rules/aof-defense/aof_zeek_notice_remmap_aof_alerts.yml) |
+| HexStrike AI or FastMCP Offensive Tool Server Probe or Execution | `high` | `test` | [`aof_hexstrike_fastmcp_unauth_exposure.yml`](rules/aof-defense/aof_hexstrike_fastmcp_unauth_exposure.yml) |
+| Agentic Offensive Framework HTTP User-Agent Artifact | `critical` | `test` | [`aof_framework_http_user_agent_artifact.yml`](rules/aof-defense/aof_framework_http_user_agent_artifact.yml) |

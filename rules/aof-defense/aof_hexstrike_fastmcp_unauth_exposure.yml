@@ -1,0 +1,24 @@
+title: HexStrike AI or FastMCP Offensive Tool Server Probe or Execution
+id: c792c51b-6a54-4e21-b92d-e0df61b6cf8a
+status: test
+description: Detects probes or execution attempts targeting exposed HexStrike AI or unauthenticated FastMCP offensive tool servers used by Agentic Offensive Frameworks.
+references:
+    - https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.execution
+    - attack.command_and_control
+logsource:
+    category: webserver
+detection:
+    selection_uri:
+        cs-uri-stem|contains:
+            - '/hexstrike'
+            - '/fastmcp/tools/exec'
+            - '/api/tools/nmap'
+            - '/api/tools/nuclei'
+    condition: selection_uri
+falsepositives:
+    - Isolated red-team lab environments running authorized offensive MCP servers
+level: high

@@ -1,0 +1,24 @@
+title: Zeek RemMap Notice for Agentic Offensive Framework Activity
+id: 72233abb-165d-42be-99c3-082bfc909898
+status: test
+description: Alerts on RemMap Zeek package notices for multi-tool HTTP burst tempo, AI-platform exploitation probes, and explicit Agentic Offensive Framework (ARTEX, HexStrike, CyberStrikeAI, PentAGI, Strix) artifacts.
+references:
+    - https://github.com/remmapai/remmap-zeek-ai-security
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.reconnaissance
+    - attack.initial_access
+logsource:
+    product: zeek
+    service: notice
+detection:
+    selection:
+        note:
+            - 'RemMap::AOF_Tool_Family_Burst'
+            - 'RemMap::AOF_AI_Platform_Exploit_Probe'
+            - 'RemMap::AOF_Framework_Artifact'
+    condition: selection
+falsepositives:
+    - Authorized penetration testing hosts not yet added to RemMap::allowed_aof_scanners
+level: high

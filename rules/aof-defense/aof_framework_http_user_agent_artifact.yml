@@ -1,0 +1,27 @@
+title: Agentic Offensive Framework HTTP User-Agent Artifact
+id: 95ed6ed4-1df5-431b-b618-f244c9f7e24a
+status: test
+description: Detects HTTP requests carrying explicit Agentic Offensive Framework User-Agent markers associated with ARTEX (ARTEX_UA), HexStrike, CyberStrikeAI, PentAGI, or Strix.
+references:
+    - https://github.com/remmapai/remmap-zeek-ai-security
+    - https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.reconnaissance
+    - attack.initial_access
+logsource:
+    category: webserver
+detection:
+    selection_ua:
+        cs-user-agent|contains:
+            - 'ARTEX_UA'
+            - 'ARTEX/'
+            - 'HexStrike'
+            - 'CyberStrikeAI'
+            - 'PentAGI'
+            - 'Strix-Agent'
+    condition: selection_ua
+falsepositives:
+    - Authorized adversary emulation exercises using default AOF headers
+level: critical
