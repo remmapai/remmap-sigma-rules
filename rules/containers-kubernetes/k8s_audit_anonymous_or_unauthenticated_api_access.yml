@@ -1,0 +1,31 @@
+title: Kubernetes Unauthenticated or Anonymous API Request Succeeded
+id: 067c4411-6005-4d7f-8060-d9c247ddc85a
+status: test
+description: Detects successful Kubernetes API requests performed by system:anonymous or system:unauthenticated outside health probes.
+references:
+    - https://kubernetes.io/docs/reference/access-authn-authz/authentication/
+    - https://attack.mitre.org/tactics/TA0001/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.initial_access
+    - attack.discovery
+logsource:
+    product: kubernetes
+    service: audit
+detection:
+    selection:
+        user.username:
+            - 'system:anonymous'
+            - 'system:unauthenticated'
+        responseStatus.code: 200
+    filter_health:
+        requestURI|startswith:
+            - '/healthz'
+            - '/livez'
+            - '/readyz'
+            - '/version'
+    condition: selection and not filter_health
+falsepositives:
+    - Clusters intentionally exposing public OIDC discovery endpoints
+level: high

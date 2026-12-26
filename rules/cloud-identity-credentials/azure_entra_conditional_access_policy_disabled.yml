@@ -1,0 +1,27 @@
+title: Azure Entra ID Conditional Access Policy Disabled or Deleted
+id: ced696cf-73ec-4cb9-8c36-72cb94ede91a
+status: test
+description: Detects deletion or disabling of Microsoft Entra ID Conditional Access policies weakening tenant authentication controls.
+references:
+    - https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview
+    - https://attack.mitre.org/tactics/TA0005/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.defense_evasion
+    - attack.persistence
+logsource:
+    product: azure
+    service: auditlogs
+detection:
+    selection_delete:
+        properties.message: 'Delete conditional access policy'
+    selection_disable:
+        properties.message: 'Update conditional access policy'
+        properties.targetResources.modifiedProperties.newValue|contains:
+            - '"state":"disabled"'
+            - '"state": "disabled"'
+    condition: selection_delete or selection_disable
+falsepositives:
+    - Planned identity governance changes during documented maintenance windows
+level: critical

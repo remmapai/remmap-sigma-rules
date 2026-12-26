@@ -1,0 +1,24 @@
+title: GCP Workload Identity Pool Provider Created or Modified
+id: 5aa8f227-f09d-4ff0-ae44-62756ac17cf5
+status: test
+description: Detects creation or modification of GCP Workload Identity Pool Providers that establish external OIDC/AWS federation trust.
+references:
+    - https://cloud.google.com/iam/docs/workload-identity-federation
+    - https://github.com/remmapai/remmap-iam-audit
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.persistence
+    - attack.initial_access
+logsource:
+    product: gcp
+    service: gcp.audit
+detection:
+    selection:
+        gcp.audit.method_name|contains:
+            - 'CreateWorkloadIdentityPoolProvider'
+            - 'UpdateWorkloadIdentityPoolProvider'
+    condition: selection
+falsepositives:
+    - Authorized GitHub Actions or multi-cloud federation onboarding
+level: high

@@ -1,0 +1,26 @@
+title: Azure High-Privilege Owner or User Access Administrator Role Assigned
+id: 74aab2dc-d244-4886-8c9b-3bd82b83cee1
+status: test
+description: Detects Azure Activity Log roleAssignments/write operations granting Owner or User Access Administrator roles.
+references:
+    - https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles
+    - https://github.com/remmapai/remmap-iam-audit
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.privilege_escalation
+    - attack.persistence
+logsource:
+    product: azure
+    service: activitylogs
+detection:
+    selection_op:
+        operationName: 'Microsoft.Authorization/roleAssignments/write'
+    selection_role:
+        properties.requestbody|contains:
+            - '8e3af657-a8ff-443c-a75c-2fe8c4bcb635'
+            - '18d7d88d-d35e-4fb5-a5c3-7773c20a72d9'
+    condition: selection_op and selection_role
+falsepositives:
+    - Approved Azure Privileged Identity Management (PIM) activations
+level: critical

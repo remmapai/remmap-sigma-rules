@@ -1,0 +1,26 @@
+title: Zeek RemMap Notice for Control-Plane, IMDSv1, or Cleartext Key Exposure
+id: 266f8635-be05-41f0-8bec-769804bd13ab
+status: test
+description: Alerts on RemMap Zeek package notices for Telnet, unexpected BGP peers, plaintext SNMP, IMDSv1 access, or cleartext API keys.
+references:
+    - https://github.com/remmapai/remmap-zeek-ai-security
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.credential_access
+    - attack.impact
+logsource:
+    product: zeek
+    service: notice
+detection:
+    selection:
+        note:
+            - 'RemMap::Net_Telnet_Management'
+            - 'RemMap::Net_Unexpected_BGP_Peer'
+            - 'RemMap::Net_Plaintext_SNMP'
+            - 'RemMap::Cred_Plaintext_API_Key_HTTP'
+            - 'RemMap::Cloud_IMDSv1_Credential_Access'
+    condition: selection
+falsepositives:
+    - Legacy lab devices or unmigrated cloud instances
+level: critical

@@ -1,0 +1,32 @@
+title: AWS IAM Role Trust Policy Modified with Wildcard or External OIDC Principal
+id: 17b31e83-cd2d-49a4-b045-1db80a56d5e8
+status: test
+description: Detects UpdateAssumeRolePolicy calls adding wildcard principals or external federated trust conditions to AWS IAM roles.
+references:
+    - https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+    - https://github.com/remmapai/remmap-iam-audit
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.persistence
+    - attack.privilege_escalation
+logsource:
+    product: aws
+    service: cloudtrail
+detection:
+    selection:
+        eventSource: 'iam.amazonaws.com'
+        eventName: 'UpdateAssumeRolePolicy'
+    selection_risky_trust:
+        requestParameters.policyDocument|contains:
+            - '"AWS":"*"'
+            - '"AWS": "*"'
+            - 'AssumeRoleWithWebIdentity'
+            - 'token.actions.githubusercontent.com'
+    filter_readonly_error:
+        errorCode|contains:
+            - 'AccessDenied'
+    condition: selection and selection_risky_trust and not filter_readonly_error
+falsepositives:
+    - Approved IaC pipelines provisioning OIDC federation trust policies with scoped sub claims
+level: critical

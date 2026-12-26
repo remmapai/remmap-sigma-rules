@@ -1,0 +1,24 @@
+title: Network Device VTY Line Downgraded to Allow Plaintext Telnet
+id: 59e77342-b995-4dc5-a47f-dfc1e38f4449
+status: test
+description: Detects router or switch configuration changes enabling cleartext Telnet on VTY management lines.
+references:
+    - https://github.com/remmapai/remmap-netconfig-audit
+    - https://attack.mitre.org/tactics/TA0006/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.credential_access
+    - attack.defense_evasion
+logsource:
+    category: firewall
+detection:
+    selection:
+        message|contains:
+            - 'transport input telnet'
+            - 'transport input all'
+            - 'set system services telnet'
+    condition: selection
+falsepositives:
+    - Isolated hardware lab benches with no production reachability
+level: high

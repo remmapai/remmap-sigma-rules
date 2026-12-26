@@ -1,0 +1,34 @@
+title: AWS IAM High-Privilege Managed Policy Attached
+id: 3fcb7551-48c2-4ce1-a651-031ea88e515d
+status: test
+description: Detects attachment of AdministratorAccess, IAMFullAccess, or PowerUserAccess policies to AWS IAM identities.
+references:
+    - https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+    - https://github.com/remmapai/remmap-iam-audit
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.privilege_escalation
+    - attack.persistence
+logsource:
+    product: aws
+    service: cloudtrail
+detection:
+    selection_event:
+        eventSource: 'iam.amazonaws.com'
+        eventName:
+            - 'AttachUserPolicy'
+            - 'AttachRolePolicy'
+            - 'AttachGroupPolicy'
+    selection_policy:
+        requestParameters.policyArn|endswith:
+            - '/AdministratorAccess'
+            - '/IAMFullAccess'
+            - '/PowerUserAccess'
+    filter_denied:
+        errorCode|contains:
+            - 'AccessDenied'
+    condition: selection_event and selection_policy and not filter_denied
+falsepositives:
+    - Authorized break-glass administrative onboarding via Terraform or Control Tower
+level: high

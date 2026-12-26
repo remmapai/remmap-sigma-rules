@@ -1,0 +1,30 @@
+title: AWS STS Denied Cross-Account Role Assumption Attempt
+id: 45bf841e-c5f8-4605-b7e6-edddf5709107
+status: test
+description: Detects failed AWS STS AssumeRole or GetFederationToken calls indicating potential cross-account role enumeration.
+references:
+    - https://docs.aws.amazon.com/STS/latest/APIReference/welcome.html
+    - https://attack.mitre.org/tactics/TA0007/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.discovery
+    - attack.lateral_movement
+logsource:
+    product: aws
+    service: cloudtrail
+detection:
+    selection:
+        eventSource: 'sts.amazonaws.com'
+        eventName:
+            - 'AssumeRole'
+            - 'GetFederationToken'
+        errorCode:
+            - 'AccessDenied'
+            - 'MalformedPolicyDocument'
+    filter_aws_service:
+        userIdentity.type: 'AWSService'
+    condition: selection and not filter_aws_service
+falsepositives:
+    - Misconfigured CI deployment roles during initial cross-account setup
+level: medium

@@ -1,0 +1,33 @@
+title: AI Code-Execution Agent Attempting Sandbox or Container Breakout
+id: 20e0db52-9f5e-4e83-94b9-541ef04814d9
+status: test
+description: Detects AI code-execution runtimes invoking namespace, mount, or host procfs primitives to escape sandboxes.
+references:
+    - https://genai.owasp.org/llmrisk/llm06-excessive-agency/
+    - https://attack.mitre.org/tactics/TA0004/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.privilege_escalation
+    - attack.defense_evasion
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_parent:
+        ParentCommandLine|contains:
+            - 'mcp'
+            - 'agent'
+            - 'sandbox'
+            - 'jupyter'
+    selection_escape:
+        CommandLine|contains:
+            - 'nsenter'
+            - 'unshare -r'
+            - '/proc/1/root'
+            - 'mount /dev/'
+            - 'cgroup.procs'
+    condition: selection_parent and selection_escape
+falsepositives:
+    - Legitimate container runtime test suites executed in dedicated CI sandboxes
+level: critical

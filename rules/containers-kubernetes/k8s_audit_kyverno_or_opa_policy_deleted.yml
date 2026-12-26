@@ -1,0 +1,33 @@
+title: Kubernetes Kyverno or OPA Gatekeeper Admission Policy Deleted
+id: d6445406-1993-4bc7-8fe8-50333e5f2c10
+status: test
+description: Detects deletion or patching of Kyverno ClusterPolicies or OPA Gatekeeper ConstraintTemplates to bypass admission security controls.
+references:
+    - https://github.com/remmapai/remmap-kyverno-policies
+    - https://attack.mitre.org/tactics/TA0005/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.defense_evasion
+    - attack.impact
+logsource:
+    product: kubernetes
+    service: audit
+detection:
+    selection:
+        verb:
+            - 'delete'
+            - 'deletecollection'
+            - 'patch'
+        objectRef.resource:
+            - 'clusterpolicies'
+            - 'policies'
+            - 'constrainttemplates'
+    filter_gitops:
+        user.username|startswith:
+            - 'system:serviceaccount:argocd:'
+            - 'system:serviceaccount:flux-system:'
+    condition: selection and not filter_gitops
+falsepositives:
+    - Manual policy maintenance by cluster security administrators
+level: critical

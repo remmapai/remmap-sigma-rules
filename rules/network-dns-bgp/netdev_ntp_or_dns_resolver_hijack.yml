@@ -1,0 +1,29 @@
+title: Network Device NTP Server or DNS Resolver Reconfigured
+id: 136478e1-c73c-48fb-95a5-e122d20b4e73
+status: test
+description: Detects syslog configuration changes modifying upstream NTP servers or DNS resolvers on network infrastructure.
+references:
+    - https://github.com/remmapai/remmap-netconfig-audit
+    - https://attack.mitre.org/tactics/TA0005/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.defense_evasion
+    - attack.impact
+logsource:
+    category: firewall
+detection:
+    selection:
+        message|contains:
+            - 'ip name-server'
+            - 'ntp server '
+            - 'set system name-server'
+            - 'set system ntp server'
+    filter_removal:
+        message|contains:
+            - 'no ip name-server'
+            - 'no ntp server'
+    condition: selection and not filter_removal
+falsepositives:
+    - Planned infrastructure NTP or DNS resolver migrations
+level: medium

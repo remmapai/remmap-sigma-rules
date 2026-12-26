@@ -1,0 +1,31 @@
+title: Kubernetes Pod Port-Forward or Service Proxy Tunnel Initiated
+id: 35ffd7fb-65d7-44b7-ab3e-d3f7073c6b1b
+status: test
+description: Detects kubectl port-forward or API server proxy requests used to tunnel into internal cluster workloads.
+references:
+    - https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+    - https://attack.mitre.org/tactics/TA0011/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.command_and_control
+    - attack.lateral_movement
+logsource:
+    product: kubernetes
+    service: audit
+detection:
+    selection:
+        verb:
+            - 'create'
+            - 'get'
+        objectRef.subresource:
+            - 'portforward'
+            - 'proxy'
+    filter_dev_ns:
+        objectRef.namespace:
+            - 'dev'
+            - 'sandbox'
+    condition: selection and not filter_dev_ns
+falsepositives:
+    - Authorized SRE incident debugging in production namespaces
+level: medium

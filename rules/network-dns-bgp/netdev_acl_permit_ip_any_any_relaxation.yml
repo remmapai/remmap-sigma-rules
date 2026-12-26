@@ -1,0 +1,28 @@
+title: Network Device ACL Relaxed with Permit IP Any Any Rule
+id: 76dbb95c-d539-41e9-902a-3fefb9be34fc
+status: test
+description: Detects router or firewall configuration syslog entries adding overly permissive permit-any rules.
+references:
+    - https://github.com/remmapai/remmap-netconfig-audit
+    - https://attack.mitre.org/tactics/TA0005/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.defense_evasion
+    - attack.initial_access
+logsource:
+    category: firewall
+detection:
+    selection:
+        message|contains:
+            - 'permit ip any any'
+            - 'permit any any'
+            - 'action permit source any destination any'
+    filter_remove:
+        message|contains:
+            - 'no permit ip any any'
+            - 'delete '
+    condition: selection and not filter_remove
+falsepositives:
+    - Temporary troubleshooting ACLs in isolated staging networks
+level: high

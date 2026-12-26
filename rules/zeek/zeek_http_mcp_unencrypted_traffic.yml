@@ -1,0 +1,35 @@
+title: Zeek Unencrypted HTTP MCP Protocol Traffic
+id: 21f10aac-9236-49a9-8626-6fa480cbd9c2
+status: test
+description: Detects cleartext HTTP Model Context Protocol traffic to non-loopback hosts via MCP paths or session headers.
+references:
+    - https://modelcontextprotocol.io/specification
+    - https://github.com/remmapai/remmap-zeek-ai-security
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.command_and_control
+    - attack.credential_access
+logsource:
+    product: zeek
+    service: http
+detection:
+    selection_uri:
+        uri|contains:
+            - '/mcp'
+            - '/sse'
+        method:
+            - 'POST'
+            - 'GET'
+    selection_headers:
+        client_header_names|contains:
+            - 'Mcp-Session-Id'
+            - 'MCP-Protocol-Version'
+    filter_loopback:
+        id.resp_h|startswith:
+            - '127.'
+            - '::1'
+    condition: (selection_uri or selection_headers) and not filter_loopback
+falsepositives:
+    - Internal lab MCP deployments before TLS termination is enabled
+level: high

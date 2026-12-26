@@ -1,0 +1,29 @@
+title: Zeek Cleartext Telnet Management Connection
+id: df1da1ca-1c6f-47db-b46b-660efbe0d6dc
+status: test
+description: Detects plaintext Telnet management traffic over TCP port 23 exposing credentials on the wire.
+references:
+    - https://github.com/remmapai/remmap-zeek-ai-security
+    - https://attack.mitre.org/tactics/TA0006/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.credential_access
+    - attack.lateral_movement
+logsource:
+    product: zeek
+    service: conn
+detection:
+    selection_port:
+        id.resp_p: 23
+        proto: 'tcp'
+    selection_service:
+        service: 'telnet'
+    filter_rejected:
+        conn_state:
+            - 'REJ'
+            - 'S0'
+    condition: (selection_port or selection_service) and not filter_rejected
+falsepositives:
+    - Legacy out-of-band console servers in isolated lab VLANs
+level: high

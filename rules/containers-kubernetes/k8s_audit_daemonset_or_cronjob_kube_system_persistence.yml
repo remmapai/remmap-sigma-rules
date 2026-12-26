@@ -1,0 +1,29 @@
+title: Kubernetes DaemonSet or CronJob Created in kube-system by Non-System User
+id: dcfadc81-8195-4f5e-a3c4-66d17a085876
+status: test
+description: Detects creation of DaemonSets or CronJobs in kube-system by human or non-system identities for cluster-wide persistence.
+references:
+    - https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+    - https://github.com/remmapai/remmap-kyverno-policies
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.persistence
+    - attack.execution
+logsource:
+    product: kubernetes
+    service: audit
+detection:
+    selection:
+        verb: 'create'
+        objectRef.namespace: 'kube-system'
+        objectRef.resource:
+            - 'daemonsets'
+            - 'cronjobs'
+    filter_system:
+        user.username|startswith:
+            - 'system:'
+    condition: selection and not filter_system
+falsepositives:
+    - Authorized CNI or observability agent upgrades deployed by cluster operators
+level: high

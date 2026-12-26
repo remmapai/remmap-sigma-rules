@@ -1,0 +1,32 @@
+title: Router OSPF Neighbor Adjacency Drop or Instabilities
+id: 49c4dca4-9030-4d8c-bfbe-73e994f23fb6
+status: test
+description: Detects Cisco, Juniper, or FRR OSPF syslog events showing neighbor transitions from FULL to DOWN.
+references:
+    - https://github.com/remmapai/remmap-netconfig-audit
+    - https://attack.mitre.org/tactics/TA0040/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.impact
+    - attack.discovery
+logsource:
+    category: firewall
+detection:
+    selection_ospf:
+        message|contains:
+            - 'OSPF-5-ADJCHG'
+            - 'RPD_OSPF_NBRDOWN'
+            - 'OSPF_ADJ_CHANGE'
+    selection_down:
+        message|contains:
+            - 'from FULL to DOWN'
+            - 'Dead timer expired'
+            - 'Neighbor Down'
+    filter_graceful:
+        message|contains:
+            - 'Graceful Restart'
+    condition: selection_ospf and selection_down and not filter_graceful
+falsepositives:
+    - Physical link flaps or scheduled router interface maintenance
+level: medium

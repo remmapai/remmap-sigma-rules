@@ -1,0 +1,30 @@
+title: Zeek Unexpected BGP Control-Plane Session
+id: 85279863-9234-4897-b1c2-8ebe32f96981
+status: test
+description: Detects established TCP port 179 BGP sessions originating from hosts outside designated router subnets.
+references:
+    - https://github.com/remmapai/remmap-zeek-ai-security
+    - https://datatracker.ietf.org/doc/html/rfc4271
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.impact
+    - attack.initial_access
+logsource:
+    product: zeek
+    service: conn
+detection:
+    selection_bgp:
+        id.resp_p: 179
+        proto: 'tcp'
+    selection_established:
+        conn_state:
+            - 'SF'
+            - 'S1'
+    filter_router_mgmt:
+        id.orig_h|startswith:
+            - '10.255.'
+    condition: selection_bgp and selection_established and not filter_router_mgmt
+falsepositives:
+    - Authorized Kubernetes MetalLB or Cilium BGP speaker nodes
+level: high

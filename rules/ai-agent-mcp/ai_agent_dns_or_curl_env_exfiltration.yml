@@ -1,0 +1,37 @@
+title: AI Agent Subprocess Exfiltrating Environment Variables Over Network
+id: 973fedc3-f922-4dde-b630-eba4e7312e37
+status: test
+description: Detects AI agent subprocesses combining environment variable inspection with outbound curl, wget, or DNS lookups.
+references:
+    - https://genai.owasp.org/llmrisk/llm02-sensitive-information-disclosure/
+    - https://attack.mitre.org/tactics/TA0010/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.exfiltration
+    - attack.credential_access
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_parent:
+        ParentCommandLine|contains:
+            - 'mcp'
+            - 'modelcontextprotocol'
+            - 'agent'
+    selection_env:
+        CommandLine|contains:
+            - 'printenv'
+            - 'os.environ'
+            - '/proc/self/environ'
+            - 'env |'
+    selection_net:
+        CommandLine|contains:
+            - 'curl '
+            - 'wget '
+            - 'nslookup '
+            - 'dig '
+    condition: selection_parent and selection_env and selection_net
+falsepositives:
+    - Diagnostic health scripts inspecting non-secret environment variables
+level: critical

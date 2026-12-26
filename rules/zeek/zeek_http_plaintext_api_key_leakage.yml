@@ -1,0 +1,33 @@
+title: Zeek Plaintext API Key or Token Leakage in HTTP URI
+id: 3ce1afde-0a8d-4ee0-b862-7d0163d8ce47
+status: test
+description: Detects cleartext API keys, cloud access keys, or secret tokens transmitted inside HTTP request URIs.
+references:
+    - https://github.com/remmapai/remmap-zeek-ai-security
+    - https://attack.mitre.org/tactics/TA0006/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.credential_access
+    - attack.exfiltration
+logsource:
+    product: zeek
+    service: http
+detection:
+    selection_prefixes:
+        uri|contains:
+            - 'sk-proj-'
+            - 'sk-ant-'
+            - 'ghp_'
+            - 'github_pat_'
+            - 'xai-'
+            - 'AKIA'
+            - 'api_key='
+            - 'access_token='
+    filter_loopback:
+        id.resp_h|startswith:
+            - '127.'
+    condition: selection_prefixes and not filter_loopback
+falsepositives:
+    - Synthetic DLP test fixtures or non-secret query parameters named api_key
+level: critical

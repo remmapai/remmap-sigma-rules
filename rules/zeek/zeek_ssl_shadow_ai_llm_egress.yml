@@ -1,0 +1,36 @@
+title: Zeek Shadow AI LLM Provider API TLS Egress
+id: 17385162-d70a-42ee-8a0a-c88c75353df2
+status: test
+description: Detects TLS connections to external LLM provider APIs indicating unmanaged shadow AI egress.
+references:
+    - https://github.com/remmapai/remmap-zeek-ai-security
+    - https://genai.owasp.org/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.exfiltration
+    - attack.command_and_control
+logsource:
+    product: zeek
+    service: ssl
+detection:
+    selection:
+        server_name|endswith:
+            - 'api.openai.com'
+            - 'api.anthropic.com'
+            - 'api.x.ai'
+            - 'api.deepseek.com'
+            - 'openrouter.ai'
+            - 'generativelanguage.googleapis.com'
+            - 'api.mistral.ai'
+            - 'api.groq.com'
+            - 'api.together.xyz'
+            - 'api.cohere.com'
+            - 'api.perplexity.ai'
+    filter_approved_gateway:
+        id.orig_h|startswith:
+            - '10.0.0.'
+    condition: selection and not filter_approved_gateway
+falsepositives:
+    - Approved enterprise AI gateways or developer sandboxes permitted to call external LLM APIs
+level: medium

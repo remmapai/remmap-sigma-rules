@@ -1,0 +1,26 @@
+title: Network Device Syslog Logging Disabled or Buffer Cleared
+id: eeb17cd3-9856-4147-af9a-8f6d1843cc10
+status: test
+description: Detects network device commands disabling remote syslog forwarding or clearing local audit log buffers.
+references:
+    - https://github.com/remmapai/remmap-netconfig-audit
+    - https://attack.mitre.org/tactics/TA0005/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.defense_evasion
+    - attack.impact
+logsource:
+    category: firewall
+detection:
+    selection:
+        message|contains:
+            - 'no logging host'
+            - 'no logging on'
+            - 'clear logging'
+            - 'delete system syslog'
+            - 'no logging server'
+    condition: selection
+falsepositives:
+    - Planned syslog collector IP migration during maintenance
+level: high

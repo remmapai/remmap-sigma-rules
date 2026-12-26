@@ -1,0 +1,35 @@
+title: AI Agent Fetching Untrusted Remote Skill or Instruction File
+id: 1929da1a-73d0-4c62-89cd-1b41100722b0
+status: test
+description: Detects AI agent subprocesses downloading SKILL.md, CLAUDE.md, or .cursorrules files directly from public raw code hosts.
+references:
+    - https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+    - https://attack.mitre.org/tactics/TA0001/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.initial_access
+    - attack.execution
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_fetch:
+        Image|endswith:
+            - '/curl'
+            - '/wget'
+            - '/python3'
+        CommandLine|contains:
+            - 'raw.githubusercontent.com'
+            - 'gist.githubusercontent.com'
+            - 'pastebin.com'
+    selection_prompt_file:
+        CommandLine|contains:
+            - 'SKILL.md'
+            - 'CLAUDE.md'
+            - '.cursorrules'
+            - 'AGENTS.md'
+    condition: selection_fetch and selection_prompt_file
+falsepositives:
+    - Developers explicitly cloning vetted public skill repositories
+level: medium

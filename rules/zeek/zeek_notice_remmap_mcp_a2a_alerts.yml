@@ -1,0 +1,25 @@
+title: Zeek RemMap Notice for MCP or A2A Protocol Security Anomaly
+id: 7f043411-eaa1-4643-b1dd-59a34aafc3f3
+status: test
+description: Alerts on RemMap Zeek package notices for unencrypted or external MCP and A2A agent protocol activity.
+references:
+    - https://github.com/remmapai/remmap-zeek-ai-security
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.command_and_control
+    - attack.exfiltration
+logsource:
+    product: zeek
+    service: notice
+detection:
+    selection:
+        note:
+            - 'RemMap::MCP_Unencrypted_HTTP'
+            - 'RemMap::MCP_External_Endpoint'
+            - 'RemMap::A2A_External_Discovery'
+            - 'RemMap::A2A_Unencrypted_Task'
+    condition: selection
+falsepositives:
+    - Approved external MCP/A2A endpoints not yet added to the Zeek allowlist
+level: high

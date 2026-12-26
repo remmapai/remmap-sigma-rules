@@ -1,0 +1,32 @@
+title: Zeek Unauthorized DNS-over-HTTPS Resolver Egress
+id: ba507c6c-a5b4-48f1-8632-0ef1a4d96716
+status: test
+description: Detects TLS connections to public DNS-over-HTTPS resolvers bypassing internal DNS monitoring controls.
+references:
+    - https://github.com/remmapai/remmap-zeek-ai-security
+    - https://attack.mitre.org/tactics/TA0011/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.command_and_control
+    - attack.defense_evasion
+logsource:
+    product: zeek
+    service: ssl
+detection:
+    selection:
+        server_name:
+            - 'dns.google'
+            - 'cloudflare-dns.com'
+            - 'mozilla.cloudflare-dns.com'
+            - 'dns.quad9.net'
+            - 'doh.opendns.com'
+            - 'dns.nextdns.io'
+            - 'doh.cleanbrowsing.org'
+    filter_dns_forwarders:
+        id.orig_h|startswith:
+            - '10.0.53.'
+    condition: selection and not filter_dns_forwarders
+falsepositives:
+    - Managed browsers configured with an approved DoH resolver policy
+level: medium

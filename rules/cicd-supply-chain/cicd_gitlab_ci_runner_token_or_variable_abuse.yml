@@ -1,0 +1,27 @@
+title: GitLab CI Variable Masking Weakened or Unexpected Runner Registered
+id: a98cfe46-adc4-4078-8acb-855fcc3690f2
+status: test
+description: Detects GitLab audit events indicating CI/CD variable updates removing protection or unexpected runner registrations.
+references:
+    - https://docs.gitlab.com/ee/administration/audit_event_reports.html
+    - https://github.com/remmapai/remmap-ci-audit
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.credential_access
+    - attack.persistence
+logsource:
+    product: gitlab
+    service: audit
+detection:
+    selection_var:
+        event_name:
+            - 'ci_variable_updated'
+            - 'ci_variable_created'
+        details.masked: false
+    selection_runner:
+        event_name: 'runner_registered'
+    condition: selection_var or selection_runner
+falsepositives:
+    - Non-secret CI build flags or planned runner autoscaling events
+level: medium

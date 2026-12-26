@@ -1,0 +1,30 @@
+title: CI Runner Publishing Package to Public Registry Outside Release Context
+id: 054b568a-820c-45a3-85c4-f7e22b82f4be
+status: test
+description: Detects package publication commands targeting public npm, PyPI, or container registries from CI build runners.
+references:
+    - https://github.com/remmapai/remmap-ci-audit
+    - https://attack.mitre.org/tactics/TA0010/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.exfiltration
+    - attack.impact
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection:
+        CommandLine|contains:
+            - 'npm publish --access public'
+            - 'twine upload'
+            - 'cargo publish'
+            - 'gem push'
+    filter_dry_run:
+        CommandLine|contains:
+            - '--dry-run'
+            - 'test.pypi.org'
+    condition: selection and not filter_dry_run
+falsepositives:
+    - Approved tagged release workflows publishing open-source packages
+level: medium

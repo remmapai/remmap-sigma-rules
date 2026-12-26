@@ -1,0 +1,27 @@
+title: GitHub Organization Webhook or Write-Enabled Deploy Key Added
+id: 0d8b87d4-aae8-474a-bf09-868e14d6ae6d
+status: test
+description: Detects GitHub audit log events creating repository/organization webhooks or deploy keys for persistence and data exfiltration.
+references:
+    - https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization
+    - https://github.com/remmapai/remmap-ci-audit
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.persistence
+    - attack.exfiltration
+logsource:
+    product: github
+    service: audit
+detection:
+    selection:
+        action:
+            - 'hook.create'
+            - 'public_key.create'
+            - 'repo.add_member'
+    filter_readonly_key:
+        read_only: true
+    condition: selection and not filter_readonly_key
+falsepositives:
+    - Authorized CI/CD platform integrations or release automation onboarding
+level: high

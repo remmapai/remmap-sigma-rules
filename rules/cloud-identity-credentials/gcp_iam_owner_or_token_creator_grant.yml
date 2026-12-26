@@ -1,0 +1,29 @@
+title: GCP IAM Policy Modified to Grant Owner or Token Creator Role
+id: 69dd0e53-2841-4fd3-aa17-ba7e1c1733e3
+status: test
+description: Detects GCP SetIamPolicy audit events granting high-privilege roles such as Owner, Editor, or ServiceAccountTokenCreator.
+references:
+    - https://cloud.google.com/iam/docs/audit-logging
+    - https://github.com/remmapai/remmap-iam-audit
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.privilege_escalation
+    - attack.persistence
+logsource:
+    product: gcp
+    service: gcp.audit
+detection:
+    selection_method:
+        gcp.audit.method_name|endswith:
+            - 'SetIamPolicy'
+    selection_roles:
+        gcp.audit.request.policy.bindings.role:
+            - 'roles/owner'
+            - 'roles/editor'
+            - 'roles/iam.serviceAccountTokenCreator'
+            - 'roles/iam.securityAdmin'
+    condition: selection_method and selection_roles
+falsepositives:
+    - Approved GCP project bootstrap via organization Terraform modules
+level: high

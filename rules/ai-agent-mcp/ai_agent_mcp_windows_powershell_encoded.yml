@@ -1,0 +1,42 @@
+title: Windows AI IDE or MCP Server Spawning Encoded PowerShell or LOLBin
+id: 47bc17fb-ff07-44f2-8993-07507683e856
+status: test
+description: Detects Windows AI IDE or MCP runtime parent processes spawning encoded PowerShell or living-off-the-land downloaders.
+references:
+    - https://genai.owasp.org/llmrisk/llm06-excessive-agency/
+    - https://attack.mitre.org/tactics/TA0002/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.execution
+    - attack.defense_evasion
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_parent:
+        ParentImage|endswith:
+            - '\Cursor.exe'
+            - '\Claude.exe'
+            - '\node.exe'
+            - '\python.exe'
+        ParentCommandLine|contains:
+            - 'mcp'
+            - 'modelcontextprotocol'
+            - 'agent'
+    selection_child:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+            - '\certutil.exe'
+            - '\bitsadmin.exe'
+        CommandLine|contains:
+            - '-enc'
+            - '-EncodedCommand'
+            - 'DownloadString'
+            - '-urlcache'
+            - '/transfer'
+    condition: selection_parent and selection_child
+falsepositives:
+    - Signed enterprise PowerShell helper scripts invoked by vetted Windows MCP tools
+level: critical

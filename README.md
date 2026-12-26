@@ -1,82 +1,128 @@
 # remmap-sigma-rules
 
-Open-source Sigma 2.0 detection rule pack by [RemMap](https://remmap.com) covering AI agents/MCP runtimes, CI/CD supply chain, containers & Kubernetes, DNS/BGP/network infrastructure, and cloud IAM/credentials.
+Open-source Sigma 2.0 detection rule pack by [RemMap](https://remmap.com) covering Zeek network & AI protocol telemetry, AI agents/MCP runtimes, cloud IAM & credentials, network/DNS/BGP infrastructure, CI/CD supply chain, and containers/Kubernetes.
 
-Every rule is validated with `pySigma` and tested to compile cleanly to **Splunk SPL**, **Elasticsearch Lucene**, and **Microsoft Sentinel KQL**.
+All **104 rules** are validated with `pySigma`, verified with positive/negative event matching tests, and compiled cleanly to **Splunk SPL**, **Elasticsearch Lucene**, and **Microsoft Sentinel KQL**.
 
 ## Quick Start
 
 ```bash
 pip install pysigma pysigma-backend-splunk pysigma-backend-elasticsearch pysigma-backend-kusto pytest pyyaml
 
-# Validate all 52 rules and compile SIEM query packs to dist/
+# Validate all 104 rules and export compiled SIEM query packs to dist/
 python scripts/validate_and_compile.py --export dist
 
-# Run the test suite
+# Run validation, backend compilation, and positive/negative matching tests
 pytest -v
+```
+
+### Convert Individual Rules with `sigma-cli`
+
+```bash
+# Splunk SPL
+sigma convert -t splunk -p sysmon rules/ai-agent-mcp/
+
+# Elasticsearch Lucene
+sigma convert -t lucene rules/zeek/
+
+# Microsoft Sentinel KQL
+sigma convert -t kusto rules/cloud-identity-credentials/
 ```
 
 ## Summary
 
 | Category | Directory | Rules |
 | --- | --- | ---: |
-| AI Agents & MCP Runtime | `rules/ai-agent-mcp/` | 12 |
-| CI/CD & Supply Chain | `rules/cicd-supply-chain/` | 10 |
-| Containers & Kubernetes | `rules/containers-kubernetes/` | 10 |
-| Network, DNS & BGP Infrastructure | `rules/network-dns-bgp/` | 10 |
-| Cloud Identity & Credentials | `rules/cloud-identity-credentials/` | 10 |
-| **Total** | | **52** |
+| Zeek Network & AI Security (paired with remmap-zeek-ai-security) | `rules/zeek/` | 14 |
+| AI Agents & MCP Runtime | `rules/ai-agent-mcp/` | 20 |
+| Cloud Identity & Credentials (paired with remmap-iam-audit) | `rules/cloud-identity-credentials/` | 20 |
+| Network, DNS & BGP Infrastructure (paired with remmap-netconfig-audit) | `rules/network-dns-bgp/` | 18 |
+| CI/CD & Supply Chain (paired with remmap-ci-audit) | `rules/cicd-supply-chain/` | 16 |
+| Containers & Kubernetes (paired with remmap-kyverno-policies) | `rules/containers-kubernetes/` | 16 |
+| **Total** | | **104** |
+
+## Related RemMap Ecosystem Tools
+
+- [RemMap Tools Directory](https://remmap.com/tools) — Full catalog of free open-source security CLIs, SIEM/NSM packs, and agent skills
+- [remmap-zeek-ai-security](https://github.com/remmapai/remmap-zeek-ai-security) — Zeek NSM package whose notices and logs pair directly with `rules/zeek/`
+- [remmap-iam-audit](https://github.com/remmapai/remmap-iam-audit) — Cloud IAM auditing CLI paired with `rules/cloud-identity-credentials/`
+- [remmap-netconfig-audit](https://github.com/remmapai/remmap-netconfig-audit) — Router/switch/BGP/OSPF config auditor paired with `rules/network-dns-bgp/`
+- [remmap-ci-audit](https://github.com/remmapai/remmap-ci-audit) — CI/CD supply-chain auditor paired with `rules/cicd-supply-chain/`
+- [remmap-kyverno-policies](https://github.com/remmapai/remmap-kyverno-policies) — Kubernetes admission policies paired with `rules/containers-kubernetes/`
+- [remmap-wazuh-rules](https://github.com/remmapai/remmap-wazuh-rules) — Native Wazuh XML detection ruleset
 
 ## Rule Catalog
 
-### AI Agents & MCP Runtime (12 rules)
+### Zeek Network & AI Security (paired with remmap-zeek-ai-security) (14 rules)
 
 | Rule | Level | Status | File |
 | --- | --- | --- | --- |
+| Zeek Cleartext Telnet Management Connection | `high` | `test` | [`zeek_conn_telnet_cleartext_mgmt.yml`](rules/zeek/zeek_conn_telnet_cleartext_mgmt.yml) |
+| Zeek Unexpected BGP Control-Plane Session | `high` | `test` | [`zeek_conn_unexpected_bgp_peer.yml`](rules/zeek/zeek_conn_unexpected_bgp_peer.yml) |
+| Zeek Suspicious DNS TXT or NULL Tunneling Query | `high` | `test` | [`zeek_dns_tunneling_txt_null_anomaly.yml`](rules/zeek/zeek_dns_tunneling_txt_null_anomaly.yml) |
+| Zeek Unauthorized DNS-over-HTTPS Resolver Egress | `medium` | `test` | [`zeek_dns_unauthorized_doh_egress.yml`](rules/zeek/zeek_dns_unauthorized_doh_egress.yml) |
+| Zeek External A2A Agent Card Discovery or Task Submission | `medium` | `test` | [`zeek_http_a2a_agent_card_external_discovery.yml`](rules/zeek/zeek_http_a2a_agent_card_external_discovery.yml) |
+| Zeek Cloud IMDSv1 Credential Endpoint Access | `critical` | `test` | [`zeek_http_cloud_imdsv1_credential_access.yml`](rules/zeek/zeek_http_cloud_imdsv1_credential_access.yml) |
+| Zeek Unencrypted HTTP MCP Protocol Traffic | `high` | `test` | [`zeek_http_mcp_unencrypted_traffic.yml`](rules/zeek/zeek_http_mcp_unencrypted_traffic.yml) |
+| Zeek Plaintext API Key or Token Leakage in HTTP URI | `critical` | `test` | [`zeek_http_plaintext_api_key_leakage.yml`](rules/zeek/zeek_http_plaintext_api_key_leakage.yml) |
+| Zeek RemMap Notice for DNS Exfiltration or Unauthorized DoH | `high` | `test` | [`zeek_notice_remmap_dns_exfil_alerts.yml`](rules/zeek/zeek_notice_remmap_dns_exfil_alerts.yml) |
+| Zeek RemMap Notice for MCP or A2A Protocol Security Anomaly | `high` | `test` | [`zeek_notice_remmap_mcp_a2a_alerts.yml`](rules/zeek/zeek_notice_remmap_mcp_a2a_alerts.yml) |
+| Zeek RemMap Notice for Control-Plane, IMDSv1, or Cleartext Key Exposure | `critical` | `test` | [`zeek_notice_remmap_net_imds_cred_alerts.yml`](rules/zeek/zeek_notice_remmap_net_imds_cred_alerts.yml) |
+| Zeek RemMap Notice for Shadow AI LLM Egress or Burst | `medium` | `test` | [`zeek_notice_remmap_shadow_ai_alerts.yml`](rules/zeek/zeek_notice_remmap_shadow_ai_alerts.yml) |
+| Zeek Plaintext SNMPv1 or SNMPv2c Community Traffic | `medium` | `test` | [`zeek_snmp_cleartext_v1_v2c_community.yml`](rules/zeek/zeek_snmp_cleartext_v1_v2c_community.yml) |
+| Zeek Shadow AI LLM Provider API TLS Egress | `medium` | `test` | [`zeek_ssl_shadow_ai_llm_egress.yml`](rules/zeek/zeek_ssl_shadow_ai_llm_egress.yml) |
+
+### AI Agents & MCP Runtime (20 rules)
+
+| Rule | Level | Status | File |
+| --- | --- | --- | --- |
+| AI Agent Subprocess Accessing Browser Credentials or Keychain | `critical` | `test` | [`ai_agent_browser_cookie_keychain_theft.yml`](rules/ai-agent-mcp/ai_agent_browser_cookie_keychain_theft.yml) |
 | Bulk Secret Pattern Scraping by AI Agent Subprocess | `high` | `test` | [`ai_agent_bulk_secret_scraping.yml`](rules/ai-agent-mcp/ai_agent_bulk_secret_scraping.yml) |
+| AI Agent Subprocess Exfiltrating Environment Variables Over Network | `critical` | `test` | [`ai_agent_dns_or_curl_env_exfiltration.yml`](rules/ai-agent-mcp/ai_agent_dns_or_curl_env_exfiltration.yml) |
 | Git Hook Tampering or Unauthorized Remote Rewrite by AI Agent | `high` | `test` | [`ai_agent_git_hook_or_remote_tampering.yml`](rules/ai-agent-mcp/ai_agent_git_hook_or_remote_tampering.yml) |
 | AI Agent Instruction or MCP Config File Modified by Untrusted Process | `high` | `test` | [`ai_agent_instruction_file_tampering.yml`](rules/ai-agent-mcp/ai_agent_instruction_file_tampering.yml) |
+| Unauthenticated Remote Ollama Model Pull or Creation | `high` | `test` | [`ai_agent_local_ollama_remote_model_pull.yml`](rules/ai-agent-mcp/ai_agent_local_ollama_remote_model_pull.yml) |
+| Unauthorized vLLM or LiteLLM Gateway Admin Mutation | `high` | `test` | [`ai_agent_local_vllm_litellm_admin_abuse.yml`](rules/ai-agent-mcp/ai_agent_local_vllm_litellm_admin_abuse.yml) |
 | AI Agent or MCP Server Reading Sensitive Credential Files | `high` | `test` | [`ai_agent_mcp_credential_file_access.yml`](rules/ai-agent-mcp/ai_agent_mcp_credential_file_access.yml) |
 | Encoded or Obfuscated Command Spawned by AI Agent Process | `high` | `test` | [`ai_agent_mcp_encoded_command_exec.yml`](rules/ai-agent-mcp/ai_agent_mcp_encoded_command_exec.yml) |
 | Untrusted Ephemeral Remote Package Execution by MCP Server | `medium` | `test` | [`ai_agent_mcp_ephemeral_package_exec.yml`](rules/ai-agent-mcp/ai_agent_mcp_ephemeral_package_exec.yml) |
 | Reverse Shell or Tunnel Binary Spawned by AI Agent or MCP Process | `critical` | `test` | [`ai_agent_mcp_reverse_shell_tunnel.yml`](rules/ai-agent-mcp/ai_agent_mcp_reverse_shell_tunnel.yml) |
 | AI Agent or MCP Server Spawning Shell or Remote Script Execution | `high` | `test` | [`ai_agent_mcp_shell_or_remote_exec.yml`](rules/ai-agent-mcp/ai_agent_mcp_shell_or_remote_exec.yml) |
+| Windows AI IDE or MCP Server Spawning Encoded PowerShell or LOLBin | `critical` | `test` | [`ai_agent_mcp_windows_powershell_encoded.yml`](rules/ai-agent-mcp/ai_agent_mcp_windows_powershell_encoded.yml) |
 | Persistence Mechanism Created by AI Agent Subprocess | `high` | `test` | [`ai_agent_persistence_creation.yml`](rules/ai-agent-mcp/ai_agent_persistence_creation.yml) |
+| Rogue MCP Server Registered in IDE or Agent Configuration | `high` | `test` | [`ai_agent_rogue_mcp_config_registration.yml`](rules/ai-agent-mcp/ai_agent_rogue_mcp_config_registration.yml) |
 | AI Agent Runtime SSRF to Cloud Metadata Endpoints | `critical` | `test` | [`ai_agent_runtime_ssrf_metadata.yml`](rules/ai-agent-mcp/ai_agent_runtime_ssrf_metadata.yml) |
+| AI Code-Execution Agent Attempting Sandbox or Container Breakout | `critical` | `test` | [`ai_agent_sandbox_container_escape_attempt.yml`](rules/ai-agent-mcp/ai_agent_sandbox_container_escape_attempt.yml) |
+| AI Agent Fetching Untrusted Remote Skill or Instruction File | `medium` | `test` | [`ai_agent_skill_prompt_file_remote_fetch.yml`](rules/ai-agent-mcp/ai_agent_skill_prompt_file_remote_fetch.yml) |
 | LLM Gateway Prompt Injection or API Key Abuse Indicators | `medium` | `test` | [`llm_gateway_prompt_injection_or_key_abuse.yml`](rules/ai-agent-mcp/llm_gateway_prompt_injection_or_key_abuse.yml) |
 | MCP HTTP or SSE Server Bound to Wildcard Interface | `medium` | `test` | [`mcp_http_server_wildcard_bind.yml`](rules/ai-agent-mcp/mcp_http_server_wildcard_bind.yml) |
 
-### CI/CD & Supply Chain (10 rules)
+### Cloud Identity & Credentials (paired with remmap-iam-audit) (20 rules)
 
 | Rule | Level | Status | File |
 | --- | --- | --- | --- |
-| CI Container Build Using Host Network or Mounting Host Secret Paths | `medium` | `test` | [`cicd_container_build_host_network_or_secrets.yml`](rules/cicd-supply-chain/cicd_container_build_host_network_or_secrets.yml) |
-| CI Runner Querying Cloud Instance Metadata Service | `high` | `test` | [`cicd_runner_cloud_metadata_access.yml`](rules/cicd-supply-chain/cicd_runner_cloud_metadata_access.yml) |
-| CI Runner Outbound Connection to Webhook or OAST Exfiltration Endpoint | `critical` | `test` | [`cicd_runner_outbound_exfil_webhook.yml`](rules/cicd-supply-chain/cicd_runner_outbound_exfil_webhook.yml) |
-| CI Runner Executing Unverified Remote Shell One-Liner | `high` | `test` | [`cicd_runner_remote_script_exec.yml`](rules/cicd-supply-chain/cicd_runner_remote_script_exec.yml) |
-| CI Runner Exfiltrating Pipeline or OIDC Token Variables | `critical` | `test` | [`cicd_runner_token_exfiltration.yml`](rules/cicd-supply-chain/cicd_runner_token_exfiltration.yml) |
-| Unexpected Self-Hosted CI Runner Registration | `medium` | `test` | [`cicd_self_hosted_runner_registration_anomaly.yml`](rules/cicd-supply-chain/cicd_self_hosted_runner_registration_anomaly.yml) |
-| Release Pipeline Bypassing Artifact Signing or Provenance Attestation | `medium` | `test` | [`cicd_unsigned_release_or_attestation_bypass.yml`](rules/cicd-supply-chain/cicd_unsigned_release_or_attestation_bypass.yml) |
-| GitHub Repository Security Controls Disabled or Weakened | `high` | `test` | [`github_audit_security_controls_weakened.yml`](rules/cicd-supply-chain/github_audit_security_controls_weakened.yml) |
-| GitHub Workflow Modified with Dangerous pull_request_target Checkout | `high` | `test` | [`github_workflow_pr_target_untrusted_checkout.yml`](rules/cicd-supply-chain/github_workflow_pr_target_untrusted_checkout.yml) |
-| Package Manager Lifecycle Script Spawning Shell or Reading Credentials | `high` | `test` | [`pkg_manager_lifecycle_script_abuse.yml`](rules/cicd-supply-chain/pkg_manager_lifecycle_script_abuse.yml) |
+| AWS Root Account Usage or Cross-User IAM Access Key Creation | `high` | `test` | [`aws_cloudtrail_root_usage_or_cross_user_key.yml`](rules/cloud-identity-credentials/aws_cloudtrail_root_usage_or_cross_user_key.yml) |
+| AWS IAM High-Privilege Managed Policy Attached | `high` | `test` | [`aws_iam_admin_policy_attached.yml`](rules/cloud-identity-credentials/aws_iam_admin_policy_attached.yml) |
+| AWS IAM Role Trust Policy Modified with Wildcard or External OIDC Principal | `critical` | `test` | [`aws_iam_assume_role_policy_wildcard_or_oidc_backdoor.yml`](rules/cloud-identity-credentials/aws_iam_assume_role_policy_wildcard_or_oidc_backdoor.yml) |
+| AWS IAM Inline Policy Embedded with Wildcard Action Privileges | `critical` | `test` | [`aws_iam_inline_wildcard_policy_escalation.yml`](rules/cloud-identity-credentials/aws_iam_inline_wildcard_policy_escalation.yml) |
+| AWS IAM Console Login Profile Created or Updated | `high` | `test` | [`aws_iam_login_profile_console_persistence.yml`](rules/cloud-identity-credentials/aws_iam_login_profile_console_persistence.yml) |
+| AWS STS Denied Cross-Account Role Assumption Attempt | `medium` | `test` | [`aws_sts_cross_account_role_enumeration.yml`](rules/cloud-identity-credentials/aws_sts_cross_account_role_enumeration.yml) |
+| Azure High-Privilege Owner or User Access Administrator Role Assigned | `critical` | `test` | [`azure_activity_owner_or_uaa_role_assignment.yml`](rules/cloud-identity-credentials/azure_activity_owner_or_uaa_role_assignment.yml) |
+| Azure Entra ID Application Credential or Federated Identity Added | `high` | `test` | [`azure_entra_app_credential_or_federated_injection.yml`](rules/cloud-identity-credentials/azure_entra_app_credential_or_federated_injection.yml) |
+| Azure Entra ID Conditional Access Policy Disabled or Deleted | `critical` | `test` | [`azure_entra_conditional_access_policy_disabled.yml`](rules/cloud-identity-credentials/azure_entra_conditional_access_policy_disabled.yml) |
+| Cleartext API Key or Token Written to Shell History or Temporary Directory | `high` | `test` | [`cleartext_api_token_in_history_or_tmp.yml`](rules/cloud-identity-credentials/cleartext_api_token_in_history_or_tmp.yml) |
+| Cloud Audit Trail Stopped, Deleted, or Logging Disabled | `critical` | `test` | [`cloud_audit_logging_stopped_or_deleted.yml`](rules/cloud-identity-credentials/cloud_audit_logging_stopped_or_deleted.yml) |
+| Anomalous AWS Instance Role Credential Usage from External IP | `high` | `test` | [`cloud_imdsv1_credential_theft_external_ip.yml`](rules/cloud-identity-credentials/cloud_imdsv1_credential_theft_external_ip.yml) |
+| Cloud Service Account Key or OIDC Federated Identity Provider Added | `high` | `test` | [`cloud_sa_key_or_oidc_federated_cred_added.yml`](rules/cloud-identity-credentials/cloud_sa_key_or_oidc_federated_cred_added.yml) |
+| Cloud Storage Bucket Policy Changed to Public Access | `high` | `test` | [`cloud_storage_bucket_public_access_policy.yml`](rules/cloud-identity-credentials/cloud_storage_bucket_public_access_policy.yml) |
+| GCP IAM Policy Modified to Grant Owner or Token Creator Role | `high` | `test` | [`gcp_iam_owner_or_token_creator_grant.yml`](rules/cloud-identity-credentials/gcp_iam_owner_or_token_creator_grant.yml) |
+| GCP Workload Identity Pool Provider Created or Modified | `high` | `test` | [`gcp_workload_identity_pool_provider_created.yml`](rules/cloud-identity-credentials/gcp_workload_identity_pool_provider_created.yml) |
+| GitHub OAuth App or Personal Access Token Granted Admin or Workflow Scope | `high` | `test` | [`github_oauth_or_pat_overly_broad_scope.yml`](rules/cloud-identity-credentials/github_oauth_or_pat_overly_broad_scope.yml) |
+| Identity Provider MFA Disabled or Virtual MFA Device Deleted | `high` | `test` | [`idp_mfa_disabled_or_recovery_regenerated.yml`](rules/cloud-identity-credentials/idp_mfa_disabled_or_recovery_regenerated.yml) |
+| Secrets Manager Bulk Secret Retrieval or Listing | `medium` | `test` | [`secrets_manager_bulk_secret_read.yml`](rules/cloud-identity-credentials/secrets_manager_bulk_secret_read.yml) |
+| SSH authorized_keys Tampering or sshd_config Weakening | `high` | `test` | [`ssh_authorized_keys_or_sshd_config_tampering.yml`](rules/cloud-identity-credentials/ssh_authorized_keys_or_sshd_config_tampering.yml) |
 
-### Containers & Kubernetes (10 rules)
-
-| Rule | Level | Status | File |
-| --- | --- | --- | --- |
-| Container Escape Attempt via Namespace or Chroot Utilities | `critical` | `test` | [`container_escape_namespace_tools.yml`](rules/containers-kubernetes/container_escape_namespace_tools.yml) |
-| Process Executed from Temporary or Shared Memory Directory | `medium` | `test` | [`container_exec_from_tmp_or_shm.yml`](rules/containers-kubernetes/container_exec_from_tmp_or_shm.yml) |
-| Kubernetes Admission Webhook Deleted or Set to Ignore Failures | `high` | `test` | [`k8s_audit_admission_webhook_weakened.yml`](rules/containers-kubernetes/k8s_audit_admission_webhook_weakened.yml) |
-| Kubernetes Secrets Listed Across Namespaces by Non-System Identity | `high` | `test` | [`k8s_audit_bulk_secrets_list_non_system.yml`](rules/containers-kubernetes/k8s_audit_bulk_secrets_list_non_system.yml) |
-| Kubernetes ClusterRoleBinding Granting Cluster-Admin or Wildcard Permissions | `critical` | `test` | [`k8s_audit_cluster_admin_or_wildcard_rbac.yml`](rules/containers-kubernetes/k8s_audit_cluster_admin_or_wildcard_rbac.yml) |
-| Kubernetes Pod Mounting Container Runtime Socket | `critical` | `test` | [`k8s_audit_container_runtime_socket_mount.yml`](rules/containers-kubernetes/k8s_audit_container_runtime_socket_mount.yml) |
-| Kubernetes Pod Created with Host Network, PID, or IPC Namespace | `high` | `test` | [`k8s_audit_host_namespace_pod_created.yml`](rules/containers-kubernetes/k8s_audit_host_namespace_pod_created.yml) |
-| Kubernetes Pod Exec into Sensitive System Namespace | `high` | `test` | [`k8s_audit_pods_exec_sensitive_namespace.yml`](rules/containers-kubernetes/k8s_audit_pods_exec_sensitive_namespace.yml) |
-| Kubernetes Privileged Container Created | `high` | `test` | [`k8s_audit_privileged_container_created.yml`](rules/containers-kubernetes/k8s_audit_privileged_container_created.yml) |
-| Kubernetes Pod Mounting Sensitive Host Paths | `high` | `test` | [`k8s_audit_sensitive_hostpath_mount.yml`](rules/containers-kubernetes/k8s_audit_sensitive_hostpath_mount.yml) |
-
-### Network, DNS & BGP Infrastructure (10 rules)
+### Network, DNS & BGP Infrastructure (paired with remmap-netconfig-audit) (18 rules)
 
 | Rule | Level | Status | File |
 | --- | --- | --- | --- |
@@ -87,24 +133,59 @@ pytest -v
 | Potential DNS Tunneling via Abnormally Long Subdomain Query | `medium` | `test` | [`dns_tunneling_long_subdomain_query.yml`](rules/network-dns-bgp/dns_tunneling_long_subdomain_query.yml) |
 | Unauthorized DNS Zone Transfer Request (AXFR or IXFR) | `high` | `test` | [`dns_unauthorized_zone_transfer.yml`](rules/network-dns-bgp/dns_unauthorized_zone_transfer.yml) |
 | Firewall Rule Exposing Management Ports to 0.0.0.0/0 | `high` | `test` | [`firewall_wildcard_mgmt_port_exposure.yml`](rules/network-dns-bgp/firewall_wildcard_mgmt_port_exposure.yml) |
+| Network Device Local Privilege-15 User Created or AAA Fallback Triggered | `high` | `test` | [`netdev_aaa_tacacs_radius_fallback_or_priv15_user.yml`](rules/network-dns-bgp/netdev_aaa_tacacs_radius_fallback_or_priv15_user.yml) |
+| Network Device ACL Relaxed with Permit IP Any Any Rule | `high` | `test` | [`netdev_acl_permit_ip_any_any_relaxation.yml`](rules/network-dns-bgp/netdev_acl_permit_ip_any_any_relaxation.yml) |
+| Router BGP Maximum Prefix Limit Exceeded or Route Leak Indicator | `high` | `test` | [`netdev_bgp_prefix_limit_or_route_leak_alert.yml`](rules/network-dns-bgp/netdev_bgp_prefix_limit_or_route_leak_alert.yml) |
+| Network Device NTP Server or DNS Resolver Reconfigured | `medium` | `test` | [`netdev_ntp_or_dns_resolver_hijack.yml`](rules/network-dns-bgp/netdev_ntp_or_dns_resolver_hijack.yml) |
+| Router OSPF Neighbor Adjacency Drop or Instabilities | `medium` | `test` | [`netdev_ospf_neighbor_flap_or_lsa_flood.yml`](rules/network-dns-bgp/netdev_ospf_neighbor_flap_or_lsa_flood.yml) |
 | Network Device Running Configuration Exfiltrated or Modified | `medium` | `test` | [`netdev_running_config_modified_or_exfiltrated.yml`](rules/network-dns-bgp/netdev_running_config_modified_or_exfiltrated.yml) |
+| Network Device Plaintext SNMP Community String Configured | `high` | `test` | [`netdev_snmp_community_string_modified.yml`](rules/network-dns-bgp/netdev_snmp_community_string_modified.yml) |
+| Network Device VTY Line Downgraded to Allow Plaintext Telnet | `high` | `test` | [`netdev_ssh_telnet_vty_transport_downgrade.yml`](rules/network-dns-bgp/netdev_ssh_telnet_vty_transport_downgrade.yml) |
+| Network Device Syslog Logging Disabled or Buffer Cleared | `high` | `test` | [`netdev_syslog_logging_disabled_or_cleared.yml`](rules/network-dns-bgp/netdev_syslog_logging_disabled_or_cleared.yml) |
 | OSPF Authentication Disabled or Rogue Neighbor Adjacency | `high` | `test` | [`ospf_auth_disabled_or_rogue_adjacency.yml`](rules/network-dns-bgp/ospf_auth_disabled_or_rogue_adjacency.yml) |
 | Proxy or Ingress TLS Downgrade or Certificate Verification Bypass | `medium` | `test` | [`proxy_tls_downgrade_or_cert_verify_bypass.yml`](rules/network-dns-bgp/proxy_tls_downgrade_or_cert_verify_bypass.yml) |
 
-### Cloud Identity & Credentials (10 rules)
+### CI/CD & Supply Chain (paired with remmap-ci-audit) (16 rules)
 
 | Rule | Level | Status | File |
 | --- | --- | --- | --- |
-| AWS Root Account Usage or Cross-User IAM Access Key Creation | `high` | `test` | [`aws_cloudtrail_root_usage_or_cross_user_key.yml`](rules/cloud-identity-credentials/aws_cloudtrail_root_usage_or_cross_user_key.yml) |
-| Cleartext API Key or Token Written to Shell History or Temporary Directory | `high` | `test` | [`cleartext_api_token_in_history_or_tmp.yml`](rules/cloud-identity-credentials/cleartext_api_token_in_history_or_tmp.yml) |
-| Cloud Audit Trail Stopped, Deleted, or Logging Disabled | `critical` | `test` | [`cloud_audit_logging_stopped_or_deleted.yml`](rules/cloud-identity-credentials/cloud_audit_logging_stopped_or_deleted.yml) |
-| Anomalous AWS Instance Role Credential Usage from External IP | `high` | `test` | [`cloud_imdsv1_credential_theft_external_ip.yml`](rules/cloud-identity-credentials/cloud_imdsv1_credential_theft_external_ip.yml) |
-| Cloud Service Account Key or OIDC Federated Identity Provider Added | `high` | `test` | [`cloud_sa_key_or_oidc_federated_cred_added.yml`](rules/cloud-identity-credentials/cloud_sa_key_or_oidc_federated_cred_added.yml) |
-| Cloud Storage Bucket Policy Changed to Public Access | `high` | `test` | [`cloud_storage_bucket_public_access_policy.yml`](rules/cloud-identity-credentials/cloud_storage_bucket_public_access_policy.yml) |
-| GitHub OAuth App or Personal Access Token Granted Admin or Workflow Scope | `high` | `test` | [`github_oauth_or_pat_overly_broad_scope.yml`](rules/cloud-identity-credentials/github_oauth_or_pat_overly_broad_scope.yml) |
-| Identity Provider MFA Disabled or Virtual MFA Device Deleted | `high` | `test` | [`idp_mfa_disabled_or_recovery_regenerated.yml`](rules/cloud-identity-credentials/idp_mfa_disabled_or_recovery_regenerated.yml) |
-| Secrets Manager Bulk Secret Retrieval or Listing | `medium` | `test` | [`secrets_manager_bulk_secret_read.yml`](rules/cloud-identity-credentials/secrets_manager_bulk_secret_read.yml) |
-| SSH authorized_keys Tampering or sshd_config Weakening | `high` | `test` | [`ssh_authorized_keys_or_sshd_config_tampering.yml`](rules/cloud-identity-credentials/ssh_authorized_keys_or_sshd_config_tampering.yml) |
+| CI Runner Publishing Package to Public Registry Outside Release Context | `medium` | `test` | [`cicd_artifact_registry_public_package_publish.yml`](rules/cicd-supply-chain/cicd_artifact_registry_public_package_publish.yml) |
+| CI Container Build Using Host Network or Mounting Host Secret Paths | `medium` | `test` | [`cicd_container_build_host_network_or_secrets.yml`](rules/cicd-supply-chain/cicd_container_build_host_network_or_secrets.yml) |
+| GitHub Actions Cache Service Anomalous Direct Write | `high` | `test` | [`cicd_github_actions_cache_poisoning_or_tampering.yml`](rules/cicd-supply-chain/cicd_github_actions_cache_poisoning_or_tampering.yml) |
+| GitHub Organization Webhook or Write-Enabled Deploy Key Added | `high` | `test` | [`cicd_github_org_webhook_or_deploy_key_added.yml`](rules/cicd-supply-chain/cicd_github_org_webhook_or_deploy_key_added.yml) |
+| CI Runner Encoding or Dumping Secret Environment Variables | `critical` | `test` | [`cicd_github_workflow_dispatch_secret_dump.yml`](rules/cicd-supply-chain/cicd_github_workflow_dispatch_secret_dump.yml) |
+| GitLab CI Variable Masking Weakened or Unexpected Runner Registered | `medium` | `test` | [`cicd_gitlab_ci_runner_token_or_variable_abuse.yml`](rules/cicd-supply-chain/cicd_gitlab_ci_runner_token_or_variable_abuse.yml) |
+| CI Runner Harvesting Package Manager or Registry Credential Files | `high` | `test` | [`cicd_npm_pypi_docker_credential_harvesting.yml`](rules/cicd-supply-chain/cicd_npm_pypi_docker_credential_harvesting.yml) |
+| CI Runner Querying Cloud Instance Metadata Service | `high` | `test` | [`cicd_runner_cloud_metadata_access.yml`](rules/cicd-supply-chain/cicd_runner_cloud_metadata_access.yml) |
+| CI Runner Outbound Connection to Webhook or OAST Exfiltration Endpoint | `critical` | `test` | [`cicd_runner_outbound_exfil_webhook.yml`](rules/cicd-supply-chain/cicd_runner_outbound_exfil_webhook.yml) |
+| CI Runner Executing Unverified Remote Shell One-Liner | `high` | `test` | [`cicd_runner_remote_script_exec.yml`](rules/cicd-supply-chain/cicd_runner_remote_script_exec.yml) |
+| CI Runner Exfiltrating Pipeline or OIDC Token Variables | `critical` | `test` | [`cicd_runner_token_exfiltration.yml`](rules/cicd-supply-chain/cicd_runner_token_exfiltration.yml) |
+| Unexpected Self-Hosted CI Runner Registration | `medium` | `test` | [`cicd_self_hosted_runner_registration_anomaly.yml`](rules/cicd-supply-chain/cicd_self_hosted_runner_registration_anomaly.yml) |
+| Release Pipeline Bypassing Artifact Signing or Provenance Attestation | `medium` | `test` | [`cicd_unsigned_release_or_attestation_bypass.yml`](rules/cicd-supply-chain/cicd_unsigned_release_or_attestation_bypass.yml) |
+| GitHub Repository Security Controls Disabled or Weakened | `high` | `test` | [`github_audit_security_controls_weakened.yml`](rules/cicd-supply-chain/github_audit_security_controls_weakened.yml) |
+| GitHub Workflow Modified with Dangerous pull_request_target Checkout | `high` | `test` | [`github_workflow_pr_target_untrusted_checkout.yml`](rules/cicd-supply-chain/github_workflow_pr_target_untrusted_checkout.yml) |
+| Package Manager Lifecycle Script Spawning Shell or Reading Credentials | `high` | `test` | [`pkg_manager_lifecycle_script_abuse.yml`](rules/cicd-supply-chain/pkg_manager_lifecycle_script_abuse.yml) |
+
+### Containers & Kubernetes (paired with remmap-kyverno-policies) (16 rules)
+
+| Rule | Level | Status | File |
+| --- | --- | --- | --- |
+| Container Escape Attempt via Namespace or Chroot Utilities | `critical` | `test` | [`container_escape_namespace_tools.yml`](rules/containers-kubernetes/container_escape_namespace_tools.yml) |
+| Process Executed from Temporary or Shared Memory Directory | `medium` | `test` | [`container_exec_from_tmp_or_shm.yml`](rules/containers-kubernetes/container_exec_from_tmp_or_shm.yml) |
+| Kubernetes Admission Webhook Deleted or Set to Ignore Failures | `high` | `test` | [`k8s_audit_admission_webhook_weakened.yml`](rules/containers-kubernetes/k8s_audit_admission_webhook_weakened.yml) |
+| Kubernetes Unauthenticated or Anonymous API Request Succeeded | `high` | `test` | [`k8s_audit_anonymous_or_unauthenticated_api_access.yml`](rules/containers-kubernetes/k8s_audit_anonymous_or_unauthenticated_api_access.yml) |
+| Kubernetes Secrets Listed Across Namespaces by Non-System Identity | `high` | `test` | [`k8s_audit_bulk_secrets_list_non_system.yml`](rules/containers-kubernetes/k8s_audit_bulk_secrets_list_non_system.yml) |
+| Kubernetes ClusterRoleBinding Granting Cluster-Admin or Wildcard Permissions | `critical` | `test` | [`k8s_audit_cluster_admin_or_wildcard_rbac.yml`](rules/containers-kubernetes/k8s_audit_cluster_admin_or_wildcard_rbac.yml) |
+| Kubernetes Pod Mounting Container Runtime Socket | `critical` | `test` | [`k8s_audit_container_runtime_socket_mount.yml`](rules/containers-kubernetes/k8s_audit_container_runtime_socket_mount.yml) |
+| Kubernetes CertificateSigningRequest Approved for Cluster Admin Group | `high` | `test` | [`k8s_audit_csr_approval_certificate_persistence.yml`](rules/containers-kubernetes/k8s_audit_csr_approval_certificate_persistence.yml) |
+| Kubernetes DaemonSet or CronJob Created in kube-system by Non-System User | `high` | `test` | [`k8s_audit_daemonset_or_cronjob_kube_system_persistence.yml`](rules/containers-kubernetes/k8s_audit_daemonset_or_cronjob_kube_system_persistence.yml) |
+| Kubernetes Pod Created with Host Network, PID, or IPC Namespace | `high` | `test` | [`k8s_audit_host_namespace_pod_created.yml`](rules/containers-kubernetes/k8s_audit_host_namespace_pod_created.yml) |
+| Kubernetes Kyverno or OPA Gatekeeper Admission Policy Deleted | `critical` | `test` | [`k8s_audit_kyverno_or_opa_policy_deleted.yml`](rules/containers-kubernetes/k8s_audit_kyverno_or_opa_policy_deleted.yml) |
+| Kubernetes Pod Exec into Sensitive System Namespace | `high` | `test` | [`k8s_audit_pods_exec_sensitive_namespace.yml`](rules/containers-kubernetes/k8s_audit_pods_exec_sensitive_namespace.yml) |
+| Kubernetes Pod Port-Forward or Service Proxy Tunnel Initiated | `medium` | `test` | [`k8s_audit_portforward_or_proxy_tunnel_created.yml`](rules/containers-kubernetes/k8s_audit_portforward_or_proxy_tunnel_created.yml) |
+| Kubernetes Privileged Container Created | `high` | `test` | [`k8s_audit_privileged_container_created.yml`](rules/containers-kubernetes/k8s_audit_privileged_container_created.yml) |
+| Kubernetes Pod Mounting Sensitive Host Paths | `high` | `test` | [`k8s_audit_sensitive_hostpath_mount.yml`](rules/containers-kubernetes/k8s_audit_sensitive_hostpath_mount.yml) |
+| Kubernetes ServiceAccount Token Created for Privileged System Account | `high` | `test` | [`k8s_audit_serviceaccount_token_request_abuse.yml`](rules/containers-kubernetes/k8s_audit_serviceaccount_token_request_abuse.yml) |
 
 ## License
 

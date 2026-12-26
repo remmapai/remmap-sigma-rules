@@ -1,0 +1,32 @@
+title: Zeek Suspicious DNS TXT or NULL Tunneling Query
+id: 4ba187ed-f115-424a-8e8a-e2b42cf47424
+status: test
+description: Detects DNS TXT or NULL record queries with long subdomain labels indicative of DNS tunneling or exfiltration.
+references:
+    - https://github.com/remmapai/remmap-zeek-ai-security
+    - https://attack.mitre.org/tactics/TA0010/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.exfiltration
+    - attack.command_and_control
+logsource:
+    product: zeek
+    service: dns
+detection:
+    selection_qtype:
+        qtype_name:
+            - 'TXT'
+            - 'NULL'
+    selection_long_query:
+        query|re: '^[a-zA-Z0-9_-]{32,}.'
+    filter_common_txt:
+        query|startswith:
+            - '_dmarc.'
+            - '_domainkey.'
+            - '_acme-challenge.'
+            - '_spf.'
+    condition: selection_qtype and selection_long_query and not filter_common_txt
+falsepositives:
+    - Security telemetry agents or certificate validation lookups using long TXT labels
+level: high

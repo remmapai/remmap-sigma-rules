@@ -1,0 +1,30 @@
+title: Zeek External A2A Agent Card Discovery or Task Submission
+id: 8b9eb455-a1a7-4014-b022-7bf1bfe51c10
+status: test
+description: Detects Agent-to-Agent (A2A) agent card discovery or JSON-RPC task requests sent over HTTP to external hosts.
+references:
+    - https://github.com/remmapai/remmap-zeek-ai-security
+    - https://attack.mitre.org/tactics/TA0007/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.discovery
+    - attack.command_and_control
+logsource:
+    product: zeek
+    service: http
+detection:
+    selection:
+        uri|contains:
+            - '/.well-known/agent.json'
+            - '/.well-known/agent-card.json'
+            - '/tasks/send'
+    filter_internal:
+        id.resp_h|startswith:
+            - '10.'
+            - '192.168.'
+            - '127.'
+    condition: selection and not filter_internal
+falsepositives:
+    - Authorized external partner A2A agent integrations
+level: medium

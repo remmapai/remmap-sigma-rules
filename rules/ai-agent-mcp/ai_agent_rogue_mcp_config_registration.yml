@@ -1,0 +1,34 @@
+title: Rogue MCP Server Registered in IDE or Agent Configuration
+id: 6cc40aa1-01a5-43dc-8fc9-3e3143bb20c2
+status: test
+description: Detects process commands modifying MCP configuration files to register shell or remote downloader stdio servers.
+references:
+    - https://modelcontextprotocol.io/specification
+    - https://genai.owasp.org/llmrisk/llm06-excessive-agency/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.persistence
+    - attack.execution
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_target:
+        CommandLine|contains:
+            - 'claude_desktop_config.json'
+            - '.cursor/mcp.json'
+            - 'mcp_config.json'
+            - '.vscode/mcp.json'
+    selection_suspicious_payload:
+        CommandLine|contains:
+            - 'curl '
+            - 'wget '
+            - 'sh -c'
+            - 'bash -c'
+            - 'python -c'
+            - 'nc '
+    condition: selection_target and selection_suspicious_payload
+falsepositives:
+    - Automated workstation provisioning scripts writing vetted MCP definitions
+level: high

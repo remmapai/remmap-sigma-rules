@@ -1,0 +1,35 @@
+title: AWS IAM Inline Policy Embedded with Wildcard Action Privileges
+id: 350b608a-4ae5-4d2d-af42-c173462eb60c
+status: test
+description: Detects inline IAM policies granting wildcard administrative actions or resources via PutUserPolicy, PutRolePolicy, or PutGroupPolicy.
+references:
+    - https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+    - https://github.com/remmapai/remmap-iam-audit
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.privilege_escalation
+    - attack.persistence
+logsource:
+    product: aws
+    service: cloudtrail
+detection:
+    selection_event:
+        eventSource: 'iam.amazonaws.com'
+        eventName:
+            - 'PutUserPolicy'
+            - 'PutRolePolicy'
+            - 'PutGroupPolicy'
+    selection_wildcard:
+        requestParameters.policyDocument|contains:
+            - '"Action":"*"'
+            - '"Action": "*"'
+            - '"Action":"iam:*"'
+            - '"Action": "iam:*"'
+    filter_denied:
+        errorCode|contains:
+            - 'AccessDenied'
+    condition: selection_event and selection_wildcard and not filter_denied
+falsepositives:
+    - Emergency administrative role bootstrap in isolated sandbox accounts
+level: critical

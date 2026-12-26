@@ -1,0 +1,25 @@
+title: Zeek RemMap Notice for DNS Exfiltration or Unauthorized DoH
+id: 39202226-8338-49e2-84e3-30c85634a1d7
+status: test
+description: Alerts on RemMap Zeek package notices for high-entropy DNS labels, TXT tunnel bursts, cardinality spikes, or unauthorized DoH.
+references:
+    - https://github.com/remmapai/remmap-zeek-ai-security
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.exfiltration
+    - attack.command_and_control
+logsource:
+    product: zeek
+    service: notice
+detection:
+    selection:
+        note:
+            - 'RemMap::DNS_High_Entropy_Label'
+            - 'RemMap::DNS_TXT_Tunnel_Burst'
+            - 'RemMap::DNS_Subdomain_Cardinality_Spike'
+            - 'RemMap::DNS_Unauthorized_DoH'
+    condition: selection
+falsepositives:
+    - High-volume anti-spam DNSBL lookups or authorized DoH forwarders
+level: high

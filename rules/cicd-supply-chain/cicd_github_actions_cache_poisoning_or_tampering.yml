@@ -1,0 +1,31 @@
+title: GitHub Actions Cache Service Anomalous Direct Write
+id: 72e303f8-b83c-4a6a-a9a5-d394c440f4cb
+status: test
+description: Detects runner subprocesses directly calling ACTIONS_CACHE_URL endpoints indicative of cache poisoning attempts.
+references:
+    - https://github.com/remmapai/remmap-ci-audit
+    - https://attack.mitre.org/tactics/TA0003/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.persistence
+    - attack.defense_evasion
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_net:
+        Image|endswith:
+            - '/curl'
+            - '/wget'
+            - '/python3'
+            - '/node'
+    selection_cache:
+        CommandLine|contains:
+            - 'ACTIONS_CACHE_URL'
+            - 'ACTIONS_RUNTIME_TOKEN'
+            - '_apis/artifactcache/caches'
+    condition: selection_net and selection_cache
+falsepositives:
+    - Custom internal caching wrapper actions verified by platform engineering
+level: high

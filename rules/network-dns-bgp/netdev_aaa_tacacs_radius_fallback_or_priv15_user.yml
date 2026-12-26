@@ -1,0 +1,30 @@
+title: Network Device Local Privilege-15 User Created or AAA Fallback Triggered
+id: 4adf4a05-5ee1-4110-b6b6-239a4e5fa50d
+status: test
+description: Detects router or switch syslog events showing local privilege-15 user creation or AAA TACACS+/RADIUS authentication fallback.
+references:
+    - https://github.com/remmapai/remmap-netconfig-audit
+    - https://attack.mitre.org/tactics/TA0003/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.persistence
+    - attack.privilege_escalation
+logsource:
+    category: firewall
+detection:
+    selection_priv15:
+        message|contains:
+            - 'privilege 15'
+            - 'role network-admin'
+            - 'class super-user'
+    selection_aaa_fallback:
+        message|contains:
+            - 'TACACS+ server unreachable'
+            - 'RADIUS server dead'
+            - 'aaa authentication login default local'
+            - 'AAA-3-ACCT_LOW_MEM'
+    condition: selection_priv15 or selection_aaa_fallback
+falsepositives:
+    - Scheduled break-glass credential rotation or TACACS+ server maintenance
+level: high

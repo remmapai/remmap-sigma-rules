@@ -1,0 +1,25 @@
+title: Router BGP Maximum Prefix Limit Exceeded or Route Leak Indicator
+id: e6fd5085-f82c-4133-a06e-5601162c13fb
+status: test
+description: Detects Cisco, Juniper, Arista, or FRR BGP syslog alerts indicating maximum prefix thresholds exceeded.
+references:
+    - https://datatracker.ietf.org/doc/html/rfc7908
+    - https://github.com/remmapai/remmap-netconfig-audit
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.impact
+    - attack.initial_access
+logsource:
+    category: firewall
+detection:
+    selection:
+        message|contains:
+            - 'BGP-3-MAXPFXEXCEED'
+            - 'BGP-4-MAXPFX'
+            - 'RPD_BGP_NEIGHBOR_PREFIX_LIMIT_EXCEEDED'
+            - 'maximum-prefix limit reached'
+    condition: selection
+falsepositives:
+    - Legitimate upstream transit expansion requiring updated prefix limits
+level: high

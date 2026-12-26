@@ -1,0 +1,23 @@
+title: Zeek RemMap Notice for Shadow AI LLM Egress or Burst
+id: 00b98ebe-2596-4b2b-923e-e89127aaa6d8
+status: test
+description: Alerts on RemMap Zeek package notices for unmanaged shadow AI provider egress or burst data transfers.
+references:
+    - https://github.com/remmapai/remmap-zeek-ai-security
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.exfiltration
+    - attack.command_and_control
+logsource:
+    product: zeek
+    service: notice
+detection:
+    selection:
+        note:
+            - 'RemMap::Shadow_AI_Egress'
+            - 'RemMap::Shadow_AI_Burst_Egress'
+    condition: selection
+falsepositives:
+    - Approved AI engineering hosts prior to gateway allowlisting
+level: medium

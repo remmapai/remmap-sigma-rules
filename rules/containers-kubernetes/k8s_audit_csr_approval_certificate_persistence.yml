@@ -1,0 +1,30 @@
+title: Kubernetes CertificateSigningRequest Approved for Cluster Admin Group
+id: 7cccde13-c671-43d1-8407-5d3d936c263b
+status: test
+description: Detects approval of Kubernetes CertificateSigningRequests that may mint persistent client certificates.
+references:
+    - https://kubernetes.io/docs/reference/access-authn-authz/certificate-signing-requests/
+    - https://attack.mitre.org/tactics/TA0003/
+author: RemMap
+date: 2026-12-25
+tags:
+    - attack.persistence
+    - attack.privilege_escalation
+logsource:
+    product: kubernetes
+    service: audit
+detection:
+    selection:
+        verb:
+            - 'update'
+            - 'patch'
+        objectRef.resource: 'certificatesigningrequests'
+        objectRef.subresource: 'approval'
+    filter_kube_controller:
+        user.username:
+            - 'system:serviceaccount:kube-system:certificate-controller'
+            - 'system:kube-controller-manager'
+    condition: selection and not filter_kube_controller
+falsepositives:
+    - Manual cluster administrator approval of node bootstrap certificates
+level: high
