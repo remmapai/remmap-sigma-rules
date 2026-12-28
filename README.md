@@ -35,9 +35,9 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | --- | --- | ---: |
 | Zeek Network & AI Security (paired with remmap-zeek-ai-security) | `rules/zeek/` | 14 |
 | AI Agents & MCP Runtime | `rules/ai-agent-mcp/` | 20 |
-| Cloud Identity & Credentials (paired with remmap-iam-audit) | `rules/cloud-identity-credentials/` | 20 |
-| Network, DNS & BGP Infrastructure (paired with remmap-netconfig-audit) | `rules/network-dns-bgp/` | 18 |
-| CI/CD & Supply Chain (paired with remmap-ci-audit) | `rules/cicd-supply-chain/` | 16 |
+| Cloud Identity & Credentials (paired with `remmap iam`) | `rules/cloud-identity-credentials/` | 20 |
+| Network, DNS & BGP Infrastructure (paired with `remmap network`) | `rules/network-dns-bgp/` | 18 |
+| CI/CD & Supply Chain (paired with `remmap ci`) | `rules/cicd-supply-chain/` | 16 |
 | Containers & Kubernetes (paired with remmap-kyverno-policies) | `rules/containers-kubernetes/` | 16 |
 | Agentic Offensive Framework (AOF) Defense (ARTEX, CyberStrikeAI, PentAGI, HexStrike, Strix) | `rules/aof-defense/` | 7 |
 | **Total** | | **111** |
@@ -46,9 +46,7 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 
 - [RemMap Tools Directory](https://remmap.com/tools) — Full catalog of free open-source security CLIs, SIEM/NSM packs, and agent skills
 - [remmap-zeek-ai-security](https://github.com/remmapai/remmap-zeek-ai-security) — Zeek NSM package whose notices and logs pair directly with `rules/zeek/`
-- [remmap-iam-audit](https://github.com/remmapai/remmap-iam-audit) — Cloud IAM auditing CLI paired with `rules/cloud-identity-credentials/`
-- [remmap-netconfig-audit](https://github.com/remmapai/remmap-netconfig-audit) — Router/switch/BGP/OSPF config auditor paired with `rules/network-dns-bgp/`
-- [remmap-ci-audit](https://github.com/remmapai/remmap-ci-audit) — CI/CD supply-chain auditor paired with `rules/cicd-supply-chain/`
+- [remmap](https://github.com/remmapai/remmap) — Flagship CLI (v0.14.0, 864 built-in rules across 9 modules). `remmap iam`, `remmap network`, and `remmap ci` are the cloud IAM, router/switch/BGP/OSPF, and CI/CD supply-chain auditors paired with the rule groups above. `remmap siem sentinel` and `remmap siem qradar` print local-only ingestion configs, and `remmap scan --format cef|leef|ecs|ocsf|sarif` writes native SIEM output.
 - [remmap-kyverno-policies](https://github.com/remmapai/remmap-kyverno-policies) — Kubernetes admission policies paired with `rules/containers-kubernetes/`
 - [remmap-wazuh-rules](https://github.com/remmapai/remmap-wazuh-rules) — Native Wazuh XML detection ruleset
 
@@ -98,7 +96,7 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | LLM Gateway Prompt Injection or API Key Abuse Indicators | `medium` | `test` | [`llm_gateway_prompt_injection_or_key_abuse.yml`](rules/ai-agent-mcp/llm_gateway_prompt_injection_or_key_abuse.yml) |
 | MCP HTTP or SSE Server Bound to Wildcard Interface | `medium` | `test` | [`mcp_http_server_wildcard_bind.yml`](rules/ai-agent-mcp/mcp_http_server_wildcard_bind.yml) |
 
-### Cloud Identity & Credentials (paired with remmap-iam-audit) (20 rules)
+### Cloud Identity & Credentials (paired with `remmap iam`) (20 rules)
 
 | Rule | Level | Status | File |
 | --- | --- | --- | --- |
@@ -123,7 +121,7 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Secrets Manager Bulk Secret Retrieval or Listing | `medium` | `test` | [`secrets_manager_bulk_secret_read.yml`](rules/cloud-identity-credentials/secrets_manager_bulk_secret_read.yml) |
 | SSH authorized_keys Tampering or sshd_config Weakening | `high` | `test` | [`ssh_authorized_keys_or_sshd_config_tampering.yml`](rules/cloud-identity-credentials/ssh_authorized_keys_or_sshd_config_tampering.yml) |
 
-### Network, DNS & BGP Infrastructure (paired with remmap-netconfig-audit) (18 rules)
+### Network, DNS & BGP Infrastructure (paired with `remmap network`) (18 rules)
 
 | Rule | Level | Status | File |
 | --- | --- | --- | --- |
@@ -146,7 +144,7 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | OSPF Authentication Disabled or Rogue Neighbor Adjacency | `high` | `test` | [`ospf_auth_disabled_or_rogue_adjacency.yml`](rules/network-dns-bgp/ospf_auth_disabled_or_rogue_adjacency.yml) |
 | Proxy or Ingress TLS Downgrade or Certificate Verification Bypass | `medium` | `test` | [`proxy_tls_downgrade_or_cert_verify_bypass.yml`](rules/network-dns-bgp/proxy_tls_downgrade_or_cert_verify_bypass.yml) |
 
-### CI/CD & Supply Chain (paired with remmap-ci-audit) (16 rules)
+### CI/CD & Supply Chain (paired with `remmap ci`) (16 rules)
 
 | Rule | Level | Status | File |
 | --- | --- | --- | --- |
