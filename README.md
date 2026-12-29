@@ -46,7 +46,7 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 
 - [RemMap Tools Directory](https://remmap.com/tools) — Full catalog of free open-source security CLIs, SIEM/NSM packs, and agent skills
 - [remmap-zeek-ai-security](https://github.com/remmapai/remmap-zeek-ai-security) — Zeek NSM package whose notices and logs pair directly with `rules/zeek/`
-- [remmap](https://github.com/remmapai/remmap) — Flagship CLI (v0.14.0, 864 built-in rules across 9 modules). `remmap iam`, `remmap network`, and `remmap ci` are the cloud IAM, router/switch/BGP/OSPF, and CI/CD supply-chain auditors paired with the rule groups above. `remmap siem sentinel` and `remmap siem qradar` print local-only ingestion configs, and `remmap scan --format cef|leef|ecs|ocsf|sarif` writes native SIEM output.
+- [remmap](https://github.com/remmapai/remmap) — Flagship CLI (v0.15.1, 880 built-in rules across 10 modules). `remmap iam`, `remmap network`, and `remmap ci` are the cloud IAM, router/switch/BGP/OSPF, and CI/CD supply-chain auditors paired with the rule groups above. `remmap siem sentinel` and `remmap siem qradar` print local-only ingestion configs, and `remmap scan --format cef|leef|ecs|ocsf|sarif` writes native SIEM output.
 - [remmap-kyverno-policies](https://github.com/remmapai/remmap-kyverno-policies) — Kubernetes admission policies paired with `rules/containers-kubernetes/`
 - [remmap-wazuh-rules](https://github.com/remmapai/remmap-wazuh-rules) — Native Wazuh XML detection ruleset
 
