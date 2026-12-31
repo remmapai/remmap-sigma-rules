@@ -1,0 +1,47 @@
+title: Overprivileged Review-Only Subagent
+id: acebdf24-aa5e-41bb-b014-882a56edf0aa
+status: test
+description: Detects RemMap A2A029 findings for review-only or read-only subagents that inherit all tools or receive shell,
+  network, delegation, or MCP tools, and corresponding RemMap Zeek notices. Give the review-only subagent an explicit allowlist
+  containing only the reading and review tools it needs.
+references:
+- https://remmap.com/tools#rule-a2a029
+author: RemMap
+date: 2026-12-31
+tags:
+- attack.execution
+- attack.t1059
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  selection_jsonl:
+    rule_id: A2A029
+    help_uri|startswith: https://remmap.com/tools#rule-
+  selection_splunk_sarif:
+    rule_id: A2A029
+    scanner_vendor: RemMap
+  selection_ocsf:
+    analytic.uid: A2A029
+    metadata.product.vendor_name: RemMap
+  selection_watch:
+    finding_info.uid: A2A029
+    metadata.product.vendor_name: RemMap
+  selection_ecs:
+    rule.id: A2A029
+    event.module:
+    - remmap
+    - remmap.watch
+  selection_elastic_sarif:
+    rule.id: A2A029
+    vulnerability.scanner.vendor: RemMap
+  selection_zeek:
+    note: RemMap::A2A_Review_Subagent_Privileges
+  filter_baselined:
+  - metadata.baselined: true
+  - unmapped.baselined: true
+  condition: (selection_jsonl or selection_splunk_sarif or selection_ocsf or selection_watch or selection_ecs or selection_elastic_sarif
+    or selection_zeek) and not filter_baselined
+falsepositives:
+- Specialized review agents that intentionally require additional tools.
+level: medium

@@ -1,0 +1,48 @@
+title: Unverified AI Agent Identity Grants
+id: a1e380ea-9460-48c3-bad5-4dca1037bd53
+status: test
+description: Detects RemMap A2A028 findings where elevated access, rate-limit bypass, or authentication bypass depends on
+  a client-supplied AI-agent identity without verification, and corresponding RemMap Zeek notices for unsigned agent identity
+  headers on MCP or A2A requests. Verify Web Bot Auth signatures, reverse DNS, or published IP ranges before trusting an agent
+  identity.
+references:
+- https://remmap.com/tools#rule-a2a028
+author: RemMap
+date: 2026-12-31
+tags:
+- attack.privilege_escalation
+- attack.t1556
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  selection_jsonl:
+    rule_id: A2A028
+    help_uri|startswith: https://remmap.com/tools#rule-
+  selection_splunk_sarif:
+    rule_id: A2A028
+    scanner_vendor: RemMap
+  selection_ocsf:
+    analytic.uid: A2A028
+    metadata.product.vendor_name: RemMap
+  selection_watch:
+    finding_info.uid: A2A028
+    metadata.product.vendor_name: RemMap
+  selection_ecs:
+    rule.id: A2A028
+    event.module:
+    - remmap
+    - remmap.watch
+  selection_elastic_sarif:
+    rule.id: A2A028
+    vulnerability.scanner.vendor: RemMap
+  selection_zeek:
+    note: RemMap::A2A_Unverified_Agent_Identity
+  filter_baselined:
+  - metadata.baselined: true
+  - unmapped.baselined: true
+  condition: (selection_jsonl or selection_splunk_sarif or selection_ocsf or selection_watch or selection_ecs or selection_elastic_sarif
+    or selection_zeek) and not filter_baselined
+falsepositives:
+- Clients that send identity headers to servers which only log or block them.
+level: high

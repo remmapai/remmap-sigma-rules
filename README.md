@@ -2,7 +2,7 @@
 
 Open-source Sigma 2.0 detection rule pack by [RemMap](https://remmap.com) covering Zeek network & AI protocol telemetry, AI agents/MCP runtimes, cloud IAM & credentials, network/DNS/BGP infrastructure, CI/CD supply chain, and containers/Kubernetes.
 
-All **112 rules** are validated with `pySigma`, verified with positive/negative event matching tests, and compiled cleanly to **Splunk SPL**, **Elasticsearch Lucene**, and **Microsoft Sentinel KQL**.
+All **119 rules** are validated with `pySigma`, verified with positive/negative event matching tests, and compiled cleanly to **Splunk SPL**, **Elasticsearch Lucene**, and **Microsoft Sentinel KQL**.
 
 ## ARTEX User-Agent Hunting
 
@@ -13,7 +13,7 @@ Search the HTTP User-Agent field in web server, proxy, or WAF logs for `artex-en
 ```bash
 pip install pysigma pysigma-backend-splunk pysigma-backend-elasticsearch pysigma-backend-kusto pytest pyyaml
 
-# Validate all 112 rules and export compiled SIEM query packs to dist/
+# Validate all 119 rules and export compiled SIEM query packs to dist/
 python scripts/validate_and_compile.py --export dist
 
 # Run validation, backend compilation, and positive/negative matching tests
@@ -38,7 +38,7 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Category | Directory | Rules |
 | --- | --- | ---: |
 | Zeek Network & AI Security (paired with remmap-zeek-ai-security) | `rules/zeek/` | 14 |
-| AI Agents & MCP Runtime | `rules/ai-agent-mcp/` | 20 |
+| AI Agents & MCP Runtime | `rules/ai-agent-mcp/` | 27 |
 | Cloud Identity & Credentials (paired with `remmap iam`) | `rules/cloud-identity-credentials/` | 20 |
 | Network, DNS & BGP Infrastructure (paired with `remmap network`) | `rules/network-dns-bgp/` | 18 |
 | CI/CD & Supply Chain (paired with `remmap ci`) | `rules/cicd-supply-chain/` | 16 |
@@ -75,7 +75,7 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Zeek Plaintext SNMPv1 or SNMPv2c Community Traffic | `medium` | `test` | [`zeek_snmp_cleartext_v1_v2c_community.yml`](rules/zeek/zeek_snmp_cleartext_v1_v2c_community.yml) |
 | Zeek Shadow AI LLM Provider API TLS Egress | `medium` | `test` | [`zeek_ssl_shadow_ai_llm_egress.yml`](rules/zeek/zeek_ssl_shadow_ai_llm_egress.yml) |
 
-### AI Agents & MCP Runtime (20 rules)
+### AI Agents & MCP Runtime (27 rules)
 
 | Rule | Level | Status | File |
 | --- | --- | --- | --- |
@@ -99,6 +99,13 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | AI Agent Fetching Untrusted Remote Skill or Instruction File | `medium` | `test` | [`ai_agent_skill_prompt_file_remote_fetch.yml`](rules/ai-agent-mcp/ai_agent_skill_prompt_file_remote_fetch.yml) |
 | LLM Gateway Prompt Injection or API Key Abuse Indicators | `medium` | `test` | [`llm_gateway_prompt_injection_or_key_abuse.yml`](rules/ai-agent-mcp/llm_gateway_prompt_injection_or_key_abuse.yml) |
 | MCP HTTP or SSE Server Bound to Wildcard Interface | `medium` | `test` | [`mcp_http_server_wildcard_bind.yml`](rules/ai-agent-mcp/mcp_http_server_wildcard_bind.yml) |
+| MCP Credentials in Configuration or Launch Arguments | `high` | `test` | [`agent_mcp_launch_credentials.yml`](rules/ai-agent-mcp/agent_mcp_launch_credentials.yml) |
+| MCP Remote Browser Control | `low` | `test` | [`agent_mcp_remote_browser_control.yml`](rules/ai-agent-mcp/agent_mcp_remote_browser_control.yml) |
+| MCP Lethal Trifecta | `high` | `test` | [`agent_mcp_lethal_trifecta.yml`](rules/ai-agent-mcp/agent_mcp_lethal_trifecta.yml) |
+| Email-to-Agent Pipeline Security Risks | `high` | `test` | [`agent_email_to_agent.yml`](rules/ai-agent-mcp/agent_email_to_agent.yml) |
+| Unverified AI Agent Identity Grants | `high` | `test` | [`agent_unverified_agent_identity.yml`](rules/ai-agent-mcp/agent_unverified_agent_identity.yml) |
+| Overprivileged Review-Only Subagent | `medium` | `test` | [`agent_review_subagent_privileges.yml`](rules/ai-agent-mcp/agent_review_subagent_privileges.yml) |
+| Risky Agent Tool Calls Reported in Threat Feed | `high` | `test` | [`agent_risky_agent_tool_calls.yml`](rules/ai-agent-mcp/agent_risky_agent_tool_calls.yml) |
 
 ### Cloud Identity & Credentials (paired with `remmap iam`) (20 rules)
 
@@ -206,3 +213,7 @@ MIT License — Copyright (c) 2026 RemMap. See [LICENSE](LICENSE).
 | HexStrike AI or FastMCP Offensive Tool Server Probe or Execution | `high` | `test` | [`aof_hexstrike_fastmcp_unauth_exposure.yml`](rules/aof-defense/aof_hexstrike_fastmcp_unauth_exposure.yml) |
 | Agentic Offensive Framework HTTP User-Agent Artifact | `critical` | `test` | [`aof_framework_http_user_agent_artifact.yml`](rules/aof-defense/aof_framework_http_user_agent_artifact.yml) |
 | ARTEX, AntiFox, or ScopeWeaver HTTP User-Agent | `high` | `test` | [`aof_artex_http_user_agent.yml`](rules/aof-defense/aof_artex_http_user_agent.yml) |
+
+## RemMap Agent Security Findings
+
+Seven rules in `rules/ai-agent-mcp/agent_*.yml` detect RemMap MCP001, MCP032, MCP033, and A2A025–A2A029 findings, plus MCP calls to `browser_run_code_unsafe` and `shell_send` described in recent RemMap threat-feed advisories. Flatten nested JSON field names with dots, preserving the native field names. The finding rules support RemMap JSONL, OCSF scan and watch events, ECS, Splunk and Elastic SARIF conversions, and RemMap Zeek notices. Baselined JSONL and OCSF scan findings are excluded.

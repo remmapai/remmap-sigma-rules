@@ -1,0 +1,52 @@
+title: Email-to-Agent Pipeline Security Risks
+id: c8aee3b0-9436-482a-8e6f-c485c90c7e24
+status: test
+description: Detects RemMap A2A025, A2A026, and A2A027 findings for undelimited inbound email in model prompts, email-driven
+  agents with ungated outbound tools, and automatic replies without mail-loop protection, plus corresponding RemMap Zeek notices.
+  Delimit inbound email as untrusted data, require approval or recipient allowlists for email actions, and add mail-loop protection.
+references:
+- https://remmap.com/tools#rule-a2a025
+- https://remmap.com/tools#rule-a2a026
+- https://remmap.com/tools#rule-a2a027
+author: RemMap
+date: 2026-12-31
+tags:
+- attack.initial_access
+- attack.t1190
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  selection_jsonl:
+    rule_id: &id001
+    - A2A025
+    - A2A026
+    - A2A027
+    help_uri|startswith: https://remmap.com/tools#rule-
+  selection_splunk_sarif:
+    rule_id: *id001
+    scanner_vendor: RemMap
+  selection_ocsf:
+    analytic.uid: *id001
+    metadata.product.vendor_name: RemMap
+  selection_watch:
+    finding_info.uid: *id001
+    metadata.product.vendor_name: RemMap
+  selection_ecs:
+    rule.id: *id001
+    event.module:
+    - remmap
+    - remmap.watch
+  selection_elastic_sarif:
+    rule.id: *id001
+    vulnerability.scanner.vendor: RemMap
+  selection_zeek:
+    note: RemMap::A2A_Email_Agent_Risk
+  filter_baselined:
+  - metadata.baselined: true
+  - unmapped.baselined: true
+  condition: (selection_jsonl or selection_splunk_sarif or selection_ocsf or selection_watch or selection_ecs or selection_elastic_sarif
+    or selection_zeek) and not filter_baselined
+falsepositives:
+- Approved email summarization workflows with equivalent safeguards.
+level: high

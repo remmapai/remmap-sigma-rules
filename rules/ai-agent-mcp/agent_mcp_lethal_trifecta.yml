@@ -1,0 +1,47 @@
+title: MCP Lethal Trifecta
+id: 04ff77b3-2b65-49be-b6f6-08f7fb07fcc9
+status: test
+description: Detects RemMap MCP033 findings where one agent combines private-data access, untrusted content, and outbound
+  communication, and corresponding RemMap Zeek notices when one client uses all three MCP tool categories within ten minutes.
+  Separate the agent capabilities or require human approval and restrict outbound destinations.
+references:
+- https://remmap.com/tools#rule-mcp033
+author: RemMap
+date: 2026-12-31
+tags:
+- attack.exfiltration
+- attack.t1567
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  selection_jsonl:
+    rule_id: MCP033
+    help_uri|startswith: https://remmap.com/tools#rule-
+  selection_splunk_sarif:
+    rule_id: MCP033
+    scanner_vendor: RemMap
+  selection_ocsf:
+    analytic.uid: MCP033
+    metadata.product.vendor_name: RemMap
+  selection_watch:
+    finding_info.uid: MCP033
+    metadata.product.vendor_name: RemMap
+  selection_ecs:
+    rule.id: MCP033
+    event.module:
+    - remmap
+    - remmap.watch
+  selection_elastic_sarif:
+    rule.id: MCP033
+    vulnerability.scanner.vendor: RemMap
+  selection_zeek:
+    note: RemMap::MCP_Lethal_Trifecta
+  filter_baselined:
+  - metadata.baselined: true
+  - unmapped.baselined: true
+  condition: (selection_jsonl or selection_splunk_sarif or selection_ocsf or selection_watch or selection_ecs or selection_elastic_sarif
+    or selection_zeek) and not filter_baselined
+falsepositives:
+- Agents with configured human approval or destination allowlists.
+level: high

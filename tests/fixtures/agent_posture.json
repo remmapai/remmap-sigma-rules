@@ -1,0 +1,3674 @@
+{
+  "ai-agent-mcp/agent_mcp_launch_credentials.yml": {
+    "positive": [
+      {
+        "rule_id": "MCP001",
+        "scanner": "mcp",
+        "title": "Hardcoded Credential or API Token in MCP Config",
+        "message": "An MCP configuration embeds a hardcoded API key, bearer token, or secret in env vars, headers, or command arguments (headers, token options, or URL query parameters).",
+        "severity": "critical",
+        "target": ".mcp.json",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-798"
+        ],
+        "owasp_agentic": [
+          "ASI03"
+        ],
+        "owasp_mcp": [
+          "MCP01"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 14",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-mcp001"
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 5,
+        "severity": "Critical",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798698631159,
+        "time_dt": "2026-12-31T06:30:31.159Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "b844a0b2f8138952500fc365969084f2",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "MCP001",
+        "analytic.uid": "MCP001",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "mcp",
+        "finding.uid": "b844a0b2f8138952500fc365969084f2",
+        "finding.title": "Hardcoded Credential or API Token in MCP Config",
+        "finding.desc": "An MCP configuration embeds a hardcoded API key, bearer token, or secret in env vars, headers, or command arguments (headers, token options, or URL query parameters).",
+        "finding.src_url": "https://remmap.com/tools#rule-mcp001",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI03",
+          "OWASP MCP Top 10: MCP01",
+          "CWE-798"
+        ],
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "uid": ".mcp.json:1",
+            "type": "mcp"
+          }
+        ],
+        "remediation.desc": "",
+        "unmapped.scanner": "mcp",
+        "unmapped.line": 1,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-798"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI03"
+        ],
+        "unmapped.owasp_mcp": [
+          "MCP01"
+        ]
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31.159982Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "alert",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap",
+        "event.action": "remmap.scan",
+        "event.severity": 5,
+        "rule.id": "MCP001",
+        "rule.name": "Hardcoded Credential or API Token in MCP Config",
+        "rule.category": "mcp",
+        "rule.reference": "https://remmap.com/tools#rule-mcp001",
+        "file.path": "mcp.json",
+        "file.line": 1,
+        "message": "An MCP configuration embeds a hardcoded API key, bearer token, or secret in env vars, headers, or command arguments (headers, token options, or URL query parameters).",
+        "labels.remmap_scanner": "mcp",
+        "remmap.version": "0.27.0",
+        "remmap.scanner": "mcp",
+        "remmap.severity": "critical",
+        "remmap.evidence": "",
+        "remmap.remediation": "",
+        "remmap.fingerprint": "1252dffc227083e2",
+        "remmap.cwe": [
+          "CWE-798"
+        ],
+        "remmap.owasp_agentic": [
+          "ASI03"
+        ],
+        "remmap.owasp_mcp": [
+          "MCP01"
+        ],
+        "remmap.mitre_atlas": []
+      },
+      {
+        "class_uid": 2004,
+        "class_name": "Detection Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200401,
+        "time": 1798698631159,
+        "severity_id": 4,
+        "severity": "High",
+        "message": "Agent security finding",
+        "metadata.version": "1.3.0",
+        "metadata.product.name": "RemMap Watch",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "device.hostname": "test-host.example",
+        "device.os.name": "Darwin",
+        "device.os.type": "arm64",
+        "finding_info.uid": "MCP001",
+        "finding_info.title": "Hardcoded Credential or API Token in MCP Config",
+        "finding_info.desc": "Agent security finding",
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "type": "ai_artifact"
+          }
+        ],
+        "unmapped.remmap.event_category": "security_rule_findings",
+        "unmapped.mitre_atlas": [],
+        "unmapped.owasp": []
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31.160043Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "event",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "change"
+        ],
+        "event.module": "remmap.watch",
+        "event.action": "Create",
+        "event.severity": 4,
+        "rule.id": "MCP001",
+        "rule.name": "Hardcoded Credential or API Token in MCP Config",
+        "message": "Agent security finding",
+        "remmap.watch_category": null,
+        "remmap.severity": "High",
+        "remmap.ocsf_class_uid": 2004,
+        "remmap.details.remmap.event_category": "security_rule_findings",
+        "remmap.details.mitre_atlas": [],
+        "remmap.details.owasp": []
+      },
+      {
+        "timestamp": "2026-12-31T06:30:31Z",
+        "sourcetype": "remmap:sarif",
+        "scanner_vendor": "RemMap",
+        "scanner_tool": "RemMap",
+        "scanner_version": "0.27.0",
+        "rule_id": "MCP001",
+        "rule_name": "MCP001",
+        "severity": "high",
+        "sarif_level": "error",
+        "file_path": ".mcp.json",
+        "line": 1,
+        "message": "Hardcoded Credential or API Token in MCP Config: An MCP configuration embeds a hardcoded API key, bearer token, or secret in env vars, headers, or command arguments (headers, token options, or URL query parameters)."
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31Z",
+        "event.kind": "alert",
+        "event.category": [
+          "vulnerability"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap_ai_security",
+        "event.dataset": "remmap_ai_security.sarif_findings",
+        "event.severity": 80,
+        "rule.id": "MCP001",
+        "rule.name": "MCP001",
+        "rule.ruleset": "RemMap",
+        "rule.category": "ai-security",
+        "vulnerability.severity": "high",
+        "vulnerability.description": "Hardcoded Credential or API Token in MCP Config: An MCP configuration embeds a hardcoded API key, bearer token, or secret in env vars, headers, or command arguments (headers, token options, or URL query parameters).",
+        "vulnerability.scanner.vendor": "RemMap",
+        "file.path": ".mcp.json",
+        "remmap.sarif.line": 1,
+        "remmap.sarif.tool_version": "0.27.0"
+      },
+      {
+        "note": "RemMap::MCP_Launch_Credentials"
+      }
+    ],
+    "negative": [
+      {
+        "rule_id": "MCP029",
+        "scanner": "mcp",
+        "title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "message": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "severity": "high",
+        "target": ".mcp.json",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "owasp_mcp": [
+          "MCP07"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 14",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-mcp029"
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798698631161,
+        "time_dt": "2026-12-31T06:30:31.161Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "620e9e5afa8ebf9ab18ce64faadeb93f",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "MCP029",
+        "analytic.uid": "MCP029",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "mcp",
+        "finding.uid": "620e9e5afa8ebf9ab18ce64faadeb93f",
+        "finding.title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "finding.desc": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "finding.src_url": "https://remmap.com/tools#rule-mcp029",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI02",
+          "OWASP Agentic Top 10: ASI04",
+          "OWASP MCP Top 10: MCP07",
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "uid": ".mcp.json:1",
+            "type": "mcp"
+          }
+        ],
+        "remediation.desc": "",
+        "unmapped.scanner": "mcp",
+        "unmapped.line": 1,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "unmapped.owasp_mcp": [
+          "MCP07"
+        ]
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31.161794Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "alert",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap",
+        "event.action": "remmap.scan",
+        "event.severity": 4,
+        "rule.id": "MCP029",
+        "rule.name": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "rule.category": "mcp",
+        "rule.reference": "https://remmap.com/tools#rule-mcp029",
+        "file.path": "mcp.json",
+        "file.line": 1,
+        "message": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "labels.remmap_scanner": "mcp",
+        "remmap.version": "0.27.0",
+        "remmap.scanner": "mcp",
+        "remmap.severity": "high",
+        "remmap.evidence": "",
+        "remmap.remediation": "",
+        "remmap.fingerprint": "ea0921946231ca13",
+        "remmap.cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "remmap.owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "remmap.owasp_mcp": [
+          "MCP07"
+        ],
+        "remmap.mitre_atlas": []
+      },
+      {
+        "class_uid": 2004,
+        "class_name": "Detection Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200401,
+        "time": 1798698631161,
+        "severity_id": 4,
+        "severity": "High",
+        "message": "Agent security finding",
+        "metadata.version": "1.3.0",
+        "metadata.product.name": "RemMap Watch",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "device.hostname": "test-host.example",
+        "device.os.name": "Darwin",
+        "device.os.type": "arm64",
+        "finding_info.uid": "MCP029",
+        "finding_info.title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "finding_info.desc": "Agent security finding",
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "type": "ai_artifact"
+          }
+        ],
+        "unmapped.remmap.event_category": "security_rule_findings",
+        "unmapped.mitre_atlas": [],
+        "unmapped.owasp": []
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31.161822Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "event",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "change"
+        ],
+        "event.module": "remmap.watch",
+        "event.action": "Create",
+        "event.severity": 4,
+        "rule.id": "MCP029",
+        "rule.name": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "message": "Agent security finding",
+        "remmap.watch_category": null,
+        "remmap.severity": "High",
+        "remmap.ocsf_class_uid": 2004,
+        "remmap.details.remmap.event_category": "security_rule_findings",
+        "remmap.details.mitre_atlas": [],
+        "remmap.details.owasp": []
+      },
+      {
+        "timestamp": "2026-12-31T06:30:31Z",
+        "sourcetype": "remmap:sarif",
+        "scanner_vendor": "RemMap",
+        "scanner_tool": "RemMap",
+        "scanner_version": "0.27.0",
+        "rule_id": "MCP029",
+        "rule_name": "MCP029",
+        "severity": "high",
+        "sarif_level": "error",
+        "file_path": ".mcp.json",
+        "line": 1,
+        "message": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation: An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding."
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31Z",
+        "event.kind": "alert",
+        "event.category": [
+          "vulnerability"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap_ai_security",
+        "event.dataset": "remmap_ai_security.sarif_findings",
+        "event.severity": 80,
+        "rule.id": "MCP029",
+        "rule.name": "MCP029",
+        "rule.ruleset": "RemMap",
+        "rule.category": "ai-security",
+        "vulnerability.severity": "high",
+        "vulnerability.description": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation: An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "vulnerability.scanner.vendor": "RemMap",
+        "file.path": ".mcp.json",
+        "remmap.sarif.line": 1,
+        "remmap.sarif.tool_version": "0.27.0"
+      },
+      {
+        "rule_id": "MCP001",
+        "scanner_vendor": "Other"
+      },
+      {
+        "rule.id": "MCP001",
+        "event.module": "other"
+      },
+      {
+        "rule_id": "MCP001",
+        "scanner": "mcp",
+        "title": "Hardcoded Credential or API Token in MCP Config",
+        "message": "An MCP configuration embeds a hardcoded API key, bearer token, or secret in env vars, headers, or command arguments (headers, token options, or URL query parameters).",
+        "severity": "critical",
+        "target": ".mcp.json",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-798"
+        ],
+        "owasp_agentic": [
+          "ASI03"
+        ],
+        "owasp_mcp": [
+          "MCP01"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 14",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-mcp001",
+        "metadata.baselined": true
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 5,
+        "severity": "Critical",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798698631159,
+        "time_dt": "2026-12-31T06:30:31.159Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "b844a0b2f8138952500fc365969084f2",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "MCP001",
+        "analytic.uid": "MCP001",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "mcp",
+        "finding.uid": "b844a0b2f8138952500fc365969084f2",
+        "finding.title": "Hardcoded Credential or API Token in MCP Config",
+        "finding.desc": "An MCP configuration embeds a hardcoded API key, bearer token, or secret in env vars, headers, or command arguments (headers, token options, or URL query parameters).",
+        "finding.src_url": "https://remmap.com/tools#rule-mcp001",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI03",
+          "OWASP MCP Top 10: MCP01",
+          "CWE-798"
+        ],
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "uid": ".mcp.json:1",
+            "type": "mcp"
+          }
+        ],
+        "remediation.desc": "",
+        "unmapped.scanner": "mcp",
+        "unmapped.line": 1,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-798"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI03"
+        ],
+        "unmapped.owasp_mcp": [
+          "MCP01"
+        ],
+        "unmapped.baselined": true
+      },
+      {
+        "message": "MCP001"
+      },
+      {
+        "note": "RemMap::Shadow_AI_Egress"
+      }
+    ]
+  },
+  "ai-agent-mcp/agent_mcp_remote_browser_control.yml": {
+    "positive": [
+      {
+        "rule_id": "MCP032",
+        "scanner": "mcp",
+        "title": "MCP Server Grants Remote Browser Control or Experimental WebMCP Access",
+        "message": "An MCP browser automation server (Chrome DevTools, Playwright, or Puppeteer) connects the agent to a non-local browser through a CDP or WebSocket endpoint, or enables experimental WebMCP features. The agent can read and interact with pages and sessions available to that browser.",
+        "severity": "low",
+        "target": ".mcp.json",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-250"
+        ],
+        "owasp_agentic": [
+          "ASI02"
+        ],
+        "owasp_mcp": [
+          "MCP02"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "help_uri": "https://remmap.com/tools#rule-mcp032"
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 2,
+        "severity": "Low",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798698631160,
+        "time_dt": "2026-12-31T06:30:31.160Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "0f8a2c00376c1684f18566bc2f6ebeff",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "MCP032",
+        "analytic.uid": "MCP032",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "mcp",
+        "finding.uid": "0f8a2c00376c1684f18566bc2f6ebeff",
+        "finding.title": "MCP Server Grants Remote Browser Control or Experimental WebMCP Access",
+        "finding.desc": "An MCP browser automation server (Chrome DevTools, Playwright, or Puppeteer) connects the agent to a non-local browser through a CDP or WebSocket endpoint, or enables experimental WebMCP features. The agent can read and interact with pages and sessions available to that browser.",
+        "finding.src_url": "https://remmap.com/tools#rule-mcp032",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI02",
+          "OWASP MCP Top 10: MCP02",
+          "CWE-250"
+        ],
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "uid": ".mcp.json:1",
+            "type": "mcp"
+          }
+        ],
+        "remediation.desc": "",
+        "unmapped.scanner": "mcp",
+        "unmapped.line": 1,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-250"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI02"
+        ],
+        "unmapped.owasp_mcp": [
+          "MCP02"
+        ]
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31.160298Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "alert",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap",
+        "event.action": "remmap.scan",
+        "event.severity": 2,
+        "rule.id": "MCP032",
+        "rule.name": "MCP Server Grants Remote Browser Control or Experimental WebMCP Access",
+        "rule.category": "mcp",
+        "rule.reference": "https://remmap.com/tools#rule-mcp032",
+        "file.path": "mcp.json",
+        "file.line": 1,
+        "message": "An MCP browser automation server (Chrome DevTools, Playwright, or Puppeteer) connects the agent to a non-local browser through a CDP or WebSocket endpoint, or enables experimental WebMCP features. The agent can read and interact with pages and sessions available to that browser.",
+        "labels.remmap_scanner": "mcp",
+        "remmap.version": "0.27.0",
+        "remmap.scanner": "mcp",
+        "remmap.severity": "low",
+        "remmap.evidence": "",
+        "remmap.remediation": "",
+        "remmap.fingerprint": "fc017e967350c223",
+        "remmap.cwe": [
+          "CWE-250"
+        ],
+        "remmap.owasp_agentic": [
+          "ASI02"
+        ],
+        "remmap.owasp_mcp": [
+          "MCP02"
+        ],
+        "remmap.mitre_atlas": []
+      },
+      {
+        "class_uid": 2004,
+        "class_name": "Detection Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200401,
+        "time": 1798698631160,
+        "severity_id": 4,
+        "severity": "High",
+        "message": "Agent security finding",
+        "metadata.version": "1.3.0",
+        "metadata.product.name": "RemMap Watch",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "device.hostname": "test-host.example",
+        "device.os.name": "Darwin",
+        "device.os.type": "arm64",
+        "finding_info.uid": "MCP032",
+        "finding_info.title": "MCP Server Grants Remote Browser Control or Experimental WebMCP Access",
+        "finding_info.desc": "Agent security finding",
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "type": "ai_artifact"
+          }
+        ],
+        "unmapped.remmap.event_category": "security_rule_findings",
+        "unmapped.mitre_atlas": [],
+        "unmapped.owasp": []
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31.160326Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "event",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "change"
+        ],
+        "event.module": "remmap.watch",
+        "event.action": "Create",
+        "event.severity": 4,
+        "rule.id": "MCP032",
+        "rule.name": "MCP Server Grants Remote Browser Control or Experimental WebMCP Access",
+        "message": "Agent security finding",
+        "remmap.watch_category": null,
+        "remmap.severity": "High",
+        "remmap.ocsf_class_uid": 2004,
+        "remmap.details.remmap.event_category": "security_rule_findings",
+        "remmap.details.mitre_atlas": [],
+        "remmap.details.owasp": []
+      },
+      {
+        "timestamp": "2026-12-31T06:30:31Z",
+        "sourcetype": "remmap:sarif",
+        "scanner_vendor": "RemMap",
+        "scanner_tool": "RemMap",
+        "scanner_version": "0.27.0",
+        "rule_id": "MCP032",
+        "rule_name": "MCP032",
+        "severity": "low",
+        "sarif_level": "note",
+        "file_path": ".mcp.json",
+        "line": 1,
+        "message": "MCP Server Grants Remote Browser Control or Experimental WebMCP Access: An MCP browser automation server (Chrome DevTools, Playwright, or Puppeteer) connects the agent to a non-local browser through a CDP or WebSocket endpoint, or enables experimental WebMCP features. The agent can read and interact with pages and sessions available to that browser."
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31Z",
+        "event.kind": "alert",
+        "event.category": [
+          "vulnerability"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap_ai_security",
+        "event.dataset": "remmap_ai_security.sarif_findings",
+        "event.severity": 20,
+        "rule.id": "MCP032",
+        "rule.name": "MCP032",
+        "rule.ruleset": "RemMap",
+        "rule.category": "ai-security",
+        "vulnerability.severity": "low",
+        "vulnerability.description": "MCP Server Grants Remote Browser Control or Experimental WebMCP Access: An MCP browser automation server (Chrome DevTools, Playwright, or Puppeteer) connects the agent to a non-local browser through a CDP or WebSocket endpoint, or enables experimental WebMCP features. The agent can read and interact with pages and sessions available to that browser.",
+        "vulnerability.scanner.vendor": "RemMap",
+        "file.path": ".mcp.json",
+        "remmap.sarif.line": 1,
+        "remmap.sarif.tool_version": "0.27.0"
+      },
+      {
+        "note": "RemMap::MCP_Remote_Browser_Control"
+      }
+    ],
+    "negative": [
+      {
+        "rule_id": "MCP029",
+        "scanner": "mcp",
+        "title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "message": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "severity": "high",
+        "target": ".mcp.json",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "owasp_mcp": [
+          "MCP07"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 14",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-mcp029"
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798698631161,
+        "time_dt": "2026-12-31T06:30:31.161Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "620e9e5afa8ebf9ab18ce64faadeb93f",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "MCP029",
+        "analytic.uid": "MCP029",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "mcp",
+        "finding.uid": "620e9e5afa8ebf9ab18ce64faadeb93f",
+        "finding.title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "finding.desc": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "finding.src_url": "https://remmap.com/tools#rule-mcp029",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI02",
+          "OWASP Agentic Top 10: ASI04",
+          "OWASP MCP Top 10: MCP07",
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "uid": ".mcp.json:1",
+            "type": "mcp"
+          }
+        ],
+        "remediation.desc": "",
+        "unmapped.scanner": "mcp",
+        "unmapped.line": 1,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "unmapped.owasp_mcp": [
+          "MCP07"
+        ]
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31.161794Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "alert",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap",
+        "event.action": "remmap.scan",
+        "event.severity": 4,
+        "rule.id": "MCP029",
+        "rule.name": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "rule.category": "mcp",
+        "rule.reference": "https://remmap.com/tools#rule-mcp029",
+        "file.path": "mcp.json",
+        "file.line": 1,
+        "message": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "labels.remmap_scanner": "mcp",
+        "remmap.version": "0.27.0",
+        "remmap.scanner": "mcp",
+        "remmap.severity": "high",
+        "remmap.evidence": "",
+        "remmap.remediation": "",
+        "remmap.fingerprint": "ea0921946231ca13",
+        "remmap.cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "remmap.owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "remmap.owasp_mcp": [
+          "MCP07"
+        ],
+        "remmap.mitre_atlas": []
+      },
+      {
+        "class_uid": 2004,
+        "class_name": "Detection Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200401,
+        "time": 1798698631161,
+        "severity_id": 4,
+        "severity": "High",
+        "message": "Agent security finding",
+        "metadata.version": "1.3.0",
+        "metadata.product.name": "RemMap Watch",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "device.hostname": "test-host.example",
+        "device.os.name": "Darwin",
+        "device.os.type": "arm64",
+        "finding_info.uid": "MCP029",
+        "finding_info.title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "finding_info.desc": "Agent security finding",
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "type": "ai_artifact"
+          }
+        ],
+        "unmapped.remmap.event_category": "security_rule_findings",
+        "unmapped.mitre_atlas": [],
+        "unmapped.owasp": []
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31.161822Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "event",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "change"
+        ],
+        "event.module": "remmap.watch",
+        "event.action": "Create",
+        "event.severity": 4,
+        "rule.id": "MCP029",
+        "rule.name": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "message": "Agent security finding",
+        "remmap.watch_category": null,
+        "remmap.severity": "High",
+        "remmap.ocsf_class_uid": 2004,
+        "remmap.details.remmap.event_category": "security_rule_findings",
+        "remmap.details.mitre_atlas": [],
+        "remmap.details.owasp": []
+      },
+      {
+        "timestamp": "2026-12-31T06:30:31Z",
+        "sourcetype": "remmap:sarif",
+        "scanner_vendor": "RemMap",
+        "scanner_tool": "RemMap",
+        "scanner_version": "0.27.0",
+        "rule_id": "MCP029",
+        "rule_name": "MCP029",
+        "severity": "high",
+        "sarif_level": "error",
+        "file_path": ".mcp.json",
+        "line": 1,
+        "message": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation: An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding."
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31Z",
+        "event.kind": "alert",
+        "event.category": [
+          "vulnerability"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap_ai_security",
+        "event.dataset": "remmap_ai_security.sarif_findings",
+        "event.severity": 80,
+        "rule.id": "MCP029",
+        "rule.name": "MCP029",
+        "rule.ruleset": "RemMap",
+        "rule.category": "ai-security",
+        "vulnerability.severity": "high",
+        "vulnerability.description": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation: An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "vulnerability.scanner.vendor": "RemMap",
+        "file.path": ".mcp.json",
+        "remmap.sarif.line": 1,
+        "remmap.sarif.tool_version": "0.27.0"
+      },
+      {
+        "rule_id": "MCP032",
+        "scanner_vendor": "Other"
+      },
+      {
+        "rule.id": "MCP032",
+        "event.module": "other"
+      },
+      {
+        "rule_id": "MCP032",
+        "scanner": "mcp",
+        "title": "MCP Server Grants Remote Browser Control or Experimental WebMCP Access",
+        "message": "An MCP browser automation server (Chrome DevTools, Playwright, or Puppeteer) connects the agent to a non-local browser through a CDP or WebSocket endpoint, or enables experimental WebMCP features. The agent can read and interact with pages and sessions available to that browser.",
+        "severity": "low",
+        "target": ".mcp.json",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-250"
+        ],
+        "owasp_agentic": [
+          "ASI02"
+        ],
+        "owasp_mcp": [
+          "MCP02"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "help_uri": "https://remmap.com/tools#rule-mcp032",
+        "metadata.baselined": true
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 2,
+        "severity": "Low",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798698631160,
+        "time_dt": "2026-12-31T06:30:31.160Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "0f8a2c00376c1684f18566bc2f6ebeff",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "MCP032",
+        "analytic.uid": "MCP032",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "mcp",
+        "finding.uid": "0f8a2c00376c1684f18566bc2f6ebeff",
+        "finding.title": "MCP Server Grants Remote Browser Control or Experimental WebMCP Access",
+        "finding.desc": "An MCP browser automation server (Chrome DevTools, Playwright, or Puppeteer) connects the agent to a non-local browser through a CDP or WebSocket endpoint, or enables experimental WebMCP features. The agent can read and interact with pages and sessions available to that browser.",
+        "finding.src_url": "https://remmap.com/tools#rule-mcp032",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI02",
+          "OWASP MCP Top 10: MCP02",
+          "CWE-250"
+        ],
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "uid": ".mcp.json:1",
+            "type": "mcp"
+          }
+        ],
+        "remediation.desc": "",
+        "unmapped.scanner": "mcp",
+        "unmapped.line": 1,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-250"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI02"
+        ],
+        "unmapped.owasp_mcp": [
+          "MCP02"
+        ],
+        "unmapped.baselined": true
+      },
+      {
+        "message": "MCP032"
+      },
+      {
+        "note": "RemMap::Shadow_AI_Egress"
+      }
+    ]
+  },
+  "ai-agent-mcp/agent_mcp_lethal_trifecta.yml": {
+    "positive": [
+      {
+        "rule_id": "MCP033",
+        "scanner": "mcp",
+        "title": "Agent Combines Private Data, Untrusted Content, and Outbound Communication (Lethal Trifecta)",
+        "message": "A single agent or MCP client configuration combines access to private data, exposure to untrusted content, and the ability to send data out. Simon Willison calls this combination the 'lethal trifecta': instructions hidden in untrusted content can cause an agent to disclose private data. EchoLeak (CVE-2025-32711) demonstrated this class of prompt-injection data exfiltration. Severity is medium when human approval or an allowlist is configured and high when neither is configured. References: https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/ and https://nvd.nist.gov/vuln/detail/CVE-2025-32711.",
+        "severity": "medium",
+        "target": ".mcp.json",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-250",
+          "CWE-200"
+        ],
+        "owasp_agentic": [
+          "ASI01",
+          "ASI02"
+        ],
+        "owasp_mcp": [
+          "MCP02"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "help_uri": "https://remmap.com/tools#rule-mcp033"
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 3,
+        "severity": "Medium",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798698631160,
+        "time_dt": "2026-12-31T06:30:31.160Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "514c373a32ed2036b35a7f9e905f3453",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "MCP033",
+        "analytic.uid": "MCP033",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "mcp",
+        "finding.uid": "514c373a32ed2036b35a7f9e905f3453",
+        "finding.title": "Agent Combines Private Data, Untrusted Content, and Outbound Communication (Lethal Trifecta)",
+        "finding.desc": "A single agent or MCP client configuration combines access to private data, exposure to untrusted content, and the ability to send data out. Simon Willison calls this combination the 'lethal trifecta': instructions hidden in untrusted content can cause an agent to disclose private data. EchoLeak (CVE-2025-32711) demonstrated this class of prompt-injection data exfiltration. Severity is medium when human approval or an allowlist is configured and high when neither is configured. References: https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/ and https://nvd.nist.gov/vuln/detail/CVE-2025-32711.",
+        "finding.src_url": "https://remmap.com/tools#rule-mcp033",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI01",
+          "OWASP Agentic Top 10: ASI02",
+          "OWASP MCP Top 10: MCP02",
+          "CWE-250",
+          "CWE-200"
+        ],
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "uid": ".mcp.json:1",
+            "type": "mcp"
+          }
+        ],
+        "remediation.desc": "",
+        "unmapped.scanner": "mcp",
+        "unmapped.line": 1,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-250",
+          "CWE-200"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI01",
+          "ASI02"
+        ],
+        "unmapped.owasp_mcp": [
+          "MCP02"
+        ]
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31.160597Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "alert",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap",
+        "event.action": "remmap.scan",
+        "event.severity": 3,
+        "rule.id": "MCP033",
+        "rule.name": "Agent Combines Private Data, Untrusted Content, and Outbound Communication (Lethal Trifecta)",
+        "rule.category": "mcp",
+        "rule.reference": "https://remmap.com/tools#rule-mcp033",
+        "file.path": "mcp.json",
+        "file.line": 1,
+        "message": "A single agent or MCP client configuration combines access to private data, exposure to untrusted content, and the ability to send data out. Simon Willison calls this combination the 'lethal trifecta': instructions hidden in untrusted content can cause an agent to disclose private data. EchoLeak (CVE-2025-32711) demonstrated this class of prompt-injection data exfiltration. Severity is medium when human approval or an allowlist is configured and high when neither is configured. References: https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/ and https://nvd.nist.gov/vuln/detail/CVE-2025-32711.",
+        "labels.remmap_scanner": "mcp",
+        "remmap.version": "0.27.0",
+        "remmap.scanner": "mcp",
+        "remmap.severity": "medium",
+        "remmap.evidence": "",
+        "remmap.remediation": "",
+        "remmap.fingerprint": "c09c4b440f7a3c44",
+        "remmap.cwe": [
+          "CWE-250",
+          "CWE-200"
+        ],
+        "remmap.owasp_agentic": [
+          "ASI01",
+          "ASI02"
+        ],
+        "remmap.owasp_mcp": [
+          "MCP02"
+        ],
+        "remmap.mitre_atlas": []
+      },
+      {
+        "class_uid": 2004,
+        "class_name": "Detection Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200401,
+        "time": 1798698631160,
+        "severity_id": 4,
+        "severity": "High",
+        "message": "Agent security finding",
+        "metadata.version": "1.3.0",
+        "metadata.product.name": "RemMap Watch",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "device.hostname": "test-host.example",
+        "device.os.name": "Darwin",
+        "device.os.type": "arm64",
+        "finding_info.uid": "MCP033",
+        "finding_info.title": "Agent Combines Private Data, Untrusted Content, and Outbound Communication (Lethal Trifecta)",
+        "finding_info.desc": "Agent security finding",
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "type": "ai_artifact"
+          }
+        ],
+        "unmapped.remmap.event_category": "security_rule_findings",
+        "unmapped.mitre_atlas": [],
+        "unmapped.owasp": []
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31.160623Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "event",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "change"
+        ],
+        "event.module": "remmap.watch",
+        "event.action": "Create",
+        "event.severity": 4,
+        "rule.id": "MCP033",
+        "rule.name": "Agent Combines Private Data, Untrusted Content, and Outbound Communication (Lethal Trifecta)",
+        "message": "Agent security finding",
+        "remmap.watch_category": null,
+        "remmap.severity": "High",
+        "remmap.ocsf_class_uid": 2004,
+        "remmap.details.remmap.event_category": "security_rule_findings",
+        "remmap.details.mitre_atlas": [],
+        "remmap.details.owasp": []
+      },
+      {
+        "timestamp": "2026-12-31T06:30:31Z",
+        "sourcetype": "remmap:sarif",
+        "scanner_vendor": "RemMap",
+        "scanner_tool": "RemMap",
+        "scanner_version": "0.27.0",
+        "rule_id": "MCP033",
+        "rule_name": "MCP033",
+        "severity": "medium",
+        "sarif_level": "warning",
+        "file_path": ".mcp.json",
+        "line": 1,
+        "message": "Agent Combines Private Data, Untrusted Content, and Outbound Communication (Lethal Trifecta): A single agent or MCP client configuration combines access to private data, exposure to untrusted content, and the ability to send data out. Simon Willison calls this combination the 'lethal trifecta': instructions hidden in untrusted content can cause an agent to disclose private data. EchoLeak (CVE-2025-32711) demonstrated this class of prompt-injection data exfiltration. Severity is medium when human approval or an allowlist is configured and high when neither is configured. References: https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/ and https://nvd.nist.gov/vuln/detail/CVE-2025-32711."
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31Z",
+        "event.kind": "alert",
+        "event.category": [
+          "vulnerability"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap_ai_security",
+        "event.dataset": "remmap_ai_security.sarif_findings",
+        "event.severity": 50,
+        "rule.id": "MCP033",
+        "rule.name": "MCP033",
+        "rule.ruleset": "RemMap",
+        "rule.category": "ai-security",
+        "vulnerability.severity": "medium",
+        "vulnerability.description": "Agent Combines Private Data, Untrusted Content, and Outbound Communication (Lethal Trifecta): A single agent or MCP client configuration combines access to private data, exposure to untrusted content, and the ability to send data out. Simon Willison calls this combination the 'lethal trifecta': instructions hidden in untrusted content can cause an agent to disclose private data. EchoLeak (CVE-2025-32711) demonstrated this class of prompt-injection data exfiltration. Severity is medium when human approval or an allowlist is configured and high when neither is configured. References: https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/ and https://nvd.nist.gov/vuln/detail/CVE-2025-32711.",
+        "vulnerability.scanner.vendor": "RemMap",
+        "file.path": ".mcp.json",
+        "remmap.sarif.line": 1,
+        "remmap.sarif.tool_version": "0.27.0"
+      },
+      {
+        "note": "RemMap::MCP_Lethal_Trifecta"
+      }
+    ],
+    "negative": [
+      {
+        "rule_id": "MCP029",
+        "scanner": "mcp",
+        "title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "message": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "severity": "high",
+        "target": ".mcp.json",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "owasp_mcp": [
+          "MCP07"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 14",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-mcp029"
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798698631161,
+        "time_dt": "2026-12-31T06:30:31.161Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "620e9e5afa8ebf9ab18ce64faadeb93f",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "MCP029",
+        "analytic.uid": "MCP029",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "mcp",
+        "finding.uid": "620e9e5afa8ebf9ab18ce64faadeb93f",
+        "finding.title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "finding.desc": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "finding.src_url": "https://remmap.com/tools#rule-mcp029",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI02",
+          "OWASP Agentic Top 10: ASI04",
+          "OWASP MCP Top 10: MCP07",
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "uid": ".mcp.json:1",
+            "type": "mcp"
+          }
+        ],
+        "remediation.desc": "",
+        "unmapped.scanner": "mcp",
+        "unmapped.line": 1,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "unmapped.owasp_mcp": [
+          "MCP07"
+        ]
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31.161794Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "alert",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap",
+        "event.action": "remmap.scan",
+        "event.severity": 4,
+        "rule.id": "MCP029",
+        "rule.name": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "rule.category": "mcp",
+        "rule.reference": "https://remmap.com/tools#rule-mcp029",
+        "file.path": "mcp.json",
+        "file.line": 1,
+        "message": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "labels.remmap_scanner": "mcp",
+        "remmap.version": "0.27.0",
+        "remmap.scanner": "mcp",
+        "remmap.severity": "high",
+        "remmap.evidence": "",
+        "remmap.remediation": "",
+        "remmap.fingerprint": "ea0921946231ca13",
+        "remmap.cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "remmap.owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "remmap.owasp_mcp": [
+          "MCP07"
+        ],
+        "remmap.mitre_atlas": []
+      },
+      {
+        "class_uid": 2004,
+        "class_name": "Detection Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200401,
+        "time": 1798698631161,
+        "severity_id": 4,
+        "severity": "High",
+        "message": "Agent security finding",
+        "metadata.version": "1.3.0",
+        "metadata.product.name": "RemMap Watch",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "device.hostname": "test-host.example",
+        "device.os.name": "Darwin",
+        "device.os.type": "arm64",
+        "finding_info.uid": "MCP029",
+        "finding_info.title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "finding_info.desc": "Agent security finding",
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "type": "ai_artifact"
+          }
+        ],
+        "unmapped.remmap.event_category": "security_rule_findings",
+        "unmapped.mitre_atlas": [],
+        "unmapped.owasp": []
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31.161822Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "event",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "change"
+        ],
+        "event.module": "remmap.watch",
+        "event.action": "Create",
+        "event.severity": 4,
+        "rule.id": "MCP029",
+        "rule.name": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "message": "Agent security finding",
+        "remmap.watch_category": null,
+        "remmap.severity": "High",
+        "remmap.ocsf_class_uid": 2004,
+        "remmap.details.remmap.event_category": "security_rule_findings",
+        "remmap.details.mitre_atlas": [],
+        "remmap.details.owasp": []
+      },
+      {
+        "timestamp": "2026-12-31T06:30:31Z",
+        "sourcetype": "remmap:sarif",
+        "scanner_vendor": "RemMap",
+        "scanner_tool": "RemMap",
+        "scanner_version": "0.27.0",
+        "rule_id": "MCP029",
+        "rule_name": "MCP029",
+        "severity": "high",
+        "sarif_level": "error",
+        "file_path": ".mcp.json",
+        "line": 1,
+        "message": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation: An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding."
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31Z",
+        "event.kind": "alert",
+        "event.category": [
+          "vulnerability"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap_ai_security",
+        "event.dataset": "remmap_ai_security.sarif_findings",
+        "event.severity": 80,
+        "rule.id": "MCP029",
+        "rule.name": "MCP029",
+        "rule.ruleset": "RemMap",
+        "rule.category": "ai-security",
+        "vulnerability.severity": "high",
+        "vulnerability.description": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation: An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "vulnerability.scanner.vendor": "RemMap",
+        "file.path": ".mcp.json",
+        "remmap.sarif.line": 1,
+        "remmap.sarif.tool_version": "0.27.0"
+      },
+      {
+        "rule_id": "MCP033",
+        "scanner_vendor": "Other"
+      },
+      {
+        "rule.id": "MCP033",
+        "event.module": "other"
+      },
+      {
+        "rule_id": "MCP033",
+        "scanner": "mcp",
+        "title": "Agent Combines Private Data, Untrusted Content, and Outbound Communication (Lethal Trifecta)",
+        "message": "A single agent or MCP client configuration combines access to private data, exposure to untrusted content, and the ability to send data out. Simon Willison calls this combination the 'lethal trifecta': instructions hidden in untrusted content can cause an agent to disclose private data. EchoLeak (CVE-2025-32711) demonstrated this class of prompt-injection data exfiltration. Severity is medium when human approval or an allowlist is configured and high when neither is configured. References: https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/ and https://nvd.nist.gov/vuln/detail/CVE-2025-32711.",
+        "severity": "medium",
+        "target": ".mcp.json",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-250",
+          "CWE-200"
+        ],
+        "owasp_agentic": [
+          "ASI01",
+          "ASI02"
+        ],
+        "owasp_mcp": [
+          "MCP02"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "help_uri": "https://remmap.com/tools#rule-mcp033",
+        "metadata.baselined": true
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 3,
+        "severity": "Medium",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798698631160,
+        "time_dt": "2026-12-31T06:30:31.160Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "514c373a32ed2036b35a7f9e905f3453",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "MCP033",
+        "analytic.uid": "MCP033",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "mcp",
+        "finding.uid": "514c373a32ed2036b35a7f9e905f3453",
+        "finding.title": "Agent Combines Private Data, Untrusted Content, and Outbound Communication (Lethal Trifecta)",
+        "finding.desc": "A single agent or MCP client configuration combines access to private data, exposure to untrusted content, and the ability to send data out. Simon Willison calls this combination the 'lethal trifecta': instructions hidden in untrusted content can cause an agent to disclose private data. EchoLeak (CVE-2025-32711) demonstrated this class of prompt-injection data exfiltration. Severity is medium when human approval or an allowlist is configured and high when neither is configured. References: https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/ and https://nvd.nist.gov/vuln/detail/CVE-2025-32711.",
+        "finding.src_url": "https://remmap.com/tools#rule-mcp033",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI01",
+          "OWASP Agentic Top 10: ASI02",
+          "OWASP MCP Top 10: MCP02",
+          "CWE-250",
+          "CWE-200"
+        ],
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "uid": ".mcp.json:1",
+            "type": "mcp"
+          }
+        ],
+        "remediation.desc": "",
+        "unmapped.scanner": "mcp",
+        "unmapped.line": 1,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-250",
+          "CWE-200"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI01",
+          "ASI02"
+        ],
+        "unmapped.owasp_mcp": [
+          "MCP02"
+        ],
+        "unmapped.baselined": true
+      },
+      {
+        "message": "MCP033"
+      },
+      {
+        "note": "RemMap::Shadow_AI_Egress"
+      }
+    ]
+  },
+  "ai-agent-mcp/agent_email_to_agent.yml": {
+    "positive": [
+      {
+        "rule_id": "A2A025",
+        "scanner": "a2a",
+        "title": "Inbound email content interpolated into a model prompt without untrusted-content delimiting",
+        "message": "An email-to-agent pipeline (Cloudflare Email Workers email handler, postal-mime/mailparser parsing, IMAP or Gmail fetch) interpolates attacker-controlled email subject, body, text, HTML, or thread history into a system prompt or instruction message without an untrusted-content delimiter or wrapper, so instructions inside the email can hijack the agent.",
+        "severity": "high",
+        "target": ".mcp.json",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-74",
+          "CWE-1427"
+        ],
+        "owasp_agentic": [
+          "ASI01"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "help_uri": "https://remmap.com/tools#rule-a2a025"
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798698631160,
+        "time_dt": "2026-12-31T06:30:31.160Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "3d2888be888aab892d50f5a9731759a8",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "A2A025",
+        "analytic.uid": "A2A025",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "a2a",
+        "finding.uid": "3d2888be888aab892d50f5a9731759a8",
+        "finding.title": "Inbound email content interpolated into a model prompt without untrusted-content delimiting",
+        "finding.desc": "An email-to-agent pipeline (Cloudflare Email Workers email handler, postal-mime/mailparser parsing, IMAP or Gmail fetch) interpolates attacker-controlled email subject, body, text, HTML, or thread history into a system prompt or instruction message without an untrusted-content delimiter or wrapper, so instructions inside the email can hijack the agent.",
+        "finding.src_url": "https://remmap.com/tools#rule-a2a025",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI01",
+          "CWE-74",
+          "CWE-1427"
+        ],
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "uid": ".mcp.json:1",
+            "type": "a2a"
+          }
+        ],
+        "remediation.desc": "",
+        "unmapped.scanner": "a2a",
+        "unmapped.line": 1,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-74",
+          "CWE-1427"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI01"
+        ],
+        "unmapped.owasp_mcp": []
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31.160819Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "alert",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap",
+        "event.action": "remmap.scan",
+        "event.severity": 4,
+        "rule.id": "A2A025",
+        "rule.name": "Inbound email content interpolated into a model prompt without untrusted-content delimiting",
+        "rule.category": "a2a",
+        "rule.reference": "https://remmap.com/tools#rule-a2a025",
+        "file.path": "mcp.json",
+        "file.line": 1,
+        "message": "An email-to-agent pipeline (Cloudflare Email Workers email handler, postal-mime/mailparser parsing, IMAP or Gmail fetch) interpolates attacker-controlled email subject, body, text, HTML, or thread history into a system prompt or instruction message without an untrusted-content delimiter or wrapper, so instructions inside the email can hijack the agent.",
+        "labels.remmap_scanner": "a2a",
+        "remmap.version": "0.27.0",
+        "remmap.scanner": "a2a",
+        "remmap.severity": "high",
+        "remmap.evidence": "",
+        "remmap.remediation": "",
+        "remmap.fingerprint": "837eebef67821858",
+        "remmap.cwe": [
+          "CWE-74",
+          "CWE-1427"
+        ],
+        "remmap.owasp_agentic": [
+          "ASI01"
+        ],
+        "remmap.owasp_mcp": [],
+        "remmap.mitre_atlas": []
+      },
+      {
+        "class_uid": 2004,
+        "class_name": "Detection Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200401,
+        "time": 1798698631160,
+        "severity_id": 4,
+        "severity": "High",
+        "message": "Agent security finding",
+        "metadata.version": "1.3.0",
+        "metadata.product.name": "RemMap Watch",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "device.hostname": "test-host.example",
+        "device.os.name": "Darwin",
+        "device.os.type": "arm64",
+        "finding_info.uid": "A2A025",
+        "finding_info.title": "Inbound email content interpolated into a model prompt without untrusted-content delimiting",
+        "finding_info.desc": "Agent security finding",
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "type": "ai_artifact"
+          }
+        ],
+        "unmapped.remmap.event_category": "security_rule_findings",
+        "unmapped.mitre_atlas": [],
+        "unmapped.owasp": []
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31.160841Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "event",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "change"
+        ],
+        "event.module": "remmap.watch",
+        "event.action": "Create",
+        "event.severity": 4,
+        "rule.id": "A2A025",
+        "rule.name": "Inbound email content interpolated into a model prompt without untrusted-content delimiting",
+        "message": "Agent security finding",
+        "remmap.watch_category": null,
+        "remmap.severity": "High",
+        "remmap.ocsf_class_uid": 2004,
+        "remmap.details.remmap.event_category": "security_rule_findings",
+        "remmap.details.mitre_atlas": [],
+        "remmap.details.owasp": []
+      },
+      {
+        "timestamp": "2026-12-31T06:30:31Z",
+        "sourcetype": "remmap:sarif",
+        "scanner_vendor": "RemMap",
+        "scanner_tool": "RemMap",
+        "scanner_version": "0.27.0",
+        "rule_id": "A2A025",
+        "rule_name": "A2A025",
+        "severity": "high",
+        "sarif_level": "error",
+        "file_path": ".mcp.json",
+        "line": 1,
+        "message": "Inbound email content interpolated into a model prompt without untrusted-content delimiting: An email-to-agent pipeline (Cloudflare Email Workers email handler, postal-mime/mailparser parsing, IMAP or Gmail fetch) interpolates attacker-controlled email subject, body, text, HTML, or thread history into a system prompt or instruction message without an untrusted-content delimiter or wrapper, so instructions inside the email can hijack the agent."
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31Z",
+        "event.kind": "alert",
+        "event.category": [
+          "vulnerability"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap_ai_security",
+        "event.dataset": "remmap_ai_security.sarif_findings",
+        "event.severity": 80,
+        "rule.id": "A2A025",
+        "rule.name": "A2A025",
+        "rule.ruleset": "RemMap",
+        "rule.category": "ai-security",
+        "vulnerability.severity": "high",
+        "vulnerability.description": "Inbound email content interpolated into a model prompt without untrusted-content delimiting: An email-to-agent pipeline (Cloudflare Email Workers email handler, postal-mime/mailparser parsing, IMAP or Gmail fetch) interpolates attacker-controlled email subject, body, text, HTML, or thread history into a system prompt or instruction message without an untrusted-content delimiter or wrapper, so instructions inside the email can hijack the agent.",
+        "vulnerability.scanner.vendor": "RemMap",
+        "file.path": ".mcp.json",
+        "remmap.sarif.line": 1,
+        "remmap.sarif.tool_version": "0.27.0"
+      },
+      {
+        "rule_id": "A2A026",
+        "scanner": "a2a",
+        "title": "Email-driven agent holds outbound side-effect tools without approval gate or recipient restriction",
+        "message": "An agent reachable from inbound email is given outbound side-effect tools (send, reply, or forward email, delete) without a human-approval gate, recipient allowlist, or draft-only review step, so a prompt injection in an email can exfiltrate data or send mail to arbitrary recipients.",
+        "severity": "high",
+        "target": ".mcp.json",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-862",
+          "CWE-74"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI01"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "help_uri": "https://remmap.com/tools#rule-a2a026"
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798698631161,
+        "time_dt": "2026-12-31T06:30:31.161Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "c579d7a6ec5b17529e067b7ce9c12b4c",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "A2A026",
+        "analytic.uid": "A2A026",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "a2a",
+        "finding.uid": "c579d7a6ec5b17529e067b7ce9c12b4c",
+        "finding.title": "Email-driven agent holds outbound side-effect tools without approval gate or recipient restriction",
+        "finding.desc": "An agent reachable from inbound email is given outbound side-effect tools (send, reply, or forward email, delete) without a human-approval gate, recipient allowlist, or draft-only review step, so a prompt injection in an email can exfiltrate data or send mail to arbitrary recipients.",
+        "finding.src_url": "https://remmap.com/tools#rule-a2a026",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI02",
+          "OWASP Agentic Top 10: ASI01",
+          "CWE-862",
+          "CWE-74"
+        ],
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "uid": ".mcp.json:1",
+            "type": "a2a"
+          }
+        ],
+        "remediation.desc": "",
+        "unmapped.scanner": "a2a",
+        "unmapped.line": 1,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-862",
+          "CWE-74"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI02",
+          "ASI01"
+        ],
+        "unmapped.owasp_mcp": []
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31.161026Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "alert",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap",
+        "event.action": "remmap.scan",
+        "event.severity": 4,
+        "rule.id": "A2A026",
+        "rule.name": "Email-driven agent holds outbound side-effect tools without approval gate or recipient restriction",
+        "rule.category": "a2a",
+        "rule.reference": "https://remmap.com/tools#rule-a2a026",
+        "file.path": "mcp.json",
+        "file.line": 1,
+        "message": "An agent reachable from inbound email is given outbound side-effect tools (send, reply, or forward email, delete) without a human-approval gate, recipient allowlist, or draft-only review step, so a prompt injection in an email can exfiltrate data or send mail to arbitrary recipients.",
+        "labels.remmap_scanner": "a2a",
+        "remmap.version": "0.27.0",
+        "remmap.scanner": "a2a",
+        "remmap.severity": "high",
+        "remmap.evidence": "",
+        "remmap.remediation": "",
+        "remmap.fingerprint": "07858cf7e237d8d0",
+        "remmap.cwe": [
+          "CWE-862",
+          "CWE-74"
+        ],
+        "remmap.owasp_agentic": [
+          "ASI02",
+          "ASI01"
+        ],
+        "remmap.owasp_mcp": [],
+        "remmap.mitre_atlas": []
+      },
+      {
+        "class_uid": 2004,
+        "class_name": "Detection Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200401,
+        "time": 1798698631160,
+        "severity_id": 4,
+        "severity": "High",
+        "message": "Agent security finding",
+        "metadata.version": "1.3.0",
+        "metadata.product.name": "RemMap Watch",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "device.hostname": "test-host.example",
+        "device.os.name": "Darwin",
+        "device.os.type": "arm64",
+        "finding_info.uid": "A2A026",
+        "finding_info.title": "Email-driven agent holds outbound side-effect tools without approval gate or recipient restriction",
+        "finding_info.desc": "Agent security finding",
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "type": "ai_artifact"
+          }
+        ],
+        "unmapped.remmap.event_category": "security_rule_findings",
+        "unmapped.mitre_atlas": [],
+        "unmapped.owasp": []
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31.161045Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "event",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "change"
+        ],
+        "event.module": "remmap.watch",
+        "event.action": "Create",
+        "event.severity": 4,
+        "rule.id": "A2A026",
+        "rule.name": "Email-driven agent holds outbound side-effect tools without approval gate or recipient restriction",
+        "message": "Agent security finding",
+        "remmap.watch_category": null,
+        "remmap.severity": "High",
+        "remmap.ocsf_class_uid": 2004,
+        "remmap.details.remmap.event_category": "security_rule_findings",
+        "remmap.details.mitre_atlas": [],
+        "remmap.details.owasp": []
+      },
+      {
+        "timestamp": "2026-12-31T06:30:31Z",
+        "sourcetype": "remmap:sarif",
+        "scanner_vendor": "RemMap",
+        "scanner_tool": "RemMap",
+        "scanner_version": "0.27.0",
+        "rule_id": "A2A026",
+        "rule_name": "A2A026",
+        "severity": "high",
+        "sarif_level": "error",
+        "file_path": ".mcp.json",
+        "line": 1,
+        "message": "Email-driven agent holds outbound side-effect tools without approval gate or recipient restriction: An agent reachable from inbound email is given outbound side-effect tools (send, reply, or forward email, delete) without a human-approval gate, recipient allowlist, or draft-only review step, so a prompt injection in an email can exfiltrate data or send mail to arbitrary recipients."
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31Z",
+        "event.kind": "alert",
+        "event.category": [
+          "vulnerability"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap_ai_security",
+        "event.dataset": "remmap_ai_security.sarif_findings",
+        "event.severity": 80,
+        "rule.id": "A2A026",
+        "rule.name": "A2A026",
+        "rule.ruleset": "RemMap",
+        "rule.category": "ai-security",
+        "vulnerability.severity": "high",
+        "vulnerability.description": "Email-driven agent holds outbound side-effect tools without approval gate or recipient restriction: An agent reachable from inbound email is given outbound side-effect tools (send, reply, or forward email, delete) without a human-approval gate, recipient allowlist, or draft-only review step, so a prompt injection in an email can exfiltrate data or send mail to arbitrary recipients.",
+        "vulnerability.scanner.vendor": "RemMap",
+        "file.path": ".mcp.json",
+        "remmap.sarif.line": 1,
+        "remmap.sarif.tool_version": "0.27.0"
+      },
+      {
+        "rule_id": "A2A027",
+        "scanner": "a2a",
+        "title": "Inbound email handler auto-replies via a model without mail-loop protection",
+        "message": "An inbound email handler calls a model and sends an automatic reply without checking Auto-Submitted / auto-reply headers or applying a reply rate cap, enabling auto-responder loops between agents that burn model budget and flood mailboxes.",
+        "severity": "medium",
+        "target": ".mcp.json",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-400",
+          "CWE-770"
+        ],
+        "owasp_agentic": [
+          "ASI08"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "help_uri": "https://remmap.com/tools#rule-a2a027"
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 3,
+        "severity": "Medium",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798698631161,
+        "time_dt": "2026-12-31T06:30:31.161Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "e691b929d7547d5acc08b765eb8ad22e",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "A2A027",
+        "analytic.uid": "A2A027",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "a2a",
+        "finding.uid": "e691b929d7547d5acc08b765eb8ad22e",
+        "finding.title": "Inbound email handler auto-replies via a model without mail-loop protection",
+        "finding.desc": "An inbound email handler calls a model and sends an automatic reply without checking Auto-Submitted / auto-reply headers or applying a reply rate cap, enabling auto-responder loops between agents that burn model budget and flood mailboxes.",
+        "finding.src_url": "https://remmap.com/tools#rule-a2a027",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI08",
+          "CWE-400",
+          "CWE-770"
+        ],
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "uid": ".mcp.json:1",
+            "type": "a2a"
+          }
+        ],
+        "remediation.desc": "",
+        "unmapped.scanner": "a2a",
+        "unmapped.line": 1,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-400",
+          "CWE-770"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI08"
+        ],
+        "unmapped.owasp_mcp": []
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31.161220Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "alert",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap",
+        "event.action": "remmap.scan",
+        "event.severity": 3,
+        "rule.id": "A2A027",
+        "rule.name": "Inbound email handler auto-replies via a model without mail-loop protection",
+        "rule.category": "a2a",
+        "rule.reference": "https://remmap.com/tools#rule-a2a027",
+        "file.path": "mcp.json",
+        "file.line": 1,
+        "message": "An inbound email handler calls a model and sends an automatic reply without checking Auto-Submitted / auto-reply headers or applying a reply rate cap, enabling auto-responder loops between agents that burn model budget and flood mailboxes.",
+        "labels.remmap_scanner": "a2a",
+        "remmap.version": "0.27.0",
+        "remmap.scanner": "a2a",
+        "remmap.severity": "medium",
+        "remmap.evidence": "",
+        "remmap.remediation": "",
+        "remmap.fingerprint": "6b9c338da16a5c45",
+        "remmap.cwe": [
+          "CWE-400",
+          "CWE-770"
+        ],
+        "remmap.owasp_agentic": [
+          "ASI08"
+        ],
+        "remmap.owasp_mcp": [],
+        "remmap.mitre_atlas": []
+      },
+      {
+        "class_uid": 2004,
+        "class_name": "Detection Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200401,
+        "time": 1798698631161,
+        "severity_id": 4,
+        "severity": "High",
+        "message": "Agent security finding",
+        "metadata.version": "1.3.0",
+        "metadata.product.name": "RemMap Watch",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "device.hostname": "test-host.example",
+        "device.os.name": "Darwin",
+        "device.os.type": "arm64",
+        "finding_info.uid": "A2A027",
+        "finding_info.title": "Inbound email handler auto-replies via a model without mail-loop protection",
+        "finding_info.desc": "Agent security finding",
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "type": "ai_artifact"
+          }
+        ],
+        "unmapped.remmap.event_category": "security_rule_findings",
+        "unmapped.mitre_atlas": [],
+        "unmapped.owasp": []
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31.161240Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "event",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "change"
+        ],
+        "event.module": "remmap.watch",
+        "event.action": "Create",
+        "event.severity": 4,
+        "rule.id": "A2A027",
+        "rule.name": "Inbound email handler auto-replies via a model without mail-loop protection",
+        "message": "Agent security finding",
+        "remmap.watch_category": null,
+        "remmap.severity": "High",
+        "remmap.ocsf_class_uid": 2004,
+        "remmap.details.remmap.event_category": "security_rule_findings",
+        "remmap.details.mitre_atlas": [],
+        "remmap.details.owasp": []
+      },
+      {
+        "timestamp": "2026-12-31T06:30:31Z",
+        "sourcetype": "remmap:sarif",
+        "scanner_vendor": "RemMap",
+        "scanner_tool": "RemMap",
+        "scanner_version": "0.27.0",
+        "rule_id": "A2A027",
+        "rule_name": "A2A027",
+        "severity": "medium",
+        "sarif_level": "warning",
+        "file_path": ".mcp.json",
+        "line": 1,
+        "message": "Inbound email handler auto-replies via a model without mail-loop protection: An inbound email handler calls a model and sends an automatic reply without checking Auto-Submitted / auto-reply headers or applying a reply rate cap, enabling auto-responder loops between agents that burn model budget and flood mailboxes."
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31Z",
+        "event.kind": "alert",
+        "event.category": [
+          "vulnerability"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap_ai_security",
+        "event.dataset": "remmap_ai_security.sarif_findings",
+        "event.severity": 50,
+        "rule.id": "A2A027",
+        "rule.name": "A2A027",
+        "rule.ruleset": "RemMap",
+        "rule.category": "ai-security",
+        "vulnerability.severity": "medium",
+        "vulnerability.description": "Inbound email handler auto-replies via a model without mail-loop protection: An inbound email handler calls a model and sends an automatic reply without checking Auto-Submitted / auto-reply headers or applying a reply rate cap, enabling auto-responder loops between agents that burn model budget and flood mailboxes.",
+        "vulnerability.scanner.vendor": "RemMap",
+        "file.path": ".mcp.json",
+        "remmap.sarif.line": 1,
+        "remmap.sarif.tool_version": "0.27.0"
+      },
+      {
+        "note": "RemMap::A2A_Email_Agent_Risk"
+      }
+    ],
+    "negative": [
+      {
+        "rule_id": "MCP029",
+        "scanner": "mcp",
+        "title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "message": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "severity": "high",
+        "target": ".mcp.json",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "owasp_mcp": [
+          "MCP07"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 14",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-mcp029"
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798698631161,
+        "time_dt": "2026-12-31T06:30:31.161Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "620e9e5afa8ebf9ab18ce64faadeb93f",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "MCP029",
+        "analytic.uid": "MCP029",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "mcp",
+        "finding.uid": "620e9e5afa8ebf9ab18ce64faadeb93f",
+        "finding.title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "finding.desc": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "finding.src_url": "https://remmap.com/tools#rule-mcp029",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI02",
+          "OWASP Agentic Top 10: ASI04",
+          "OWASP MCP Top 10: MCP07",
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "uid": ".mcp.json:1",
+            "type": "mcp"
+          }
+        ],
+        "remediation.desc": "",
+        "unmapped.scanner": "mcp",
+        "unmapped.line": 1,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "unmapped.owasp_mcp": [
+          "MCP07"
+        ]
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31.161794Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "alert",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap",
+        "event.action": "remmap.scan",
+        "event.severity": 4,
+        "rule.id": "MCP029",
+        "rule.name": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "rule.category": "mcp",
+        "rule.reference": "https://remmap.com/tools#rule-mcp029",
+        "file.path": "mcp.json",
+        "file.line": 1,
+        "message": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "labels.remmap_scanner": "mcp",
+        "remmap.version": "0.27.0",
+        "remmap.scanner": "mcp",
+        "remmap.severity": "high",
+        "remmap.evidence": "",
+        "remmap.remediation": "",
+        "remmap.fingerprint": "ea0921946231ca13",
+        "remmap.cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "remmap.owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "remmap.owasp_mcp": [
+          "MCP07"
+        ],
+        "remmap.mitre_atlas": []
+      },
+      {
+        "class_uid": 2004,
+        "class_name": "Detection Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200401,
+        "time": 1798698631161,
+        "severity_id": 4,
+        "severity": "High",
+        "message": "Agent security finding",
+        "metadata.version": "1.3.0",
+        "metadata.product.name": "RemMap Watch",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "device.hostname": "test-host.example",
+        "device.os.name": "Darwin",
+        "device.os.type": "arm64",
+        "finding_info.uid": "MCP029",
+        "finding_info.title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "finding_info.desc": "Agent security finding",
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "type": "ai_artifact"
+          }
+        ],
+        "unmapped.remmap.event_category": "security_rule_findings",
+        "unmapped.mitre_atlas": [],
+        "unmapped.owasp": []
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31.161822Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "event",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "change"
+        ],
+        "event.module": "remmap.watch",
+        "event.action": "Create",
+        "event.severity": 4,
+        "rule.id": "MCP029",
+        "rule.name": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "message": "Agent security finding",
+        "remmap.watch_category": null,
+        "remmap.severity": "High",
+        "remmap.ocsf_class_uid": 2004,
+        "remmap.details.remmap.event_category": "security_rule_findings",
+        "remmap.details.mitre_atlas": [],
+        "remmap.details.owasp": []
+      },
+      {
+        "timestamp": "2026-12-31T06:30:31Z",
+        "sourcetype": "remmap:sarif",
+        "scanner_vendor": "RemMap",
+        "scanner_tool": "RemMap",
+        "scanner_version": "0.27.0",
+        "rule_id": "MCP029",
+        "rule_name": "MCP029",
+        "severity": "high",
+        "sarif_level": "error",
+        "file_path": ".mcp.json",
+        "line": 1,
+        "message": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation: An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding."
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31Z",
+        "event.kind": "alert",
+        "event.category": [
+          "vulnerability"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap_ai_security",
+        "event.dataset": "remmap_ai_security.sarif_findings",
+        "event.severity": 80,
+        "rule.id": "MCP029",
+        "rule.name": "MCP029",
+        "rule.ruleset": "RemMap",
+        "rule.category": "ai-security",
+        "vulnerability.severity": "high",
+        "vulnerability.description": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation: An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "vulnerability.scanner.vendor": "RemMap",
+        "file.path": ".mcp.json",
+        "remmap.sarif.line": 1,
+        "remmap.sarif.tool_version": "0.27.0"
+      },
+      {
+        "rule_id": "A2A025",
+        "scanner_vendor": "Other"
+      },
+      {
+        "rule.id": "A2A025",
+        "event.module": "other"
+      },
+      {
+        "rule_id": "A2A025",
+        "scanner": "a2a",
+        "title": "Inbound email content interpolated into a model prompt without untrusted-content delimiting",
+        "message": "An email-to-agent pipeline (Cloudflare Email Workers email handler, postal-mime/mailparser parsing, IMAP or Gmail fetch) interpolates attacker-controlled email subject, body, text, HTML, or thread history into a system prompt or instruction message without an untrusted-content delimiter or wrapper, so instructions inside the email can hijack the agent.",
+        "severity": "high",
+        "target": ".mcp.json",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-74",
+          "CWE-1427"
+        ],
+        "owasp_agentic": [
+          "ASI01"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "help_uri": "https://remmap.com/tools#rule-a2a025",
+        "metadata.baselined": true
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798698631160,
+        "time_dt": "2026-12-31T06:30:31.160Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "3d2888be888aab892d50f5a9731759a8",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "A2A025",
+        "analytic.uid": "A2A025",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "a2a",
+        "finding.uid": "3d2888be888aab892d50f5a9731759a8",
+        "finding.title": "Inbound email content interpolated into a model prompt without untrusted-content delimiting",
+        "finding.desc": "An email-to-agent pipeline (Cloudflare Email Workers email handler, postal-mime/mailparser parsing, IMAP or Gmail fetch) interpolates attacker-controlled email subject, body, text, HTML, or thread history into a system prompt or instruction message without an untrusted-content delimiter or wrapper, so instructions inside the email can hijack the agent.",
+        "finding.src_url": "https://remmap.com/tools#rule-a2a025",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI01",
+          "CWE-74",
+          "CWE-1427"
+        ],
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "uid": ".mcp.json:1",
+            "type": "a2a"
+          }
+        ],
+        "remediation.desc": "",
+        "unmapped.scanner": "a2a",
+        "unmapped.line": 1,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-74",
+          "CWE-1427"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI01"
+        ],
+        "unmapped.owasp_mcp": [],
+        "unmapped.baselined": true
+      },
+      {
+        "message": "A2A025"
+      },
+      {
+        "note": "RemMap::Shadow_AI_Egress"
+      }
+    ]
+  },
+  "ai-agent-mcp/agent_unverified_agent_identity.yml": {
+    "positive": [
+      {
+        "rule_id": "A2A028",
+        "scanner": "a2a",
+        "title": "Elevated access or auth/rate-limit bypass granted on an unverified AI-agent identity header",
+        "message": "Server code grants elevated access, a rate-limit bypass, or an authentication bypass based only on a client-supplied AI-agent identity value (a Signature-Agent header, an X-Agent-* header, or a bot User-Agent such as GPTBot, ClaudeBot, or another AI agent) without verifying it. Anyone can send these values, so an unverified identity check lets any client claim to be a trusted agent. A trustworthy check verifies a Web Bot Auth / HTTP Message Signature (Signature and Signature-Input validated against the agent's published key directory) or forward-confirmed reverse DNS / published IP ranges.",
+        "severity": "high",
+        "target": ".mcp.json",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-290",
+          "CWE-807",
+          "CWE-285"
+        ],
+        "owasp_agentic": [
+          "ASI03"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "help_uri": "https://remmap.com/tools#rule-a2a028"
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798698631161,
+        "time_dt": "2026-12-31T06:30:31.161Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "99a45e64fd6c50fe8cfc9b22957a81c9",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "A2A028",
+        "analytic.uid": "A2A028",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "a2a",
+        "finding.uid": "99a45e64fd6c50fe8cfc9b22957a81c9",
+        "finding.title": "Elevated access or auth/rate-limit bypass granted on an unverified AI-agent identity header",
+        "finding.desc": "Server code grants elevated access, a rate-limit bypass, or an authentication bypass based only on a client-supplied AI-agent identity value (a Signature-Agent header, an X-Agent-* header, or a bot User-Agent such as GPTBot, ClaudeBot, or another AI agent) without verifying it. Anyone can send these values, so an unverified identity check lets any client claim to be a trusted agent. A trustworthy check verifies a Web Bot Auth / HTTP Message Signature (Signature and Signature-Input validated against the agent's published key directory) or forward-confirmed reverse DNS / published IP ranges.",
+        "finding.src_url": "https://remmap.com/tools#rule-a2a028",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI03",
+          "CWE-290",
+          "CWE-807",
+          "CWE-285"
+        ],
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "uid": ".mcp.json:1",
+            "type": "a2a"
+          }
+        ],
+        "remediation.desc": "",
+        "unmapped.scanner": "a2a",
+        "unmapped.line": 1,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-290",
+          "CWE-807",
+          "CWE-285"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI03"
+        ],
+        "unmapped.owasp_mcp": []
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31.161419Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "alert",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap",
+        "event.action": "remmap.scan",
+        "event.severity": 4,
+        "rule.id": "A2A028",
+        "rule.name": "Elevated access or auth/rate-limit bypass granted on an unverified AI-agent identity header",
+        "rule.category": "a2a",
+        "rule.reference": "https://remmap.com/tools#rule-a2a028",
+        "file.path": "mcp.json",
+        "file.line": 1,
+        "message": "Server code grants elevated access, a rate-limit bypass, or an authentication bypass based only on a client-supplied AI-agent identity value (a Signature-Agent header, an X-Agent-* header, or a bot User-Agent such as GPTBot, ClaudeBot, or another AI agent) without verifying it. Anyone can send these values, so an unverified identity check lets any client claim to be a trusted agent. A trustworthy check verifies a Web Bot Auth / HTTP Message Signature (Signature and Signature-Input validated against the agent's published key directory) or forward-confirmed reverse DNS / published IP ranges.",
+        "labels.remmap_scanner": "a2a",
+        "remmap.version": "0.27.0",
+        "remmap.scanner": "a2a",
+        "remmap.severity": "high",
+        "remmap.evidence": "",
+        "remmap.remediation": "",
+        "remmap.fingerprint": "007f1f948e5bd531",
+        "remmap.cwe": [
+          "CWE-290",
+          "CWE-807",
+          "CWE-285"
+        ],
+        "remmap.owasp_agentic": [
+          "ASI03"
+        ],
+        "remmap.owasp_mcp": [],
+        "remmap.mitre_atlas": []
+      },
+      {
+        "class_uid": 2004,
+        "class_name": "Detection Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200401,
+        "time": 1798698631161,
+        "severity_id": 4,
+        "severity": "High",
+        "message": "Agent security finding",
+        "metadata.version": "1.3.0",
+        "metadata.product.name": "RemMap Watch",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "device.hostname": "test-host.example",
+        "device.os.name": "Darwin",
+        "device.os.type": "arm64",
+        "finding_info.uid": "A2A028",
+        "finding_info.title": "Elevated access or auth/rate-limit bypass granted on an unverified AI-agent identity header",
+        "finding_info.desc": "Agent security finding",
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "type": "ai_artifact"
+          }
+        ],
+        "unmapped.remmap.event_category": "security_rule_findings",
+        "unmapped.mitre_atlas": [],
+        "unmapped.owasp": []
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31.161442Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "event",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "change"
+        ],
+        "event.module": "remmap.watch",
+        "event.action": "Create",
+        "event.severity": 4,
+        "rule.id": "A2A028",
+        "rule.name": "Elevated access or auth/rate-limit bypass granted on an unverified AI-agent identity header",
+        "message": "Agent security finding",
+        "remmap.watch_category": null,
+        "remmap.severity": "High",
+        "remmap.ocsf_class_uid": 2004,
+        "remmap.details.remmap.event_category": "security_rule_findings",
+        "remmap.details.mitre_atlas": [],
+        "remmap.details.owasp": []
+      },
+      {
+        "timestamp": "2026-12-31T06:30:31Z",
+        "sourcetype": "remmap:sarif",
+        "scanner_vendor": "RemMap",
+        "scanner_tool": "RemMap",
+        "scanner_version": "0.27.0",
+        "rule_id": "A2A028",
+        "rule_name": "A2A028",
+        "severity": "high",
+        "sarif_level": "error",
+        "file_path": ".mcp.json",
+        "line": 1,
+        "message": "Elevated access or auth/rate-limit bypass granted on an unverified AI-agent identity header: Server code grants elevated access, a rate-limit bypass, or an authentication bypass based only on a client-supplied AI-agent identity value (a Signature-Agent header, an X-Agent-* header, or a bot User-Agent such as GPTBot, ClaudeBot, or another AI agent) without verifying it. Anyone can send these values, so an unverified identity check lets any client claim to be a trusted agent. A trustworthy check verifies a Web Bot Auth / HTTP Message Signature (Signature and Signature-Input validated against the agent's published key directory) or forward-confirmed reverse DNS / published IP ranges."
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31Z",
+        "event.kind": "alert",
+        "event.category": [
+          "vulnerability"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap_ai_security",
+        "event.dataset": "remmap_ai_security.sarif_findings",
+        "event.severity": 80,
+        "rule.id": "A2A028",
+        "rule.name": "A2A028",
+        "rule.ruleset": "RemMap",
+        "rule.category": "ai-security",
+        "vulnerability.severity": "high",
+        "vulnerability.description": "Elevated access or auth/rate-limit bypass granted on an unverified AI-agent identity header: Server code grants elevated access, a rate-limit bypass, or an authentication bypass based only on a client-supplied AI-agent identity value (a Signature-Agent header, an X-Agent-* header, or a bot User-Agent such as GPTBot, ClaudeBot, or another AI agent) without verifying it. Anyone can send these values, so an unverified identity check lets any client claim to be a trusted agent. A trustworthy check verifies a Web Bot Auth / HTTP Message Signature (Signature and Signature-Input validated against the agent's published key directory) or forward-confirmed reverse DNS / published IP ranges.",
+        "vulnerability.scanner.vendor": "RemMap",
+        "file.path": ".mcp.json",
+        "remmap.sarif.line": 1,
+        "remmap.sarif.tool_version": "0.27.0"
+      },
+      {
+        "note": "RemMap::A2A_Unverified_Agent_Identity"
+      }
+    ],
+    "negative": [
+      {
+        "rule_id": "MCP029",
+        "scanner": "mcp",
+        "title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "message": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "severity": "high",
+        "target": ".mcp.json",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "owasp_mcp": [
+          "MCP07"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 14",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-mcp029"
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798698631161,
+        "time_dt": "2026-12-31T06:30:31.161Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "620e9e5afa8ebf9ab18ce64faadeb93f",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "MCP029",
+        "analytic.uid": "MCP029",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "mcp",
+        "finding.uid": "620e9e5afa8ebf9ab18ce64faadeb93f",
+        "finding.title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "finding.desc": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "finding.src_url": "https://remmap.com/tools#rule-mcp029",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI02",
+          "OWASP Agentic Top 10: ASI04",
+          "OWASP MCP Top 10: MCP07",
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "uid": ".mcp.json:1",
+            "type": "mcp"
+          }
+        ],
+        "remediation.desc": "",
+        "unmapped.scanner": "mcp",
+        "unmapped.line": 1,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "unmapped.owasp_mcp": [
+          "MCP07"
+        ]
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31.161794Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "alert",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap",
+        "event.action": "remmap.scan",
+        "event.severity": 4,
+        "rule.id": "MCP029",
+        "rule.name": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "rule.category": "mcp",
+        "rule.reference": "https://remmap.com/tools#rule-mcp029",
+        "file.path": "mcp.json",
+        "file.line": 1,
+        "message": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "labels.remmap_scanner": "mcp",
+        "remmap.version": "0.27.0",
+        "remmap.scanner": "mcp",
+        "remmap.severity": "high",
+        "remmap.evidence": "",
+        "remmap.remediation": "",
+        "remmap.fingerprint": "ea0921946231ca13",
+        "remmap.cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "remmap.owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "remmap.owasp_mcp": [
+          "MCP07"
+        ],
+        "remmap.mitre_atlas": []
+      },
+      {
+        "class_uid": 2004,
+        "class_name": "Detection Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200401,
+        "time": 1798698631161,
+        "severity_id": 4,
+        "severity": "High",
+        "message": "Agent security finding",
+        "metadata.version": "1.3.0",
+        "metadata.product.name": "RemMap Watch",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "device.hostname": "test-host.example",
+        "device.os.name": "Darwin",
+        "device.os.type": "arm64",
+        "finding_info.uid": "MCP029",
+        "finding_info.title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "finding_info.desc": "Agent security finding",
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "type": "ai_artifact"
+          }
+        ],
+        "unmapped.remmap.event_category": "security_rule_findings",
+        "unmapped.mitre_atlas": [],
+        "unmapped.owasp": []
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31.161822Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "event",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "change"
+        ],
+        "event.module": "remmap.watch",
+        "event.action": "Create",
+        "event.severity": 4,
+        "rule.id": "MCP029",
+        "rule.name": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "message": "Agent security finding",
+        "remmap.watch_category": null,
+        "remmap.severity": "High",
+        "remmap.ocsf_class_uid": 2004,
+        "remmap.details.remmap.event_category": "security_rule_findings",
+        "remmap.details.mitre_atlas": [],
+        "remmap.details.owasp": []
+      },
+      {
+        "timestamp": "2026-12-31T06:30:31Z",
+        "sourcetype": "remmap:sarif",
+        "scanner_vendor": "RemMap",
+        "scanner_tool": "RemMap",
+        "scanner_version": "0.27.0",
+        "rule_id": "MCP029",
+        "rule_name": "MCP029",
+        "severity": "high",
+        "sarif_level": "error",
+        "file_path": ".mcp.json",
+        "line": 1,
+        "message": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation: An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding."
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31Z",
+        "event.kind": "alert",
+        "event.category": [
+          "vulnerability"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap_ai_security",
+        "event.dataset": "remmap_ai_security.sarif_findings",
+        "event.severity": 80,
+        "rule.id": "MCP029",
+        "rule.name": "MCP029",
+        "rule.ruleset": "RemMap",
+        "rule.category": "ai-security",
+        "vulnerability.severity": "high",
+        "vulnerability.description": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation: An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "vulnerability.scanner.vendor": "RemMap",
+        "file.path": ".mcp.json",
+        "remmap.sarif.line": 1,
+        "remmap.sarif.tool_version": "0.27.0"
+      },
+      {
+        "rule_id": "A2A028",
+        "scanner_vendor": "Other"
+      },
+      {
+        "rule.id": "A2A028",
+        "event.module": "other"
+      },
+      {
+        "rule_id": "A2A028",
+        "scanner": "a2a",
+        "title": "Elevated access or auth/rate-limit bypass granted on an unverified AI-agent identity header",
+        "message": "Server code grants elevated access, a rate-limit bypass, or an authentication bypass based only on a client-supplied AI-agent identity value (a Signature-Agent header, an X-Agent-* header, or a bot User-Agent such as GPTBot, ClaudeBot, or another AI agent) without verifying it. Anyone can send these values, so an unverified identity check lets any client claim to be a trusted agent. A trustworthy check verifies a Web Bot Auth / HTTP Message Signature (Signature and Signature-Input validated against the agent's published key directory) or forward-confirmed reverse DNS / published IP ranges.",
+        "severity": "high",
+        "target": ".mcp.json",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-290",
+          "CWE-807",
+          "CWE-285"
+        ],
+        "owasp_agentic": [
+          "ASI03"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "help_uri": "https://remmap.com/tools#rule-a2a028",
+        "metadata.baselined": true
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798698631161,
+        "time_dt": "2026-12-31T06:30:31.161Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "99a45e64fd6c50fe8cfc9b22957a81c9",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "A2A028",
+        "analytic.uid": "A2A028",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "a2a",
+        "finding.uid": "99a45e64fd6c50fe8cfc9b22957a81c9",
+        "finding.title": "Elevated access or auth/rate-limit bypass granted on an unverified AI-agent identity header",
+        "finding.desc": "Server code grants elevated access, a rate-limit bypass, or an authentication bypass based only on a client-supplied AI-agent identity value (a Signature-Agent header, an X-Agent-* header, or a bot User-Agent such as GPTBot, ClaudeBot, or another AI agent) without verifying it. Anyone can send these values, so an unverified identity check lets any client claim to be a trusted agent. A trustworthy check verifies a Web Bot Auth / HTTP Message Signature (Signature and Signature-Input validated against the agent's published key directory) or forward-confirmed reverse DNS / published IP ranges.",
+        "finding.src_url": "https://remmap.com/tools#rule-a2a028",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI03",
+          "CWE-290",
+          "CWE-807",
+          "CWE-285"
+        ],
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "uid": ".mcp.json:1",
+            "type": "a2a"
+          }
+        ],
+        "remediation.desc": "",
+        "unmapped.scanner": "a2a",
+        "unmapped.line": 1,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-290",
+          "CWE-807",
+          "CWE-285"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI03"
+        ],
+        "unmapped.owasp_mcp": [],
+        "unmapped.baselined": true
+      },
+      {
+        "message": "A2A028"
+      },
+      {
+        "note": "RemMap::Shadow_AI_Egress"
+      }
+    ]
+  },
+  "ai-agent-mcp/agent_review_subagent_privileges.yml": {
+    "positive": [
+      {
+        "rule_id": "A2A029",
+        "scanner": "a2a",
+        "title": "Review-only subagent without a least-privilege tool allowlist",
+        "message": "A review-only or read-only subagent or persona definition (.claude/agents, .codex/agents, .opencode/agents, Kiro agents, or a core agents/ persona file) declares no tool allowlist, so it inherits the full session toolset including shell, write, network and MCP tools, or its declared tools, auto-approved tools, or MCP inclusion grant shell, write, network, delegation, or MCP tools that a review role does not need.",
+        "severity": "medium",
+        "target": ".mcp.json",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-250",
+          "CWE-269"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI03"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "help_uri": "https://remmap.com/tools#rule-a2a029"
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 3,
+        "severity": "Medium",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798698631161,
+        "time_dt": "2026-12-31T06:30:31.161Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "ef2139f747069357a798c208c10f256c",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "A2A029",
+        "analytic.uid": "A2A029",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "a2a",
+        "finding.uid": "ef2139f747069357a798c208c10f256c",
+        "finding.title": "Review-only subagent without a least-privilege tool allowlist",
+        "finding.desc": "A review-only or read-only subagent or persona definition (.claude/agents, .codex/agents, .opencode/agents, Kiro agents, or a core agents/ persona file) declares no tool allowlist, so it inherits the full session toolset including shell, write, network and MCP tools, or its declared tools, auto-approved tools, or MCP inclusion grant shell, write, network, delegation, or MCP tools that a review role does not need.",
+        "finding.src_url": "https://remmap.com/tools#rule-a2a029",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI02",
+          "OWASP Agentic Top 10: ASI03",
+          "CWE-250",
+          "CWE-269"
+        ],
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "uid": ".mcp.json:1",
+            "type": "a2a"
+          }
+        ],
+        "remediation.desc": "",
+        "unmapped.scanner": "a2a",
+        "unmapped.line": 1,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-250",
+          "CWE-269"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI02",
+          "ASI03"
+        ],
+        "unmapped.owasp_mcp": []
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31.161606Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "alert",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap",
+        "event.action": "remmap.scan",
+        "event.severity": 3,
+        "rule.id": "A2A029",
+        "rule.name": "Review-only subagent without a least-privilege tool allowlist",
+        "rule.category": "a2a",
+        "rule.reference": "https://remmap.com/tools#rule-a2a029",
+        "file.path": "mcp.json",
+        "file.line": 1,
+        "message": "A review-only or read-only subagent or persona definition (.claude/agents, .codex/agents, .opencode/agents, Kiro agents, or a core agents/ persona file) declares no tool allowlist, so it inherits the full session toolset including shell, write, network and MCP tools, or its declared tools, auto-approved tools, or MCP inclusion grant shell, write, network, delegation, or MCP tools that a review role does not need.",
+        "labels.remmap_scanner": "a2a",
+        "remmap.version": "0.27.0",
+        "remmap.scanner": "a2a",
+        "remmap.severity": "medium",
+        "remmap.evidence": "",
+        "remmap.remediation": "",
+        "remmap.fingerprint": "70365904598934a3",
+        "remmap.cwe": [
+          "CWE-250",
+          "CWE-269"
+        ],
+        "remmap.owasp_agentic": [
+          "ASI02",
+          "ASI03"
+        ],
+        "remmap.owasp_mcp": [],
+        "remmap.mitre_atlas": []
+      },
+      {
+        "class_uid": 2004,
+        "class_name": "Detection Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200401,
+        "time": 1798698631161,
+        "severity_id": 4,
+        "severity": "High",
+        "message": "Agent security finding",
+        "metadata.version": "1.3.0",
+        "metadata.product.name": "RemMap Watch",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "device.hostname": "test-host.example",
+        "device.os.name": "Darwin",
+        "device.os.type": "arm64",
+        "finding_info.uid": "A2A029",
+        "finding_info.title": "Review-only subagent without a least-privilege tool allowlist",
+        "finding_info.desc": "Agent security finding",
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "type": "ai_artifact"
+          }
+        ],
+        "unmapped.remmap.event_category": "security_rule_findings",
+        "unmapped.mitre_atlas": [],
+        "unmapped.owasp": []
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31.161623Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "event",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "change"
+        ],
+        "event.module": "remmap.watch",
+        "event.action": "Create",
+        "event.severity": 4,
+        "rule.id": "A2A029",
+        "rule.name": "Review-only subagent without a least-privilege tool allowlist",
+        "message": "Agent security finding",
+        "remmap.watch_category": null,
+        "remmap.severity": "High",
+        "remmap.ocsf_class_uid": 2004,
+        "remmap.details.remmap.event_category": "security_rule_findings",
+        "remmap.details.mitre_atlas": [],
+        "remmap.details.owasp": []
+      },
+      {
+        "timestamp": "2026-12-31T06:30:31Z",
+        "sourcetype": "remmap:sarif",
+        "scanner_vendor": "RemMap",
+        "scanner_tool": "RemMap",
+        "scanner_version": "0.27.0",
+        "rule_id": "A2A029",
+        "rule_name": "A2A029",
+        "severity": "medium",
+        "sarif_level": "warning",
+        "file_path": ".mcp.json",
+        "line": 1,
+        "message": "Review-only subagent without a least-privilege tool allowlist: A review-only or read-only subagent or persona definition (.claude/agents, .codex/agents, .opencode/agents, Kiro agents, or a core agents/ persona file) declares no tool allowlist, so it inherits the full session toolset including shell, write, network and MCP tools, or its declared tools, auto-approved tools, or MCP inclusion grant shell, write, network, delegation, or MCP tools that a review role does not need."
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31Z",
+        "event.kind": "alert",
+        "event.category": [
+          "vulnerability"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap_ai_security",
+        "event.dataset": "remmap_ai_security.sarif_findings",
+        "event.severity": 50,
+        "rule.id": "A2A029",
+        "rule.name": "A2A029",
+        "rule.ruleset": "RemMap",
+        "rule.category": "ai-security",
+        "vulnerability.severity": "medium",
+        "vulnerability.description": "Review-only subagent without a least-privilege tool allowlist: A review-only or read-only subagent or persona definition (.claude/agents, .codex/agents, .opencode/agents, Kiro agents, or a core agents/ persona file) declares no tool allowlist, so it inherits the full session toolset including shell, write, network and MCP tools, or its declared tools, auto-approved tools, or MCP inclusion grant shell, write, network, delegation, or MCP tools that a review role does not need.",
+        "vulnerability.scanner.vendor": "RemMap",
+        "file.path": ".mcp.json",
+        "remmap.sarif.line": 1,
+        "remmap.sarif.tool_version": "0.27.0"
+      },
+      {
+        "note": "RemMap::A2A_Review_Subagent_Privileges"
+      }
+    ],
+    "negative": [
+      {
+        "rule_id": "MCP029",
+        "scanner": "mcp",
+        "title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "message": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "severity": "high",
+        "target": ".mcp.json",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "owasp_mcp": [
+          "MCP07"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 14",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-mcp029"
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798698631161,
+        "time_dt": "2026-12-31T06:30:31.161Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "620e9e5afa8ebf9ab18ce64faadeb93f",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "MCP029",
+        "analytic.uid": "MCP029",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "mcp",
+        "finding.uid": "620e9e5afa8ebf9ab18ce64faadeb93f",
+        "finding.title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "finding.desc": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "finding.src_url": "https://remmap.com/tools#rule-mcp029",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI02",
+          "OWASP Agentic Top 10: ASI04",
+          "OWASP MCP Top 10: MCP07",
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "uid": ".mcp.json:1",
+            "type": "mcp"
+          }
+        ],
+        "remediation.desc": "",
+        "unmapped.scanner": "mcp",
+        "unmapped.line": 1,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "unmapped.owasp_mcp": [
+          "MCP07"
+        ]
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31.161794Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "alert",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap",
+        "event.action": "remmap.scan",
+        "event.severity": 4,
+        "rule.id": "MCP029",
+        "rule.name": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "rule.category": "mcp",
+        "rule.reference": "https://remmap.com/tools#rule-mcp029",
+        "file.path": "mcp.json",
+        "file.line": 1,
+        "message": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "labels.remmap_scanner": "mcp",
+        "remmap.version": "0.27.0",
+        "remmap.scanner": "mcp",
+        "remmap.severity": "high",
+        "remmap.evidence": "",
+        "remmap.remediation": "",
+        "remmap.fingerprint": "ea0921946231ca13",
+        "remmap.cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "remmap.owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "remmap.owasp_mcp": [
+          "MCP07"
+        ],
+        "remmap.mitre_atlas": []
+      },
+      {
+        "class_uid": 2004,
+        "class_name": "Detection Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200401,
+        "time": 1798698631161,
+        "severity_id": 4,
+        "severity": "High",
+        "message": "Agent security finding",
+        "metadata.version": "1.3.0",
+        "metadata.product.name": "RemMap Watch",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "device.hostname": "test-host.example",
+        "device.os.name": "Darwin",
+        "device.os.type": "arm64",
+        "finding_info.uid": "MCP029",
+        "finding_info.title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "finding_info.desc": "Agent security finding",
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "type": "ai_artifact"
+          }
+        ],
+        "unmapped.remmap.event_category": "security_rule_findings",
+        "unmapped.mitre_atlas": [],
+        "unmapped.owasp": []
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31.161822Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "event",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "change"
+        ],
+        "event.module": "remmap.watch",
+        "event.action": "Create",
+        "event.severity": 4,
+        "rule.id": "MCP029",
+        "rule.name": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "message": "Agent security finding",
+        "remmap.watch_category": null,
+        "remmap.severity": "High",
+        "remmap.ocsf_class_uid": 2004,
+        "remmap.details.remmap.event_category": "security_rule_findings",
+        "remmap.details.mitre_atlas": [],
+        "remmap.details.owasp": []
+      },
+      {
+        "timestamp": "2026-12-31T06:30:31Z",
+        "sourcetype": "remmap:sarif",
+        "scanner_vendor": "RemMap",
+        "scanner_tool": "RemMap",
+        "scanner_version": "0.27.0",
+        "rule_id": "MCP029",
+        "rule_name": "MCP029",
+        "severity": "high",
+        "sarif_level": "error",
+        "file_path": ".mcp.json",
+        "line": 1,
+        "message": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation: An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding."
+      },
+      {
+        "@timestamp": "2026-12-31T06:30:31Z",
+        "event.kind": "alert",
+        "event.category": [
+          "vulnerability"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap_ai_security",
+        "event.dataset": "remmap_ai_security.sarif_findings",
+        "event.severity": 80,
+        "rule.id": "MCP029",
+        "rule.name": "MCP029",
+        "rule.ruleset": "RemMap",
+        "rule.category": "ai-security",
+        "vulnerability.severity": "high",
+        "vulnerability.description": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation: An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "vulnerability.scanner.vendor": "RemMap",
+        "file.path": ".mcp.json",
+        "remmap.sarif.line": 1,
+        "remmap.sarif.tool_version": "0.27.0"
+      },
+      {
+        "rule_id": "A2A029",
+        "scanner_vendor": "Other"
+      },
+      {
+        "rule.id": "A2A029",
+        "event.module": "other"
+      },
+      {
+        "rule_id": "A2A029",
+        "scanner": "a2a",
+        "title": "Review-only subagent without a least-privilege tool allowlist",
+        "message": "A review-only or read-only subagent or persona definition (.claude/agents, .codex/agents, .opencode/agents, Kiro agents, or a core agents/ persona file) declares no tool allowlist, so it inherits the full session toolset including shell, write, network and MCP tools, or its declared tools, auto-approved tools, or MCP inclusion grant shell, write, network, delegation, or MCP tools that a review role does not need.",
+        "severity": "medium",
+        "target": ".mcp.json",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-250",
+          "CWE-269"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI03"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "help_uri": "https://remmap.com/tools#rule-a2a029",
+        "metadata.baselined": true
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 3,
+        "severity": "Medium",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798698631161,
+        "time_dt": "2026-12-31T06:30:31.161Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "ef2139f747069357a798c208c10f256c",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.27.0",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "A2A029",
+        "analytic.uid": "A2A029",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "a2a",
+        "finding.uid": "ef2139f747069357a798c208c10f256c",
+        "finding.title": "Review-only subagent without a least-privilege tool allowlist",
+        "finding.desc": "A review-only or read-only subagent or persona definition (.claude/agents, .codex/agents, .opencode/agents, Kiro agents, or a core agents/ persona file) declares no tool allowlist, so it inherits the full session toolset including shell, write, network and MCP tools, or its declared tools, auto-approved tools, or MCP inclusion grant shell, write, network, delegation, or MCP tools that a review role does not need.",
+        "finding.src_url": "https://remmap.com/tools#rule-a2a029",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI02",
+          "OWASP Agentic Top 10: ASI03",
+          "CWE-250",
+          "CWE-269"
+        ],
+        "resources": [
+          {
+            "name": ".mcp.json",
+            "uid": ".mcp.json:1",
+            "type": "a2a"
+          }
+        ],
+        "remediation.desc": "",
+        "unmapped.scanner": "a2a",
+        "unmapped.line": 1,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-250",
+          "CWE-269"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI02",
+          "ASI03"
+        ],
+        "unmapped.owasp_mcp": [],
+        "unmapped.baselined": true
+      },
+      {
+        "message": "A2A029"
+      },
+      {
+        "note": "RemMap::Shadow_AI_Egress"
+      }
+    ]
+  },
+  "ai-agent-mcp/agent_risky_agent_tool_calls.yml": {
+    "positive": [
+      {
+        "http.request.body.content": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"browser_run_code_unsafe\",\"arguments\":{}}}"
+      },
+      {
+        "message": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"browser_run_code_unsafe\",\"arguments\":{}}}"
+      },
+      {
+        "_raw": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"browser_run_code_unsafe\",\"arguments\":{}}}"
+      },
+      {
+        "http.request.body.content": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"shell_send\",\"arguments\":{}}}"
+      },
+      {
+        "message": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"shell_send\",\"arguments\":{}}}"
+      },
+      {
+        "_raw": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"shell_send\",\"arguments\":{}}}"
+      },
+      {
+        "note": "RemMap::MCP_Risky_Tool_Invocation"
+      }
+    ],
+    "negative": [
+      {
+        "message": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"browser_snapshot\",\"arguments\":{}}}"
+      },
+      {
+        "message": "Documentation mentions browser_run_code_unsafe and shell_send"
+      },
+      {
+        "message": "{\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"tools\":[{\"name\":\"browser_run_code_unsafe\"}]}}"
+      },
+      {
+        "note": "RemMap::Shadow_AI_Egress"
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+title: Risky Agent Tool Calls Reported in Threat Feed
+id: df5390ee-56f4-4aaf-bf5b-611a5cb95d85
+status: test
+description: Detects JSON-RPC MCP calls to browser_run_code_unsafe or shell_send, independent of User-Agent. Advisories describe
+  abuse of these tools for sandbox escape (CVE-2026-162819) and bypassing denied-command rules (CVE-2026-162835) in ARTEX.
+  Also matches the corresponding RemMap Zeek notice. Review the calling agent, tool arguments, and prompt source; disable
+  unsafe browser execution and restrict decoded shell input.
+references:
+- https://nvd.nist.gov/vuln/detail/CVE-2026-162819
+- https://nvd.nist.gov/vuln/detail/CVE-2026-162835
+- https://remmap.com/threats.json
+author: RemMap
+date: 2026-12-31
+tags:
+- attack.execution
+- attack.t1059
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  selection_body_call:
+    http.request.body.content|contains: '"tools/call"'
+  selection_body_jsonrpc:
+    http.request.body.content|contains: jsonrpc
+  selection_body_tool:
+    http.request.body.content|contains:
+    - '"browser_run_code_unsafe"'
+    - '"shell_send"'
+  selection_message_call:
+    message|contains: '"tools/call"'
+  selection_message_jsonrpc:
+    message|contains: jsonrpc
+  selection_message_tool:
+    message|contains:
+    - '"browser_run_code_unsafe"'
+    - '"shell_send"'
+  selection_raw_call:
+    _raw|contains: '"tools/call"'
+  selection_raw_jsonrpc:
+    _raw|contains: jsonrpc
+  selection_raw_tool:
+    _raw|contains:
+    - '"browser_run_code_unsafe"'
+    - '"shell_send"'
+  selection_zeek:
+    note: RemMap::MCP_Risky_Tool_Invocation
+  condition: (selection_body_call and selection_body_jsonrpc and selection_body_tool) or (selection_message_call and selection_message_jsonrpc
+    and selection_message_tool) or (selection_raw_call and selection_raw_jsonrpc and selection_raw_tool) or selection_zeek
+falsepositives:
+- Authorized use of browser code execution or persistent agent shell sessions.
+level: high

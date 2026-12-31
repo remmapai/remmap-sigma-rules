@@ -1,0 +1,48 @@
+title: MCP Remote Browser Control
+id: 14358dfb-ea81-454c-a6d9-a38b318b5479
+status: test
+description: Detects RemMap MCP032 advisory findings for Chrome DevTools, Playwright, or Puppeteer MCP servers that connect
+  to a non-local browser control endpoint or enable experimental WebMCP, and corresponding RemMap Zeek notices for remote
+  Chrome DevTools connections. Confirm that the remote browser is approved; prefer a local browser endpoint and restrict access
+  to DevTools ports.
+references:
+- https://remmap.com/tools#rule-mcp032
+author: RemMap
+date: 2026-12-31
+tags:
+- attack.lateral_movement
+- attack.t1021
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  selection_jsonl:
+    rule_id: MCP032
+    help_uri|startswith: https://remmap.com/tools#rule-
+  selection_splunk_sarif:
+    rule_id: MCP032
+    scanner_vendor: RemMap
+  selection_ocsf:
+    analytic.uid: MCP032
+    metadata.product.vendor_name: RemMap
+  selection_watch:
+    finding_info.uid: MCP032
+    metadata.product.vendor_name: RemMap
+  selection_ecs:
+    rule.id: MCP032
+    event.module:
+    - remmap
+    - remmap.watch
+  selection_elastic_sarif:
+    rule.id: MCP032
+    vulnerability.scanner.vendor: RemMap
+  selection_zeek:
+    note: RemMap::MCP_Remote_Browser_Control
+  filter_baselined:
+  - metadata.baselined: true
+  - unmapped.baselined: true
+  condition: (selection_jsonl or selection_splunk_sarif or selection_ocsf or selection_watch or selection_ecs or selection_elastic_sarif
+    or selection_zeek) and not filter_baselined
+falsepositives:
+- Approved remote browser automation or development environments.
+level: low
