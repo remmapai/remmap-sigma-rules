@@ -1,0 +1,23 @@
+title: "ARTEX Self-Declared Assessment User-Agent"
+id: "973051f6-a469-4d26-8aa2-858ec6a6e0ae"
+status: "test"
+description: "Detects the opt-in ARTEX AI penetration-testing agent User-Agent ARTEX-Assessment/1.0, including an appended engagement reference. Treat this label as a claim to check, not proof of authorization. Verify the source, time, and target against the approved test schedule; never allowlist traffic based on this User-Agent alone. A match is a lead, not proof of attribution or compromise; operators can remove, change, or copy this indicator, and no match does not rule out ARTEX activity."
+references:
+    - "https://threatlandscape.io/blog/artex-v0-7-3-replayable-proof-decoy-detection-defender-guide"
+    - "https://reliaquest.com/threat-research/threat-report/why-ai-pen-testing-tool-artex-leaves-a-huntable-naming-pattern/"
+    - "https://github.com/BaaRai/ARTEX/releases/tag/v0.7.3"
+author: "RemMap"
+date: "2026-12-31"
+tags:
+    - "attack.reconnaissance"
+    - "attack.t1595"
+logsource:
+    category: "webserver"
+detection:
+    selection_ua:
+        cs-user-agent|re: "(?i)artex-assessment/1[.]0"
+    condition: "selection_ua"
+falsepositives:
+    - "Authorized ARTEX assessments that enabled this label; verify each event against the approved test schedule."
+    - "Any client can copy this self-declared User-Agent."
+level: "low"

@@ -79,17 +79,17 @@ def evaluate_rule(rule_rel_path: str, event: dict[str, Any]) -> bool:
 
 def test_expected_rule_counts() -> None:
     rules = discover_rules()
-    assert len(rules) == 119, f"Expected 119 rules, found {len(rules)}"
+    assert len(rules) == 125, f"Expected 125 rules, found {len(rules)}"
 
 
 def test_validate_and_compile_all_backends(tmp_path: Path) -> None:
     export_dir = tmp_path / "dist"
     result = validate_and_compile(export_dir=export_dir)
     assert result["errors"] == [], f"Validation/compilation errors: {result['errors']}"
-    assert result["total_rules"] == 119
+    assert result["total_rules"] == 125
     assert result["categories"] == {
         "ai-agent-mcp": 27,
-        "aof-defense": 8,
+        "aof-defense": 14,
         "cicd-supply-chain": 16,
         "cloud-identity-credentials": 20,
         "containers-kubernetes": 16,
@@ -97,9 +97,9 @@ def test_validate_and_compile_all_backends(tmp_path: Path) -> None:
         "zeek": 14,
     }
     assert result["compiled"] == {
-        "splunk": 119,
-        "elastic": 119,
-        "sentinel": 119,
+        "splunk": 125,
+        "elastic": 125,
+        "sentinel": 125,
     }
     for backend in ("splunk", "elastic", "sentinel"):
         assert (export_dir / f"{backend}.json").is_file()
@@ -331,6 +331,36 @@ POSITIVE_NEGATIVE_CASES = [
         {"cs-user-agent": "artex-enrich/1.0"},
         {"cs-uri-stem": "/artex/ceiling-coating", "cs-user-agent": "Mozilla/5.0"},
     ),
+    (
+        'aof-defense/aof_artex_assessment_user_agent.yml',
+        {'cs-user-agent': 'ARTEX-Assessment/1.0'},
+        {'cs-user-agent': 'Mozilla/5.0'},
+    ),
+    (
+        'aof-defense/aof_artex_browser_user_agent.yml',
+        {'cs-user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36 artex-i8900'},
+        {'cs-user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'},
+    ),
+    (
+        'aof-defense/aof_artex_docker_user_agent.yml',
+        {'cs-user-agent': 'artex-fc-http/1.0'},
+        {'cs-user-agent': 'Docker-Client/27.0 (linux)'},
+    ),
+    (
+        'aof-defense/aof_artex_docker_api_ports.yml',
+        {'cs-user-agent': 'artex-fc-http/1.0', 'dst_port': 2375},
+        {'cs-user-agent': 'Docker-Client/27.0 (linux)', 'dst_port': 2375},
+    ),
+    (
+        'aof-defense/aof_artex_task_directory_file.yml',
+        {'TargetFilename': '/app/data/tasks/4/i120044'},
+        {'TargetFilename': '/app/data/tasks/4/shared/output.json'},
+    ),
+    (
+        'aof-defense/aof_artex_task_directory_process.yml',
+        {'CommandLine': 'cat /app/data/tasks/4/i120044/output.json'},
+        {'CommandLine': 'cat /app/data/tasks/4/shared/output.json'},
+    ),
 ]
 
 
@@ -366,3 +396,25 @@ def test_artex_rule_is_user_agent_only_and_high() -> None:
     assert list(data["detection"]) == ["selection_ua", "condition"]
     assert list(data["detection"]["selection_ua"]) == ["cs-user-agent|contains"]
     assert not evaluate_rule("aof-defense/aof_artex_http_user_agent.yml", {"cs-uri-query": "q=artex/1.0"})
+
+ARTEX_REFRESH_POSITIVE = [('aof-defense/aof_artex_assessment_user_agent.yml', {'cs-user-agent': 'ARTEX-Assessment/1.0'}), ('aof-defense/aof_artex_assessment_user_agent.yml', {'cs-user-agent': 'artex-assessment/1.0 (engagement=FS-17)'}), ('aof-defense/aof_artex_browser_user_agent.yml', {'cs-user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36 artex-i8900'}), ('aof-defense/aof_artex_browser_user_agent.yml', {'cs-user-agent': 'Mozilla/5.0 (compatible; ARTEX-I42)'}), ('aof-defense/aof_artex_docker_user_agent.yml', {'cs-user-agent': 'artex-fc-http/1.0'}), ('aof-defense/aof_artex_docker_user_agent.yml', {'cs-user-agent': 'ARTEX-CHAIN-DIAL/1.0'}), ('aof-defense/aof_artex_docker_api_ports.yml', {'cs-user-agent': 'artex-fc-http/1.0', 'DestinationPort': 2376}), ('aof-defense/aof_artex_docker_api_ports.yml', {'cs-user-agent': 'ARTEX-CHAIN-DIAL/1.0', 'DestinationPort': 2376}), ('aof-defense/aof_artex_docker_api_ports.yml', {'cs-user-agent': 'artex-fc-http/1.0', 'cs-host': 'docker.example.org:2375'}), ('aof-defense/aof_artex_task_directory_file.yml', {'TargetFilename': '/app/data/tasks/4/i120044'}), ('aof-defense/aof_artex_task_directory_file.yml', {'TargetFilename': '/app/data/tasks/4/i120044/output.json'}), ('aof-defense/aof_artex_task_directory_file.yml', {'TargetFilename': 'tasks/12/i3/run.sh'}), ('aof-defense/aof_artex_task_directory_process.yml', {'CommandLine': '/app/data/tasks/4/i120044'}), ('aof-defense/aof_artex_task_directory_process.yml', {'CommandLine': '/app/data/tasks/4/i120044/output.json'}), ('aof-defense/aof_artex_task_directory_process.yml', {'CommandLine': 'tasks/12/i3/run.sh'}), ('aof-defense/aof_artex_task_directory_process.yml', {'CurrentDirectory': '/app/data/tasks/4/i120044'}), ('aof-defense/aof_artex_task_directory_process.yml', {'CurrentDirectory': '/app/data/tasks/4/i120044/output.json'}), ('aof-defense/aof_artex_task_directory_process.yml', {'CurrentDirectory': 'tasks/12/i3/run.sh'})]
+ARTEX_REFRESH_NEGATIVE = [('aof-defense/aof_artex_assessment_user_agent.yml', {'cs-uri-stem': 'ARTEX-Assessment/1.0', 'cs-referer': 'ARTEX-Assessment/1.0'}), ('aof-defense/aof_artex_assessment_user_agent.yml', {'cs-uri-stem': 'artex-assessment/1.0 (engagement=FS-17)', 'cs-referer': 'artex-assessment/1.0 (engagement=FS-17)'}), ('aof-defense/aof_artex_assessment_user_agent.yml', {'cs-user-agent': 'Mozilla/5.0'}), ('aof-defense/aof_artex_assessment_user_agent.yml', {'cs-user-agent': 'ARTEX-Assessment/2.0'}), ('aof-defense/aof_artex_assessment_user_agent.yml', {'cs-user-agent': 'ARTEX-Assessment/1x0'}), ('aof-defense/aof_artex_assessment_user_agent.yml', {'cs-user-agent': 'artex-detector'}), ('aof-defense/aof_artex_assessment_user_agent.yml', {'cs-user-agent': ''}), ('aof-defense/aof_artex_browser_user_agent.yml', {'cs-uri-stem': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36 artex-i8900', 'cs-referer': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36 artex-i8900'}), ('aof-defense/aof_artex_browser_user_agent.yml', {'cs-uri-stem': 'Mozilla/5.0 (compatible; ARTEX-I42)', 'cs-referer': 'Mozilla/5.0 (compatible; ARTEX-I42)'}), ('aof-defense/aof_artex_browser_user_agent.yml', {'cs-user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}), ('aof-defense/aof_artex_browser_user_agent.yml', {'cs-user-agent': 'Mozilla/5.0 artex-index'}), ('aof-defense/aof_artex_browser_user_agent.yml', {'cs-user-agent': 'Mozilla/5.0 artex-i'}), ('aof-defense/aof_artex_browser_user_agent.yml', {'cs-user-agent': 'Mozilla/5.0 myartex-i12'}), ('aof-defense/aof_artex_browser_user_agent.yml', {'cs-user-agent': 'Mozilla/5.0 artex-i12abc'}), ('aof-defense/aof_artex_browser_user_agent.yml', {'cs-user-agent': 'curl/8.5.0 artex-i8900'}), ('aof-defense/aof_artex_browser_user_agent.yml', {'cs-user-agent': 'Mozilla/5.0 artex-detector'}), ('aof-defense/aof_artex_browser_user_agent.yml', {'cs-user-agent': ''}), ('aof-defense/aof_artex_docker_user_agent.yml', {'cs-uri-stem': 'artex-fc-http/1.0', 'cs-referer': 'artex-fc-http/1.0'}), ('aof-defense/aof_artex_docker_user_agent.yml', {'cs-uri-stem': 'ARTEX-CHAIN-DIAL/1.0', 'cs-referer': 'ARTEX-CHAIN-DIAL/1.0'}), ('aof-defense/aof_artex_docker_user_agent.yml', {'cs-user-agent': 'Docker-Client/27.0 (linux)'}), ('aof-defense/aof_artex_docker_user_agent.yml', {'cs-user-agent': 'artex-fc-http/2.0'}), ('aof-defense/aof_artex_docker_user_agent.yml', {'cs-user-agent': 'artex-chain-dial/1x0'}), ('aof-defense/aof_artex_docker_user_agent.yml', {'cs-user-agent': 'artex-fc-http/1.01'}), ('aof-defense/aof_artex_docker_user_agent.yml', {'cs-user-agent': 'Mozilla/5.0'}), ('aof-defense/aof_artex_docker_user_agent.yml', {'cs-user-agent': ''}), ('aof-defense/aof_artex_docker_api_ports.yml', {'cs-uri-stem': 'artex-fc-http/1.0', 'cs-referer': 'artex-fc-http/1.0', 'DestinationPort': 2376}), ('aof-defense/aof_artex_docker_api_ports.yml', {'cs-uri-stem': 'ARTEX-CHAIN-DIAL/1.0', 'cs-referer': 'ARTEX-CHAIN-DIAL/1.0', 'DestinationPort': 2376}), ('aof-defense/aof_artex_docker_api_ports.yml', {'cs-user-agent': 'Docker-Client/27.0 (linux)', 'DestinationPort': 2376}), ('aof-defense/aof_artex_docker_api_ports.yml', {'cs-user-agent': 'artex-fc-http/2.0', 'DestinationPort': 2376}), ('aof-defense/aof_artex_docker_api_ports.yml', {'cs-user-agent': 'Mozilla/5.0', 'DestinationPort': 2376}), ('aof-defense/aof_artex_docker_api_ports.yml', {'cs-user-agent': '', 'DestinationPort': 2376}), ('aof-defense/aof_artex_docker_api_ports.yml', {'cs-user-agent': 'artex-fc-http/1.0', 'dst_port': 23750}), ('aof-defense/aof_artex_docker_api_ports.yml', {'cs-user-agent': 'artex-fc-http/1.0', 'dst_port': 443}), ('aof-defense/aof_artex_docker_api_ports.yml', {'cs-user-agent': 'artex-fc-http/1.0'}), ('aof-defense/aof_artex_task_directory_file.yml', {'TargetFilename': '/app/data/tasks/4/shared/output.json'}), ('aof-defense/aof_artex_task_directory_file.yml', {'TargetFilename': '/app/data/tasks/abc/i12/file'}), ('aof-defense/aof_artex_task_directory_file.yml', {'TargetFilename': '/app/data/tasks/4/index'}), ('aof-defense/aof_artex_task_directory_file.yml', {'TargetFilename': '/app/data/tasks/4/i12abc/file'}), ('aof-defense/aof_artex_task_directory_file.yml', {'TargetFilename': '/srv/mytasks/4/i12/file'}), ('aof-defense/aof_artex_task_directory_file.yml', {'TargetFilename': '/tmp/report.txt'}), ('aof-defense/aof_artex_task_directory_file.yml', {'cs-uri-stem': '/app/data/tasks/4/i120044'}), ('aof-defense/aof_artex_task_directory_process.yml', {'CommandLine': '/app/data/tasks/4/shared/output.json'}), ('aof-defense/aof_artex_task_directory_process.yml', {'CommandLine': '/app/data/tasks/abc/i12/file'}), ('aof-defense/aof_artex_task_directory_process.yml', {'CommandLine': '/app/data/tasks/4/index'}), ('aof-defense/aof_artex_task_directory_process.yml', {'CommandLine': '/app/data/tasks/4/i12abc/file'}), ('aof-defense/aof_artex_task_directory_process.yml', {'CommandLine': '/srv/mytasks/4/i12/file'}), ('aof-defense/aof_artex_task_directory_process.yml', {'CommandLine': '/tmp/report.txt'}), ('aof-defense/aof_artex_task_directory_process.yml', {'CurrentDirectory': '/app/data/tasks/4/shared/output.json'}), ('aof-defense/aof_artex_task_directory_process.yml', {'CurrentDirectory': '/app/data/tasks/abc/i12/file'}), ('aof-defense/aof_artex_task_directory_process.yml', {'CurrentDirectory': '/app/data/tasks/4/index'}), ('aof-defense/aof_artex_task_directory_process.yml', {'CurrentDirectory': '/app/data/tasks/4/i12abc/file'}), ('aof-defense/aof_artex_task_directory_process.yml', {'CurrentDirectory': '/srv/mytasks/4/i12/file'}), ('aof-defense/aof_artex_task_directory_process.yml', {'CurrentDirectory': '/tmp/report.txt'}), ('aof-defense/aof_artex_task_directory_process.yml', {'cs-uri-stem': '/app/data/tasks/4/i120044'})]
+ARTEX_REFRESH_LEVELS = {'aof-defense/aof_artex_assessment_user_agent.yml': ('low', ['https://threatlandscape.io/blog/artex-v0-7-3-replayable-proof-decoy-detection-defender-guide', 'https://reliaquest.com/threat-research/threat-report/why-ai-pen-testing-tool-artex-leaves-a-huntable-naming-pattern/', 'https://github.com/BaaRai/ARTEX/releases/tag/v0.7.3']), 'aof-defense/aof_artex_browser_user_agent.yml': ('medium', ['https://jamesbrine.com.au/intel/artex/', 'https://github.com/BaaRai/ARTEX/releases/tag/v0.7.3']), 'aof-defense/aof_artex_docker_user_agent.yml': ('high', ['https://jamesbrine.com.au/intel/artex/', 'https://github.com/BaaRai/ARTEX/releases/tag/v0.7.3']), 'aof-defense/aof_artex_docker_api_ports.yml': ('critical', ['https://jamesbrine.com.au/intel/artex/', 'https://github.com/BaaRai/ARTEX/releases/tag/v0.7.3']), 'aof-defense/aof_artex_task_directory_file.yml': ('low', ['https://threatlandscape.io/blog/artex-v0-7-3-replayable-proof-decoy-detection-defender-guide', 'https://reliaquest.com/threat-research/threat-report/why-ai-pen-testing-tool-artex-leaves-a-huntable-naming-pattern/', 'https://github.com/BaaRai/ARTEX/releases/tag/v0.7.3']), 'aof-defense/aof_artex_task_directory_process.yml': ('low', ['https://threatlandscape.io/blog/artex-v0-7-3-replayable-proof-decoy-detection-defender-guide', 'https://reliaquest.com/threat-research/threat-report/why-ai-pen-testing-tool-artex-leaves-a-huntable-naming-pattern/', 'https://github.com/BaaRai/ARTEX/releases/tag/v0.7.3'])}
+
+
+@pytest.mark.parametrize("rule_path,event", ARTEX_REFRESH_POSITIVE)
+def test_artex_refresh_positive(rule_path: str, event: dict[str, Any]) -> None:
+    assert evaluate_rule(rule_path, event)
+
+
+@pytest.mark.parametrize("rule_path,event", ARTEX_REFRESH_NEGATIVE)
+def test_artex_refresh_negative(rule_path: str, event: dict[str, Any]) -> None:
+    assert not evaluate_rule(rule_path, event)
+
+
+def test_artex_refresh_severity_and_references() -> None:
+    for rule_path, (level, refs) in ARTEX_REFRESH_LEVELS.items():
+        data = yaml.safe_load((RULES_DIR / rule_path).read_text(encoding="utf-8"))
+        assert data["level"] == level
+        assert data["references"] == refs
+        assert data["falsepositives"]

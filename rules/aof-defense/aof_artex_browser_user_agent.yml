@@ -1,0 +1,22 @@
+title: "ARTEX Run Marker in Browser User-Agent"
+id: "e1d0e775-c589-4bda-8dc1-4b29d7de73c1"
+status: "test"
+description: "Detects an artex-i followed by digits inside an otherwise normal Mozilla browser HTTP User-Agent, for example artex-i8900. Honeypot observations associate this marker with the ARTEX AI agent; the observed artex-i8900 activity was read-only. A match is a lead, not proof of attribution or compromise; operators can remove, change, or copy this indicator, and no match does not rule out ARTEX activity."
+references:
+    - "https://jamesbrine.com.au/intel/artex/"
+    - "https://github.com/BaaRai/ARTEX/releases/tag/v0.7.3"
+author: "RemMap"
+date: "2026-12-31"
+tags:
+    - "attack.reconnaissance"
+    - "attack.t1595"
+logsource:
+    category: "webserver"
+detection:
+    selection_ua:
+        cs-user-agent|re: "(?i)^mozilla/.*[^a-z0-9_-]artex-i[0-9]+([^a-z0-9_].*)?$"
+    condition: "selection_ua"
+falsepositives:
+    - "Authorized ARTEX penetration testing."
+    - "Security research or detection tests that replay this User-Agent."
+level: "medium"

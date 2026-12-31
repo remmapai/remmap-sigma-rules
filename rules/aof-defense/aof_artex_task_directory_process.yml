@@ -1,0 +1,25 @@
+title: "ARTEX Task Working Directory in Process"
+id: "957afc2d-4535-476b-9eb6-b162e2487ac1"
+status: "test"
+description: "Detects processes whose command line or working directory contains tasks/<number>/i<digits>, for example tasks/4/i120044. ARTEX AI workers, including in v0.7.3, use these working directories. A match is a lead, not proof of attribution or compromise; operators can remove, change, or copy this indicator, and no match does not rule out ARTEX activity."
+references:
+    - "https://threatlandscape.io/blog/artex-v0-7-3-replayable-proof-decoy-detection-defender-guide"
+    - "https://reliaquest.com/threat-research/threat-report/why-ai-pen-testing-tool-artex-leaves-a-huntable-naming-pattern/"
+    - "https://github.com/BaaRai/ARTEX/releases/tag/v0.7.3"
+author: "RemMap"
+date: "2026-12-31"
+tags:
+    - "attack.execution"
+    - "attack.t1059"
+logsource:
+    category: "process_creation"
+detection:
+    selection_process:
+        - CommandLine|re: "(?i)(^|[^a-z0-9_-])tasks/[0-9]+/i[0-9]+($|[^a-z0-9_-])"
+        - CurrentDirectory|re: "(?i)(^|[^a-z0-9_-])tasks/[0-9]+/i[0-9]+($|[^a-z0-9_-])"
+    condition: "selection_process"
+falsepositives:
+    - "Authorized ARTEX installations and assessments."
+    - "Unrelated applications, build systems, or task schedulers that use the same numbered directory structure."
+    - "Security researchers or backup tools inspecting ARTEX working directories."
+level: "low"

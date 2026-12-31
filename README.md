@@ -2,18 +2,20 @@
 
 Open-source Sigma 2.0 detection rule pack by [RemMap](https://remmap.com) covering Zeek network & AI protocol telemetry, AI agents/MCP runtimes, cloud IAM & credentials, network/DNS/BGP infrastructure, CI/CD supply chain, and containers/Kubernetes.
 
-All **119 rules** are validated with `pySigma`, verified with positive/negative event matching tests, and compiled cleanly to **Splunk SPL**, **Elasticsearch Lucene**, and **Microsoft Sentinel KQL**.
+All **125 rules** are validated with `pySigma`, verified with positive/negative event matching tests, and compiled cleanly to **Splunk SPL**, **Elasticsearch Lucene**, and **Microsoft Sentinel KQL**.
 
 ## ARTEX User-Agent Hunting
 
 Search the HTTP User-Agent field in web server, proxy, or WAF logs for `artex-enrich/1.0`, `artex-agent`, `artex/1.0`, `artx/1.0`, `antifox`, and `scopeweaver`. The [ARTEX User-Agent rule](rules/aof-defense/aof_artex_http_user_agent.yml) checks only this field, regardless of letter case. Some newer versions no longer send these values, so also review fast bursts of varied requests.
+
+Additional ARTEX hunting rules: [ARTEX Self-Declared Assessment User-Agent](rules/aof-defense/aof_artex_assessment_user_agent.yml), [ARTEX Run Marker in Browser User-Agent](rules/aof-defense/aof_artex_browser_user_agent.yml), [ARTEX Docker API and Chained Connection User-Agent](rules/aof-defense/aof_artex_docker_user_agent.yml), [ARTEX User-Agent Request to Docker API Port](rules/aof-defense/aof_artex_docker_api_ports.yml), [ARTEX Task Working Directory File](rules/aof-defense/aof_artex_task_directory_file.yml), [ARTEX Task Working Directory in Process](rules/aof-defense/aof_artex_task_directory_process.yml). Treat `ARTEX-Assessment/1.0` as a claim to verify, never as proof of authorization. Every match is a lead that needs corroboration.
 
 ## Quick Start
 
 ```bash
 pip install pysigma pysigma-backend-splunk pysigma-backend-elasticsearch pysigma-backend-kusto pytest pyyaml
 
-# Validate all 119 rules and export compiled SIEM query packs to dist/
+# Validate all 125 rules and export compiled SIEM query packs to dist/
 python scripts/validate_and_compile.py --export dist
 
 # Run validation, backend compilation, and positive/negative matching tests
@@ -43,8 +45,8 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Network, DNS & BGP Infrastructure (paired with `remmap network`) | `rules/network-dns-bgp/` | 18 |
 | CI/CD & Supply Chain (paired with `remmap ci`) | `rules/cicd-supply-chain/` | 16 |
 | Containers & Kubernetes (paired with remmap-kyverno-policies) | `rules/containers-kubernetes/` | 16 |
-| Agentic Offensive Framework (AOF) Defense (ARTEX and its forks AntiFox and ScopeWeaver, CyberStrikeAI, PentAGI, HexStrike, Strix) | `rules/aof-defense/` | 8 |
-| **Total** | | **111** |
+| Agentic Offensive Framework (AOF) Defense (ARTEX and its forks AntiFox and ScopeWeaver, CyberStrikeAI, PentAGI, HexStrike, Strix) | `rules/aof-defense/` | 14 |
+| **Total** | | **125** |
 
 ## Related RemMap Ecosystem Tools
 
@@ -201,7 +203,7 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 
 MIT License — Copyright (c) 2026 RemMap. See [LICENSE](LICENSE).
 
-### Agentic Offensive Framework (AOF) Defense (8 rules)
+### Agentic Offensive Framework (AOF) Defense (14 rules)
 
 | Rule | Level | Status | File |
 | --- | --- | --- | --- |
@@ -213,6 +215,12 @@ MIT License — Copyright (c) 2026 RemMap. See [LICENSE](LICENSE).
 | HexStrike AI or FastMCP Offensive Tool Server Probe or Execution | `high` | `test` | [`aof_hexstrike_fastmcp_unauth_exposure.yml`](rules/aof-defense/aof_hexstrike_fastmcp_unauth_exposure.yml) |
 | Agentic Offensive Framework HTTP User-Agent Artifact | `critical` | `test` | [`aof_framework_http_user_agent_artifact.yml`](rules/aof-defense/aof_framework_http_user_agent_artifact.yml) |
 | ARTEX, AntiFox, or ScopeWeaver HTTP User-Agent | `high` | `test` | [`aof_artex_http_user_agent.yml`](rules/aof-defense/aof_artex_http_user_agent.yml) |
+| ARTEX Self-Declared Assessment User-Agent | `low` | `test` | [`aof_artex_assessment_user_agent.yml`](rules/aof-defense/aof_artex_assessment_user_agent.yml) |
+| ARTEX Run Marker in Browser User-Agent | `medium` | `test` | [`aof_artex_browser_user_agent.yml`](rules/aof-defense/aof_artex_browser_user_agent.yml) |
+| ARTEX Docker API and Chained Connection User-Agent | `high` | `test` | [`aof_artex_docker_user_agent.yml`](rules/aof-defense/aof_artex_docker_user_agent.yml) |
+| ARTEX User-Agent Request to Docker API Port | `critical` | `test` | [`aof_artex_docker_api_ports.yml`](rules/aof-defense/aof_artex_docker_api_ports.yml) |
+| ARTEX Task Working Directory File | `low` | `test` | [`aof_artex_task_directory_file.yml`](rules/aof-defense/aof_artex_task_directory_file.yml) |
+| ARTEX Task Working Directory in Process | `low` | `test` | [`aof_artex_task_directory_process.yml`](rules/aof-defense/aof_artex_task_directory_process.yml) |
 
 ## RemMap Agent Security Findings
 

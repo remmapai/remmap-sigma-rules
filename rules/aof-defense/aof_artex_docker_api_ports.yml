@@ -1,0 +1,30 @@
+title: "ARTEX User-Agent Request to Docker API Port"
+id: "2b9af84e-8584-4916-9035-65dd1ea97e05"
+status: "test"
+description: "Detects ARTEX AI agent User-Agents artex-fc-http/1.0 or artex-chain-dial/1.0 sent to the standard Docker API destination ports 2375 (unencrypted) or 2376 (TLS). These are the default Docker API ports; the cited observations report Docker API requests without specifying port numbers. Prioritize review because unrestricted Docker API access can lead to host compromise. Encrypted traffic must be logged after TLS termination to expose its User-Agent. A match is a lead, not proof of attribution or compromise; operators can remove, change, or copy this indicator, and no match does not rule out ARTEX activity. Map the destination port to dst_port or DestinationPort, or the Host header including its port to cs-host."
+references:
+    - "https://jamesbrine.com.au/intel/artex/"
+    - "https://github.com/BaaRai/ARTEX/releases/tag/v0.7.3"
+author: "RemMap"
+date: "2026-12-31"
+tags:
+    - "attack.reconnaissance"
+    - "attack.t1595"
+logsource:
+    category: "webserver"
+detection:
+    selection_ua:
+        cs-user-agent|re: "(?i)artex-(fc-http|chain-dial)/1[.]0([^0-9.]|$)"
+    selection_port:
+        - dst_port:
+              - 2375
+              - 2376
+        - DestinationPort:
+              - 2375
+              - 2376
+        - cs-host|re: ":(2375|2376)$"
+    condition: "selection_ua and selection_port"
+falsepositives:
+    - "Authorized penetration testing or Docker security assessments."
+    - "Security research or detection tests that replay these User-Agents."
+level: "critical"

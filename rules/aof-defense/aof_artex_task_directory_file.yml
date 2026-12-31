@@ -1,0 +1,24 @@
+title: "ARTEX Task Working Directory File"
+id: "1fb09f78-0115-446c-a650-9166bc5e00e0"
+status: "test"
+description: "Detects file events in paths matching tasks/<number>/i<digits>, for example tasks/4/i120044. ARTEX AI workers, including in v0.7.3, use these working directories on the operator's machine; the same files may appear in copied archives or backups. A match is a lead, not proof of attribution or compromise; operators can remove, change, or copy this indicator, and no match does not rule out ARTEX activity."
+references:
+    - "https://threatlandscape.io/blog/artex-v0-7-3-replayable-proof-decoy-detection-defender-guide"
+    - "https://reliaquest.com/threat-research/threat-report/why-ai-pen-testing-tool-artex-leaves-a-huntable-naming-pattern/"
+    - "https://github.com/BaaRai/ARTEX/releases/tag/v0.7.3"
+author: "RemMap"
+date: "2026-12-31"
+tags:
+    - "attack.execution"
+    - "attack.t1059"
+logsource:
+    category: "file_event"
+detection:
+    selection_file:
+        TargetFilename|re: "(?i)(^|[^a-z0-9_-])tasks/[0-9]+/i[0-9]+($|[^a-z0-9_-])"
+    condition: "selection_file"
+falsepositives:
+    - "Authorized ARTEX installations and assessments."
+    - "Unrelated applications, build systems, or task schedulers that use the same numbered directory structure."
+    - "Security researchers, backups, or archival tools copying ARTEX working directories."
+level: "low"

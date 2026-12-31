@@ -1,0 +1,22 @@
+title: "ARTEX Docker API and Chained Connection User-Agent"
+id: "a7627c29-ac22-445d-bcc1-797500c59e2d"
+status: "test"
+description: "Detects the ARTEX AI agent HTTP User-Agents artex-fc-http/1.0 and artex-chain-dial/1.0 on any destination port. Both were observed in requests to exposed Docker APIs. Requests using artex-chain-dial/1.0 also carried a second Chrome User-Agent, so retain raw headers where possible. A match is a lead, not proof of attribution or compromise; operators can remove, change, or copy this indicator, and no match does not rule out ARTEX activity."
+references:
+    - "https://jamesbrine.com.au/intel/artex/"
+    - "https://github.com/BaaRai/ARTEX/releases/tag/v0.7.3"
+author: "RemMap"
+date: "2026-12-31"
+tags:
+    - "attack.reconnaissance"
+    - "attack.t1595"
+logsource:
+    category: "webserver"
+detection:
+    selection_ua:
+        cs-user-agent|re: "(?i)artex-(fc-http|chain-dial)/1[.]0([^0-9.]|$)"
+    condition: "selection_ua"
+falsepositives:
+    - "Authorized penetration testing or Docker security assessments."
+    - "Security research or detection tests that replay these User-Agents."
+level: "high"
