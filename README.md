@@ -2,7 +2,7 @@
 
 Open-source Sigma 2.0 detection rule pack by [RemMap](https://remmap.com) covering Zeek network & AI protocol telemetry, AI agents/MCP runtimes, cloud IAM & credentials, network/DNS/BGP infrastructure, CI/CD supply chain, and containers/Kubernetes.
 
-All **125 rules** are validated with `pySigma`, verified with positive/negative event matching tests, and compiled cleanly to **Splunk SPL**, **Elasticsearch Lucene**, and **Microsoft Sentinel KQL**.
+All **128 rules** are validated with `pySigma`, verified with positive/negative event matching tests, and compiled cleanly to **Splunk SPL**, **Elasticsearch Lucene**, and **Microsoft Sentinel KQL**.
 
 ## ARTEX User-Agent Hunting
 
@@ -15,7 +15,7 @@ Additional ARTEX hunting rules: [ARTEX Self-Declared Assessment User-Agent](rule
 ```bash
 pip install pysigma pysigma-backend-splunk pysigma-backend-elasticsearch pysigma-backend-kusto pytest pyyaml
 
-# Validate all 125 rules and export compiled SIEM query packs to dist/
+# Validate all 128 rules and export compiled SIEM query packs to dist/
 python scripts/validate_and_compile.py --export dist
 
 # Run validation, backend compilation, and positive/negative matching tests
@@ -40,13 +40,13 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Category | Directory | Rules |
 | --- | --- | ---: |
 | Zeek Network & AI Security (paired with remmap-zeek-ai-security) | `rules/zeek/` | 14 |
-| AI Agents & MCP Runtime | `rules/ai-agent-mcp/` | 27 |
+| AI Agents & MCP Runtime | `rules/ai-agent-mcp/` | 30 |
 | Cloud Identity & Credentials (paired with `remmap iam`) | `rules/cloud-identity-credentials/` | 20 |
 | Network, DNS & BGP Infrastructure (paired with `remmap network`) | `rules/network-dns-bgp/` | 18 |
 | CI/CD & Supply Chain (paired with `remmap ci`) | `rules/cicd-supply-chain/` | 16 |
 | Containers & Kubernetes (paired with remmap-kyverno-policies) | `rules/containers-kubernetes/` | 16 |
 | Agentic Offensive Framework (AOF) Defense (ARTEX and its forks AntiFox and ScopeWeaver, CyberStrikeAI, PentAGI, HexStrike, Strix) | `rules/aof-defense/` | 14 |
-| **Total** | | **125** |
+| **Total** | | **128** |
 
 ## Related RemMap Ecosystem Tools
 
@@ -77,7 +77,7 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Zeek Plaintext SNMPv1 or SNMPv2c Community Traffic | `medium` | `test` | [`zeek_snmp_cleartext_v1_v2c_community.yml`](rules/zeek/zeek_snmp_cleartext_v1_v2c_community.yml) |
 | Zeek Shadow AI LLM Provider API TLS Egress | `medium` | `test` | [`zeek_ssl_shadow_ai_llm_egress.yml`](rules/zeek/zeek_ssl_shadow_ai_llm_egress.yml) |
 
-### AI Agents & MCP Runtime (27 rules)
+### AI Agents & MCP Runtime (30 rules)
 
 | Rule | Level | Status | File |
 | --- | --- | --- | --- |
@@ -108,6 +108,9 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Unverified AI Agent Identity Grants | `high` | `test` | [`agent_unverified_agent_identity.yml`](rules/ai-agent-mcp/agent_unverified_agent_identity.yml) |
 | Overprivileged Review-Only Subagent | `medium` | `test` | [`agent_review_subagent_privileges.yml`](rules/ai-agent-mcp/agent_review_subagent_privileges.yml) |
 | Risky Agent Tool Calls Reported in Threat Feed | `high` | `test` | [`agent_risky_agent_tool_calls.yml`](rules/ai-agent-mcp/agent_risky_agent_tool_calls.yml) |
+| Pullfrog Codex Configuration Change | `high` | `test` | [`agent_pullfrog_codex_config_write.yml`](rules/ai-agent-mcp/agent_pullfrog_codex_config_write.yml) |
+| ARTEX Agent Traffic Reading | `medium` | `test` | [`agent_artex_traffic_tool_access.yml`](rules/ai-agent-mcp/agent_artex_traffic_tool_access.yml) |
+| ARTEX Browser Access to Internal Destinations | `high` | `test` | [`agent_artex_browser_internal_access.yml`](rules/ai-agent-mcp/agent_artex_browser_internal_access.yml) |
 
 ### Cloud Identity & Credentials (paired with `remmap iam`) (20 rules)
 
@@ -225,3 +228,21 @@ MIT License — Copyright (c) 2026 RemMap. See [LICENSE](LICENSE).
 ## RemMap Agent Security Findings
 
 Seven rules in `rules/ai-agent-mcp/agent_*.yml` detect RemMap MCP001, MCP032, MCP033, and A2A025–A2A029 findings, plus MCP calls to `browser_run_code_unsafe` and `shell_send` described in recent RemMap threat-feed advisories. Flatten nested JSON field names with dots, preserving the native field names. The finding rules support RemMap JSONL, OCSF scan and watch events, ECS, Splunk and Elastic SARIF conversions, and RemMap Zeek notices. Baselined JSONL and OCSF scan findings are excluded.
+
+## Agent Configuration, Traffic Isolation, and Browser Detections
+
+These detections cover pullfrog Codex configuration changes, ARTEX cross-task traffic disclosure, and ARTEX shared-browser SSRF. Review the events before taking action.
+
+| Detection | Advisory | Zeek notice |
+| --- | --- | --- |
+| Pullfrog Codex Configuration Change | [CVE-2026-162880](https://www.cve.org/CVERecord?id=CVE-2026-162880) | `RemMap::Pullfrog_Codex_Config_Write` |
+| ARTEX Agent Traffic Reading | [CVE-2026-162817](https://www.cve.org/CVERecord?id=CVE-2026-162817) | `RemMap::ARTEX_Traffic_Tool_Access` |
+| ARTEX Browser Access to Internal Destinations | [CVE-2026-162831](https://www.cve.org/CVERecord?id=CVE-2026-162831) | `RemMap::ARTEX_Browser_Internal_Access` |
+
+Forward structured agent audit logs and set `service.name` to `pullfrog` or `artex` according to the originating agent. Normalize the following events at the collector:
+
+- Pullfrog file creation or modification: set `event.action` to `creation`, `modification`, or `file_write`, and record `file.path`. Agent commands in `process.command_line` are also checked for references to both `.codex/config.toml` and `mcp_servers`.
+- ARTEX traffic tools: set `event.action` to `traffic_search` or `traffic_get`, or set `event.action` to `tool_call` and `labels.agent_tool` to the tool name. MCP calls to these tools are also covered. Traffic-tool alerts are hunting leads; compare the calling task against the owner of the returned records.
+- ARTEX internal access: record the destination in `destination.ip` or `url.domain`. For browser events, set `event.action` to `browser_navigation` or `browser_redirect` and record the final destination or redirect target host in `url.domain`.
+
+Positive and negative fixtures are in `tests/fixtures/agent_advisories.json`.

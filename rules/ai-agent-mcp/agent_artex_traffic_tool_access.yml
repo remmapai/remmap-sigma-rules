@@ -1,0 +1,55 @@
+title: ARTEX Agent Traffic Reading
+id: 9862a39f-0094-46b7-b250-8bd9b1460dae
+status: test
+description: Hunting detection for ARTEX traffic_search and traffic_get tool calls,
+  recorded as normalized agent audit events or MCP tools/call messages. CVE-2026-162817
+  affects ARTEX 0.4.0 before 0.7.3 and permits agents to read recorded traffic belonging
+  to other tasks. Compare the calling task with the task that owns each returned record.
+  A match alone does not prove cross-task disclosure. Upgrade to ARTEX 0.7.3 or later.
+  Also matches the corresponding RemMap Zeek notice RemMap::ARTEX_Traffic_Tool_Access.
+references:
+- https://www.cve.org/CVERecord?id=CVE-2026-162817
+- https://github.com/BaaRai/ARTEX/security-advisories/GHSA-g4mw-cg56-22h8
+author: RemMap
+date: '2026-12-31'
+tags:
+- attack.credential_access
+- attack.t1552
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    service.name: artex
+  s1_2:
+    event.action:
+    - traffic_search
+    - traffic_get
+  s2_1:
+    service.name: artex
+  s2_2:
+    event.action: tool_call
+  s2_3:
+    labels.agent_tool:
+    - traffic_search
+    - traffic_get
+  s3_1:
+    message|contains: '"jsonrpc"'
+  s3_2:
+    message|contains: '"tools/call"'
+  s3_3:
+    message|re: ^.*"(traffic_search|traffic_get)".*$
+  s4_1:
+    http.request.body.content|contains: '"jsonrpc"'
+  s4_2:
+    http.request.body.content|contains: '"tools/call"'
+  s4_3:
+    http.request.body.content|re: ^.*"(traffic_search|traffic_get)".*$
+  zeek:
+    note: RemMap::ARTEX_Traffic_Tool_Access
+  condition: (s1_1 and s1_2) or (s2_1 and s2_2 and s2_3) or (s3_1 and s3_2 and s3_3)
+    or (s4_1 and s4_2 and s4_3) or zeek
+falsepositives:
+- Authorized ARTEX reporting and review of traffic belonging to the same task.
+- Other agents exposing tools with the same names over MCP.
+level: medium

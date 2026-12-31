@@ -1,0 +1,49 @@
+title: ARTEX Browser Access to Internal Destinations
+id: 3525988d-ddb5-4c6d-9bd8-88e8575dfa3d
+status: test
+description: Detects ARTEX agent access to cloud metadata services and ARTEX browser
+  navigation or redirects to internal destinations. CVE-2026-162831 affects ARTEX
+  0.7.1 and 0.7.2, whose shared-browser MCP guard did not validate redirects, DNS
+  changes, or connection destinations. Record the final connected address and redirect
+  target. Upgrade to ARTEX 0.7.3 or later and restrict browser egress. Also matches
+  the corresponding RemMap Zeek notice RemMap::ARTEX_Browser_Internal_Access.
+references:
+- https://www.cve.org/CVERecord?id=CVE-2026-162831
+- https://github.com/BaaRai/ARTEX/security-advisories/GHSA-vqg7-qmxf-6cwv
+author: RemMap
+date: '2026-12-31'
+tags:
+- attack.credential_access
+- attack.t1552
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    service.name: artex
+  s1_2:
+    destination.ip:
+    - 169.254.169.254
+    - 169.254.170.2
+    - fd00:ec2::254
+  s2_1:
+    service.name: artex
+  s2_2:
+    url.domain:
+    - metadata.google.internal
+    - metadata.azure.internal
+  s3_1:
+    service.name: artex
+  s3_2:
+    event.action:
+    - browser_navigation
+    - browser_redirect
+  s3_3:
+    url.domain|re: ^((10|127)[.].*|192[.]168[.].*|169[.]254[.].*|172[.](1[6-9]|2[0-9]|3[0-1])[.].*|localhost|::1|fd00:ec2::254)$
+  zeek:
+    note: RemMap::ARTEX_Browser_Internal_Access
+  condition: (s1_1 and s1_2) or (s2_1 and s2_2) or (s3_1 and s3_2 and s3_3) or zeek
+falsepositives:
+- Authorized ARTEX assessment of an internal browser target.
+- Authorized ARTEX infrastructure access to cloud metadata.
+level: high

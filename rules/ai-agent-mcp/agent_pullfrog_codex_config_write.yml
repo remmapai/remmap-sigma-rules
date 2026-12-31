@@ -1,0 +1,43 @@
+title: Pullfrog Codex Configuration Change
+id: 3a78a348-a3aa-4f80-8990-f782930a97c8
+status: test
+description: Detects creation or modification of the Codex configuration attributed
+  to pullfrog, and pullfrog agent commands that reference both .codex/config.toml
+  and mcp_servers. CVE-2026-162880 affects pullfrog before 0.1.206, where the Codex
+  sandbox left this configuration writable. Upgrade to 0.1.206 or later and review
+  unexpected MCP server definitions. Also matches the corresponding RemMap Zeek notice
+  RemMap::Pullfrog_Codex_Config_Write.
+references:
+- https://www.cve.org/CVERecord?id=CVE-2026-162880
+- https://github.com/pullfrog/pullfrog/security/advisories/GHSA-23x7-9v33-xfrv
+author: RemMap
+date: '2026-12-31'
+tags:
+- attack.privilege_escalation
+- attack.t1059
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    service.name: pullfrog
+  s1_2:
+    event.action:
+    - creation
+    - modification
+    - file_write
+  s1_3:
+    file.path|re: ^(.*/[.]codex/config[.]toml|[.]codex/config[.]toml)$
+  s2_1:
+    service.name: pullfrog
+  s2_2:
+    process.command_line|contains: .codex/config.toml
+  s2_3:
+    process.command_line|contains: mcp_servers
+  zeek:
+    note: RemMap::Pullfrog_Codex_Config_Write
+  condition: (s1_1 and s1_2 and s1_3) or (s2_1 and s2_2 and s2_3) or zeek
+falsepositives:
+- Authorized pullfrog startup or configuration maintenance.
+- Legitimate review of Codex MCP configuration by a pullfrog agent.
+level: high

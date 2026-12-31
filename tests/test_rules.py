@@ -79,16 +79,16 @@ def evaluate_rule(rule_rel_path: str, event: dict[str, Any]) -> bool:
 
 def test_expected_rule_counts() -> None:
     rules = discover_rules()
-    assert len(rules) == 125, f"Expected 125 rules, found {len(rules)}"
+    assert len(rules) == 128, f"Expected 128 rules, found {len(rules)}"
 
 
 def test_validate_and_compile_all_backends(tmp_path: Path) -> None:
     export_dir = tmp_path / "dist"
     result = validate_and_compile(export_dir=export_dir)
     assert result["errors"] == [], f"Validation/compilation errors: {result['errors']}"
-    assert result["total_rules"] == 125
+    assert result["total_rules"] == 128
     assert result["categories"] == {
-        "ai-agent-mcp": 27,
+        "ai-agent-mcp": 30,
         "aof-defense": 14,
         "cicd-supply-chain": 16,
         "cloud-identity-credentials": 20,
@@ -97,9 +97,9 @@ def test_validate_and_compile_all_backends(tmp_path: Path) -> None:
         "zeek": 14,
     }
     assert result["compiled"] == {
-        "splunk": 125,
-        "elastic": 125,
-        "sentinel": 125,
+        "splunk": 128,
+        "elastic": 128,
+        "sentinel": 128,
     }
     for backend in ("splunk", "elastic", "sentinel"):
         assert (export_dir / f"{backend}.json").is_file()
