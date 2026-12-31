@@ -1,0 +1,28 @@
+title: ARTEX, AntiFox, or ScopeWeaver HTTP User-Agent
+id: 1964e296-0cbb-4d7c-aec8-e2b635627b3b
+status: test
+description: Detects default HTTP User-Agent strings of the ARTEX agentic offensive framework (artex-enrich/1.0, artex-agent, artex/1.0, artx/1.0) and the names used in web requests by its forks AntiFox and ScopeWeaver. Matching is case-insensitive and limited to the User-Agent field. Microsoft and FortiGuard Labs describe ARTEX as chaining reconnaissance, credential attacks, and web application exploitation; some newer versions no longer send these User-Agents and operators can change them, so the absence of a match does not rule out ARTEX activity. Also review fast bursts of varied requests from a single source.
+references:
+    - https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+    - https://www.fortiguard.com/outbreak-alert/artex
+    - https://stopartex.com
+author: RemMap
+date: 2026-12-31
+tags:
+    - attack.reconnaissance
+    - attack.t1595
+logsource:
+    category: webserver
+detection:
+    selection_ua:
+        cs-user-agent|contains:
+            - 'artex-enrich/1.0'
+            - 'artex-agent'
+            - 'artex/1.0'
+            - 'artx/1.0'
+            - 'antifox'
+            - 'scopeweaver'
+    condition: selection_ua
+falsepositives:
+    - Authorized penetration testing or adversary emulation using default ARTEX, AntiFox, or ScopeWeaver User-Agents
+level: high

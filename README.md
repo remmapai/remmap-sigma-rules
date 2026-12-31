@@ -2,14 +2,18 @@
 
 Open-source Sigma 2.0 detection rule pack by [RemMap](https://remmap.com) covering Zeek network & AI protocol telemetry, AI agents/MCP runtimes, cloud IAM & credentials, network/DNS/BGP infrastructure, CI/CD supply chain, and containers/Kubernetes.
 
-All **111 rules** are validated with `pySigma`, verified with positive/negative event matching tests, and compiled cleanly to **Splunk SPL**, **Elasticsearch Lucene**, and **Microsoft Sentinel KQL**.
+All **112 rules** are validated with `pySigma`, verified with positive/negative event matching tests, and compiled cleanly to **Splunk SPL**, **Elasticsearch Lucene**, and **Microsoft Sentinel KQL**.
+
+## ARTEX User-Agent Hunting
+
+Search the HTTP User-Agent field in web server, proxy, or WAF logs for `artex-enrich/1.0`, `artex-agent`, `artex/1.0`, `artx/1.0`, `antifox`, and `scopeweaver`. The [ARTEX User-Agent rule](rules/aof-defense/aof_artex_http_user_agent.yml) checks only this field, regardless of letter case. Some newer versions no longer send these values, so also review fast bursts of varied requests.
 
 ## Quick Start
 
 ```bash
 pip install pysigma pysigma-backend-splunk pysigma-backend-elasticsearch pysigma-backend-kusto pytest pyyaml
 
-# Validate all 111 rules and export compiled SIEM query packs to dist/
+# Validate all 112 rules and export compiled SIEM query packs to dist/
 python scripts/validate_and_compile.py --export dist
 
 # Run validation, backend compilation, and positive/negative matching tests
@@ -39,7 +43,7 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Network, DNS & BGP Infrastructure (paired with `remmap network`) | `rules/network-dns-bgp/` | 18 |
 | CI/CD & Supply Chain (paired with `remmap ci`) | `rules/cicd-supply-chain/` | 16 |
 | Containers & Kubernetes (paired with remmap-kyverno-policies) | `rules/containers-kubernetes/` | 16 |
-| Agentic Offensive Framework (AOF) Defense (ARTEX, CyberStrikeAI, PentAGI, HexStrike, Strix) | `rules/aof-defense/` | 7 |
+| Agentic Offensive Framework (AOF) Defense (ARTEX and its forks AntiFox and ScopeWeaver, CyberStrikeAI, PentAGI, HexStrike, Strix) | `rules/aof-defense/` | 8 |
 | **Total** | | **111** |
 
 ## Related RemMap Ecosystem Tools
@@ -190,7 +194,7 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 
 MIT License — Copyright (c) 2026 RemMap. See [LICENSE](LICENSE).
 
-### Agentic Offensive Framework (AOF) Defense (7 rules)
+### Agentic Offensive Framework (AOF) Defense (8 rules)
 
 | Rule | Level | Status | File |
 | --- | --- | --- | --- |
@@ -201,3 +205,4 @@ MIT License — Copyright (c) 2026 RemMap. See [LICENSE](LICENSE).
 | Zeek RemMap Notice for Agentic Offensive Framework Activity | `high` | `test` | [`aof_zeek_notice_remmap_aof_alerts.yml`](rules/aof-defense/aof_zeek_notice_remmap_aof_alerts.yml) |
 | HexStrike AI or FastMCP Offensive Tool Server Probe or Execution | `high` | `test` | [`aof_hexstrike_fastmcp_unauth_exposure.yml`](rules/aof-defense/aof_hexstrike_fastmcp_unauth_exposure.yml) |
 | Agentic Offensive Framework HTTP User-Agent Artifact | `critical` | `test` | [`aof_framework_http_user_agent_artifact.yml`](rules/aof-defense/aof_framework_http_user_agent_artifact.yml) |
+| ARTEX, AntiFox, or ScopeWeaver HTTP User-Agent | `high` | `test` | [`aof_artex_http_user_agent.yml`](rules/aof-defense/aof_artex_http_user_agent.yml) |

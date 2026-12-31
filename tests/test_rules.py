@@ -79,17 +79,17 @@ def evaluate_rule(rule_rel_path: str, event: dict[str, Any]) -> bool:
 
 def test_expected_rule_counts() -> None:
     rules = discover_rules()
-    assert len(rules) == 111, f"Expected 111 rules, found {len(rules)}"
+    assert len(rules) == 112, f"Expected 112 rules, found {len(rules)}"
 
 
 def test_validate_and_compile_all_backends(tmp_path: Path) -> None:
     export_dir = tmp_path / "dist"
     result = validate_and_compile(export_dir=export_dir)
     assert result["errors"] == [], f"Validation/compilation errors: {result['errors']}"
-    assert result["total_rules"] == 111
+    assert result["total_rules"] == 112
     assert result["categories"] == {
         "ai-agent-mcp": 20,
-        "aof-defense": 7,
+        "aof-defense": 8,
         "cicd-supply-chain": 16,
         "cloud-identity-credentials": 20,
         "containers-kubernetes": 16,
@@ -97,9 +97,9 @@ def test_validate_and_compile_all_backends(tmp_path: Path) -> None:
         "zeek": 14,
     }
     assert result["compiled"] == {
-        "splunk": 111,
-        "elastic": 111,
-        "sentinel": 111,
+        "splunk": 112,
+        "elastic": 112,
+        "sentinel": 112,
     }
     for backend in ("splunk", "elastic", "sentinel"):
         assert (export_dir / f"{backend}.json").is_file()
@@ -326,6 +326,11 @@ POSITIVE_NEGATIVE_CASES = [
         {"cs-user-agent": "ARTEX_UA/2.1"},
         {"cs-user-agent": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"},
     ),
+    (
+        "aof-defense/aof_artex_http_user_agent.yml",
+        {"cs-user-agent": "artex-enrich/1.0"},
+        {"cs-uri-stem": "/artex/ceiling-coating", "cs-user-agent": "Mozilla/5.0"},
+    ),
 ]
 
 
@@ -337,3 +342,27 @@ def test_rule_positive_and_negative_matching(
 ) -> None:
     assert evaluate_rule(rule_path, positive_event) is True, f"{rule_path} failed positive match"
     assert evaluate_rule(rule_path, negative_event) is False, f"{rule_path} matched negative event"
+
+
+@pytest.mark.parametrize("user_agent", ['artex-enrich/1.0', 'ARTEX-ENRICH/1.0', 'Mozilla/5.0 (compatible; ARTEX-ENRICH/1.0)', 'artex-agent', 'ARTEX-AGENT', 'Mozilla/5.0 (compatible; ARTEX-AGENT)', 'artex/1.0', 'ARTEX/1.0', 'Mozilla/5.0 (compatible; ARTEX/1.0)', 'artx/1.0', 'ARTX/1.0', 'Mozilla/5.0 (compatible; ARTX/1.0)', 'antifox', 'ANTIFOX', 'Mozilla/5.0 (compatible; ANTIFOX)', 'scopeweaver', 'SCOPEWEAVER', 'Mozilla/5.0 (compatible; SCOPEWEAVER)', 'AntiFox/1.0', 'ANTIFOX/1.0', 'Mozilla/5.0 (compatible; aNTIfOX/1.0)', 'ScopeWeaver/2.0', 'SCOPEWEAVER/2.0', 'Mozilla/5.0 (compatible; sCOPEwEAVER/2.0)'])
+def test_artex_user_agent_positive(user_agent: str) -> None:
+    assert evaluate_rule("aof-defense/aof_artex_http_user_agent.yml", {"cs-user-agent": user_agent})
+
+
+@pytest.mark.parametrize("user_agent", ['Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36', 'curl/8.5.0', 'Artex ceiling coating guide', 'artex/1x0', 'artx/2.0', 'Go-http-client/1.1', ''])
+def test_artex_user_agent_negative(user_agent: str) -> None:
+    event = {
+        "cs-user-agent": user_agent,
+        "cs-uri-stem": "/diy/artex-enrich/1.0",
+        "cs-referer": "https://example.org/artex/1.0",
+        "message": "Artex is a brand of ceiling coating; antifox scopeweaver",
+    }
+    assert not evaluate_rule("aof-defense/aof_artex_http_user_agent.yml", event)
+
+
+def test_artex_rule_is_user_agent_only_and_high() -> None:
+    data = yaml.safe_load((RULES_DIR / "aof-defense/aof_artex_http_user_agent.yml").read_text(encoding="utf-8"))
+    assert data["level"] == "high"
+    assert list(data["detection"]) == ["selection_ua", "condition"]
+    assert list(data["detection"]["selection_ua"]) == ["cs-user-agent|contains"]
+    assert not evaluate_rule("aof-defense/aof_artex_http_user_agent.yml", {"cs-uri-query": "q=artex/1.0"})

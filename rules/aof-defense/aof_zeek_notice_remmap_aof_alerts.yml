@@ -1,11 +1,14 @@
 title: Zeek RemMap Notice for Agentic Offensive Framework Activity
 id: 72233abb-165d-42be-99c3-082bfc909898
 status: test
-description: Alerts on RemMap Zeek package notices for multi-tool HTTP burst tempo, AI-platform exploitation probes, and explicit Agentic Offensive Framework (ARTEX, HexStrike, CyberStrikeAI, PentAGI, Strix) artifacts.
+description: Alerts on RemMap Zeek package notices for multi-tool HTTP burst tempo, AI-platform exploitation probes, and explicit Agentic Offensive Framework (ARTEX, HexStrike, CyberStrikeAI, PentAGI, Strix) artifacts. Because some newer ARTEX versions no longer send default User-Agents, review multi-tool HTTP bursts as an additional signal.
 references:
+    - https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+    - https://stopartex.com
     - https://github.com/remmapai/remmap-zeek-ai-security
 author: RemMap
 date: 2026-12-25
+modified: 2026-12-31
 tags:
     - attack.reconnaissance
     - attack.initial_access
