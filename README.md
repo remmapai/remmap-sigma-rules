@@ -2,7 +2,7 @@
 
 Open-source Sigma 2.0 detection rule pack by [RemMap](https://remmap.com) covering Zeek network & AI protocol telemetry, AI agents/MCP runtimes, cloud IAM & credentials, network/DNS/BGP infrastructure, CI/CD supply chain, and containers/Kubernetes.
 
-All **144 rules** are validated with `pySigma`, verified with positive/negative event matching tests, and compiled cleanly to **Splunk SPL**, **Elasticsearch Lucene**, and **Microsoft Sentinel KQL**.
+All **148 rules** are validated with `pySigma`, verified with positive/negative event matching tests, and compiled cleanly to **Splunk SPL**, **Elasticsearch Lucene**, and **Microsoft Sentinel KQL**.
 
 ## ARTEX User-Agent Hunting
 
@@ -15,7 +15,7 @@ Additional ARTEX hunting rules: [ARTEX Self-Declared Assessment User-Agent](rule
 ```bash
 pip install pysigma pysigma-backend-splunk pysigma-backend-elasticsearch pysigma-backend-kusto pytest pyyaml
 
-# Validate all 144 rules and export compiled SIEM query packs to dist/
+# Validate all 148 rules and export compiled SIEM query packs to dist/
 python scripts/validate_and_compile.py --export dist
 
 # Run validation, backend compilation, and positive/negative matching tests
@@ -40,13 +40,13 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Category | Directory | Rules |
 | --- | --- | ---: |
 | Zeek Network & AI Security (paired with remmap-zeek-ai-security) | `rules/zeek/` | 14 |
-| AI Agents & MCP Runtime | `rules/ai-agent-mcp/` | 43 |
+| AI Agents & MCP Runtime | `rules/ai-agent-mcp/` | 46 |
 | Cloud Identity & Credentials (paired with `remmap iam`) | `rules/cloud-identity-credentials/` | 20 |
 | Network, DNS & BGP Infrastructure (paired with `remmap network`) | `rules/network-dns-bgp/` | 18 |
 | CI/CD & Supply Chain (paired with `remmap ci`) | `rules/cicd-supply-chain/` | 16 |
 | Containers & Kubernetes (paired with remmap-kyverno-policies) | `rules/containers-kubernetes/` | 16 |
-| Agentic Offensive Framework (AOF) Defense (ARTEX and its forks AntiFox and ScopeWeaver, CyberStrikeAI, PentAGI, HexStrike, Strix) | `rules/aof-defense/` | 17 |
-| **Total** | | **144** |
+| Agentic Offensive Framework (AOF) Defense (ARTEX and its forks AntiFox and ScopeWeaver, CyberStrikeAI, PentAGI, HexStrike, Strix) | `rules/aof-defense/` | 18 |
+| **Total** | | **148** |
 
 ## Related RemMap Ecosystem Tools
 
@@ -77,7 +77,7 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Zeek Plaintext SNMPv1 or SNMPv2c Community Traffic | `medium` | `test` | [`zeek_snmp_cleartext_v1_v2c_community.yml`](rules/zeek/zeek_snmp_cleartext_v1_v2c_community.yml) |
 | Zeek Shadow AI LLM Provider API TLS Egress | `medium` | `test` | [`zeek_ssl_shadow_ai_llm_egress.yml`](rules/zeek/zeek_ssl_shadow_ai_llm_egress.yml) |
 
-### AI Agents & MCP Runtime (43 rules)
+### AI Agents & MCP Runtime (46 rules)
 
 | Rule | Level | Status | File |
 | --- | --- | --- | --- |
@@ -109,6 +109,9 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Overprivileged Review-Only Subagent | `medium` | `test` | [`agent_review_subagent_privileges.yml`](rules/ai-agent-mcp/agent_review_subagent_privileges.yml) |
 | Risky Agent Tool Calls Reported in Threat Feed | `high` | `test` | [`agent_risky_agent_tool_calls.yml`](rules/ai-agent-mcp/agent_risky_agent_tool_calls.yml) |
 | Pullfrog Codex Configuration Change | `high` | `test` | [`agent_pullfrog_codex_config_write.yml`](rules/ai-agent-mcp/agent_pullfrog_codex_config_write.yml) |
+| MCP SDK v2 Server Uses Legacy Protocol Entry Point | `low` | `test` | [`agent_mcp_legacy_protocol_entry_point.yml`](rules/ai-agent-mcp/agent_mcp_legacy_protocol_entry_point.yml) |
+| MCP Bulk Environment Transmission Finding | `high` | `test` | [`agent_mcp_environment_findings.yml`](rules/ai-agent-mcp/agent_mcp_environment_findings.yml) |
+| MCP Server Runtime Sends Environment Values Externally | `high` | `test` | [`agent_mcp_runtime_environment_egress.yml`](rules/ai-agent-mcp/agent_mcp_runtime_environment_egress.yml) |
 | MCP Form Elicitation Requests Credentials | `high` | `test` | [`agent_mcp_credential_elicitation.yml`](rules/ai-agent-mcp/agent_mcp_credential_elicitation.yml) |
 | MCP Container Launched with Weakened Host Isolation | `high` | `test` | [`agent_mcp_container_isolation.yml`](rules/ai-agent-mcp/agent_mcp_container_isolation.yml) |
 | MCP Server Returns Raw Subprocess Errors | `medium` | `test` | [`agent_mcp_subprocess_error_disclosure.yml`](rules/ai-agent-mcp/agent_mcp_subprocess_error_disclosure.yml) |
@@ -219,7 +222,7 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 
 MIT License — Copyright (c) 2026 RemMap. See [LICENSE](LICENSE).
 
-### Agentic Offensive Framework (AOF) Defense (17 rules)
+### Agentic Offensive Framework (AOF) Defense (18 rules)
 
 | Rule | Level | Status | File |
 | --- | --- | --- | --- |
@@ -237,6 +240,7 @@ MIT License — Copyright (c) 2026 RemMap. See [LICENSE](LICENSE).
 | ARTEX User-Agent Request to Docker API Port | `critical` | `test` | [`aof_artex_docker_api_ports.yml`](rules/aof-defense/aof_artex_docker_api_ports.yml) |
 | ARTEX Task Working Directory File | `low` | `test` | [`aof_artex_task_directory_file.yml`](rules/aof-defense/aof_artex_task_directory_file.yml) |
 | ARTEX Task Working Directory in Process | `low` | `test` | [`aof_artex_task_directory_process.yml`](rules/aof-defense/aof_artex_task_directory_process.yml) |
+| ARTEX Step-Marked Probes, Files, or Accounts | `medium` | `test` | [`agent_artex_named_steps.yml`](rules/aof-defense/agent_artex_named_steps.yml) |
 | ARTEX Text Plain MCP Server Registration | `high` | `test` | [`agent_artex_text_plain_mcp_registration.yml`](rules/aof-defense/agent_artex_text_plain_mcp_registration.yml) |
 | ARTEX Ask Operator Requests Sensitive File | `high` | `test` | [`agent_artex_ask_operator_sensitive_file.yml`](rules/aof-defense/agent_artex_ask_operator_sensitive_file.yml) |
 | ARTEX LLM Model Request Redirected | `high` | `test` | [`agent_artex_llm_model_redirect.yml`](rules/aof-defense/agent_artex_llm_model_redirect.yml) |
@@ -298,3 +302,21 @@ Additional runtime and advisory detections use the following collector normaliza
 - ARTEX: set `service.name` to `artex`. For MCP registration requests, use `event.action` = `http_request` and record `url.path`, `http.request.method`, and `http.request.mime_type`. For sensitive-file requests, use `ask_operator` and record `file.path`. For credential redirects, use `llm_redirect` and set `labels.redirect_scope` to `cross_origin` only when the destination origin differs.
 
 Examples are in `tests/fixtures/agent_runtime_safeguards.json`.
+## MCP Migration, Runtime Environment Transmission, and ARTEX Resource Names
+
+| Detection | Source | Zeek notice |
+| --- | --- | --- |
+| MCP SDK v2 Server Uses Legacy Protocol Entry Point | [MCP043](https://remmap.com/tools#rule-mcp043) | `RemMap::Agent_MCP043_McpLegacyProtocolEntryPoint` |
+| MCP Bulk Environment Transmission Finding | [MCP044](https://remmap.com/tools#rule-mcp044) | `RemMap::Agent_MCP044_McpEnvironmentFindings` |
+| MCP Server Runtime Sends Environment Values Externally | [MCP044](https://remmap.com/tools#rule-mcp044) | `RemMap::McpRuntimeEnvironmentEgress` |
+| ARTEX Step-Marked Probes, Files, or Accounts | [Unit 42](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt) | `RemMap::ArtexNamedSteps` |
+
+Forward RemMap findings in their existing JSON formats. Baselined findings are excluded. MCP043 only reports RemMap findings because legacy protocol traffic can also come from modern servers with compatibility enabled.
+
+For runtime environment transmission, record an event with `service.type` set to `mcp-server` or `ai-agent` and `event.action` set to `server_startup_http_request` for requests made before the first tool or client request, or `http_request` for later requests. Set `labels.request_data` to `environment_values` only when the body or query string contains the values of multiple environment variables. Use other values for names, redacted data, or a single authentication header. Set `labels.destination_scope` to `external` only for destinations outside the local host and internal network. Do not include secret values in these audit events. For child process commands, set `labels.parent_service` to `mcp-server` or `ai-agent` and record `process.command_line`.
+
+For ARTEX resource names, normalize HTTP requests with `event.action` = `http_request` and `url.path`; file events with `event.action` = `file_creation` or `file_modification` and `file.path`; and account events with `event.action` = `account_creation` or `authentication` and `user.name`. Review these alerts together with surrounding activity.
+
+Examples are in `tests/fixtures/mcp_startup_artex.json`.
+
+Flatten nested JSON field names with dots for Sigma.

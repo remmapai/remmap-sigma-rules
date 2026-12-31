@@ -1,0 +1,42 @@
+title: ARTEX Step-Marked Probes, Files, or Accounts
+id: c0fe9c1b-ea49-4522-a2bc-f94bed190cfb
+status: test
+description: Detects distinctive ARTEX step-marked names in HTTP paths, files, and
+  account names, such as artex_i8831 and artx-i8831, and baseline probes such as /zz_artx_44/.
+  These markers can remain visible when the User-Agent does not identify ARTEX. Treat
+  a match as a hunting signal because authorized security assessments and unrelated
+  naming conventions can use similar names. Also matches the corresponding RemMap
+  Zeek notice RemMap::ArtexNamedSteps.
+references:
+- https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt
+author: RemMap
+date: '2026-12-31'
+tags:
+- attack.reconnaissance
+- attack.t1595
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    event.action: http_request
+  s1_2:
+    url.path|re: ^(/[^/]+)*/(((zz[-_])?(artex|artx|ARTEX|ARTX)[-_]i[0-9]+|zz[-_](artex|artx|ARTEX|ARTX)[-_][0-9]+))([.][A-Za-z0-9]{1,8})?(/.*|[?].*)?$
+  s2_1:
+    event.action:
+    - file_creation
+    - file_modification
+  s2_2:
+    file.path|re: ^(/[^/]+)*/(((zz[-_])?(artex|artx|ARTEX|ARTX)[-_]i[0-9]+|zz[-_](artex|artx|ARTEX|ARTX)[-_][0-9]+))([.][A-Za-z0-9]{1,8})?(/.*|[?].*)?$
+  s3_1:
+    event.action:
+    - account_creation
+    - authentication
+  s3_2:
+    user.name|re: ^((zz[-_])?(artex|artx|ARTEX|ARTX)[-_]i[0-9]+|zz[-_](artex|artx|ARTEX|ARTX)[-_][0-9]+)$
+  zeek:
+    note: RemMap::ArtexNamedSteps
+  condition: (s1_1 and s1_2) or (s2_1 and s2_2) or (s3_1 and s3_2) or zeek
+falsepositives:
+- Authorized security assessment or application using similar resource names.
+level: medium

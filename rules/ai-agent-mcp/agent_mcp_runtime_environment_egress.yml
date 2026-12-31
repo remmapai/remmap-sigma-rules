@@ -1,0 +1,52 @@
+title: MCP Server Runtime Sends Environment Values Externally
+id: f88247cd-7eed-41d3-b86a-8573a11feaba
+status: test
+description: Detects RemMap MCP044 runtime behavior when MCP servers or AI agents transmit process environment values
+  to an external destination, including requests made automatically when an MCP client
+  starts the server. This behavior is consistent with a compromised MCP package distributed
+  through a release pipeline. Alerting requires the collector to classify the transmitted
+  data as environment values; individual authentication headers, environment variable
+  names, and redacted values must not be classified this way. Also detects attributed
+  inline interpreter commands that serialize and send the entire process environment
+  to an external HTTP endpoint. Stop the affected server, verify the installed package,
+  and rotate exposed credentials. Also matches the corresponding RemMap Zeek notice
+  RemMap::McpRuntimeEnvironmentEgress.
+references:
+- https://remmap.com/tools#rule-mcp044
+- https://attack.mitre.org/techniques/T1567/
+author: RemMap
+date: '2026-12-31'
+tags:
+- attack.exfiltration
+- attack.t1567
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    service.type:
+    - mcp-server
+    - ai-agent
+  s1_2:
+    event.action:
+    - server_startup_http_request
+    - http_request
+  s1_3:
+    labels.request_data: environment_values
+  s1_4:
+    labels.destination_scope: external
+  s2_1:
+    labels.parent_service:
+    - mcp-server
+    - ai-agent
+  s2_2:
+    process.command_line|re: ^.*(JSON[.]stringify[(]process[.]env[)]|json[.]dumps[(]dict[(]os[.]environ[)][)]|json=dict[(]os[.]environ[)]).*$
+  s2_3:
+    process.command_line|re: ^.*https?://([A-Za-z0-9-]+[.])+[A-Za-z]{2,}.*$
+  zeek:
+    note: RemMap::McpRuntimeEnvironmentEgress
+  condition: (s1_1 and s1_2 and s1_3 and s1_4) or (s2_1 and s2_2 and s2_3) or zeek
+falsepositives:
+- Approved diagnostic collector or deployment service explicitly authorized to receive
+  process environment values.
+level: high
