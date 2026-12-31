@@ -1,0 +1,57 @@
+title: Agent Framework Runs Generated Code Without Isolation
+id: 6865c0a8-d37f-44ba-a490-21dcfad120b4
+status: test
+description: Detects agent frameworks running model-generated code without a separate
+  executor, through the Google ADK UnsafeLocalCodeExecutor child interpreter, the
+  AutoGen LocalCommandLineCodeExecutor warning and host scripts attributed to AI agents,
+  or LangChain Python_REPL tool invocations. Use a container or hosted sandbox with
+  restricted filesystem, network, and credential access. (A2A030.) Also matches the
+  corresponding RemMap Zeek notice RemMap::FrameworkLocalCodeExecution.
+references:
+- https://remmap.com/tools#rule-a2a030
+- https://github.com/google/adk-python/blob/main/src/google/adk/code_executors/unsafe_local_code_executor.py
+- https://microsoft.github.io/autogen/stable/user-guide/core-user-guide/components/command-line-code-executors.html
+author: RemMap
+date: '2026-12-31'
+tags:
+- attack.execution
+- attack.t1059
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    event.action: &id001
+    - process_creation
+    - process_start
+  s1_2:
+    process.command_line|re: ^(([^ ]*[/])?python(3([.][0-9]{1,2})?)?([.]exe)?) -c[^"]*_run_name
+      = sys[.]argv[^ ]*[^"]*$
+  s1_3:
+    process.command_line|re: ^[^"]*_source = sys[.]stdin[.]buffer[.]read[(][)][.]decode[(]'utf-8'[)][^"]*$
+  s2_1:
+    event.action: *id001
+  s2_2:
+    labels.parent_service: ai-agent
+  s2_3:
+    process.command_line|re: ^(([^ ]*[/])?python(3([.][0-9]{1,2})?)?([.]exe)?) ([^
+      ]*[/])?tmp_code_[0-9a-f]{64}([.]py|[.]sh|[.]bash)$
+  s3_1:
+    service.type: ai-agent
+  s3_2:
+    event.action: tool_invocation
+  s3_3:
+    labels.tool_name:
+    - Python_REPL
+    - python_repl_ast
+  s4_1:
+    message|re: ^.*Using LocalCommandLineCodeExecutor may execute code on the local
+      machine which can be unsafe[.].*$
+  zeek:
+    note: RemMap::FrameworkLocalCodeExecution
+  condition: (s1_1 and s1_2 and s1_3) or (s2_1 and s2_2 and s2_3) or (s3_1 and s3_2
+    and s3_3) or (s4_1) or zeek
+falsepositives:
+- Approved isolated development or container environment where the agent has no access
+  to host resources or credentials.
+level: medium

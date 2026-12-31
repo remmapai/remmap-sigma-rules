@@ -2,7 +2,7 @@
 
 Open-source Sigma 2.0 detection rule pack by [RemMap](https://remmap.com) covering Zeek network & AI protocol telemetry, AI agents/MCP runtimes, cloud IAM & credentials, network/DNS/BGP infrastructure, CI/CD supply chain, and containers/Kubernetes.
 
-All **148 rules** are validated with `pySigma`, verified with positive/negative event matching tests, and compiled cleanly to **Splunk SPL**, **Elasticsearch Lucene**, and **Microsoft Sentinel KQL**.
+All **152 rules** are validated with `pySigma`, verified with positive/negative event matching tests, and compiled cleanly to **Splunk SPL**, **Elasticsearch Lucene**, and **Microsoft Sentinel KQL**.
 
 ## ARTEX User-Agent Hunting
 
@@ -15,7 +15,7 @@ Additional ARTEX hunting rules: [ARTEX Self-Declared Assessment User-Agent](rule
 ```bash
 pip install pysigma pysigma-backend-splunk pysigma-backend-elasticsearch pysigma-backend-kusto pytest pyyaml
 
-# Validate all 148 rules and export compiled SIEM query packs to dist/
+# Validate all 152 rules and export compiled SIEM query packs to dist/
 python scripts/validate_and_compile.py --export dist
 
 # Run validation, backend compilation, and positive/negative matching tests
@@ -40,13 +40,13 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Category | Directory | Rules |
 | --- | --- | ---: |
 | Zeek Network & AI Security (paired with remmap-zeek-ai-security) | `rules/zeek/` | 14 |
-| AI Agents & MCP Runtime | `rules/ai-agent-mcp/` | 46 |
+| AI Agents & MCP Runtime | `rules/ai-agent-mcp/` | 50 |
 | Cloud Identity & Credentials (paired with `remmap iam`) | `rules/cloud-identity-credentials/` | 20 |
 | Network, DNS & BGP Infrastructure (paired with `remmap network`) | `rules/network-dns-bgp/` | 18 |
 | CI/CD & Supply Chain (paired with `remmap ci`) | `rules/cicd-supply-chain/` | 16 |
 | Containers & Kubernetes (paired with remmap-kyverno-policies) | `rules/containers-kubernetes/` | 16 |
 | Agentic Offensive Framework (AOF) Defense (ARTEX and its forks AntiFox and ScopeWeaver, CyberStrikeAI, PentAGI, HexStrike, Strix) | `rules/aof-defense/` | 18 |
-| **Total** | | **148** |
+| **Total** | | **152** |
 
 ## Related RemMap Ecosystem Tools
 
@@ -77,7 +77,7 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Zeek Plaintext SNMPv1 or SNMPv2c Community Traffic | `medium` | `test` | [`zeek_snmp_cleartext_v1_v2c_community.yml`](rules/zeek/zeek_snmp_cleartext_v1_v2c_community.yml) |
 | Zeek Shadow AI LLM Provider API TLS Egress | `medium` | `test` | [`zeek_ssl_shadow_ai_llm_egress.yml`](rules/zeek/zeek_ssl_shadow_ai_llm_egress.yml) |
 
-### AI Agents & MCP Runtime (46 rules)
+### AI Agents & MCP Runtime (50 rules)
 
 | Rule | Level | Status | File |
 | --- | --- | --- | --- |
@@ -109,6 +109,10 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Overprivileged Review-Only Subagent | `medium` | `test` | [`agent_review_subagent_privileges.yml`](rules/ai-agent-mcp/agent_review_subagent_privileges.yml) |
 | Risky Agent Tool Calls Reported in Threat Feed | `high` | `test` | [`agent_risky_agent_tool_calls.yml`](rules/ai-agent-mcp/agent_risky_agent_tool_calls.yml) |
 | Pullfrog Codex Configuration Change | `high` | `test` | [`agent_pullfrog_codex_config_write.yml`](rules/ai-agent-mcp/agent_pullfrog_codex_config_write.yml) |
+| Agent Framework Runs Generated Code Without Isolation | `medium` | `test` | [`agent_framework_local_code_execution.yml`](rules/ai-agent-mcp/agent_framework_local_code_execution.yml) |
+| LiteLLM Allows Unverified Requests During Database Outage | `high` | `test` | [`agent_litellm_runtime_auth_fail_open.yml`](rules/ai-agent-mcp/agent_litellm_runtime_auth_fail_open.yml) |
+| Ollama Starts with Universal Browser Origin Access | `medium` | `test` | [`agent_ollama_runtime_wildcard_origins.yml`](rules/ai-agent-mcp/agent_ollama_runtime_wildcard_origins.yml) |
+| vLLM Starts with Automatic Prefix Caching Disabled | `low` | `test` | [`agent_vllm_runtime_prefix_cache_disabled.yml`](rules/ai-agent-mcp/agent_vllm_runtime_prefix_cache_disabled.yml) |
 | MCP SDK v2 Server Uses Legacy Protocol Entry Point | `low` | `test` | [`agent_mcp_legacy_protocol_entry_point.yml`](rules/ai-agent-mcp/agent_mcp_legacy_protocol_entry_point.yml) |
 | MCP Bulk Environment Transmission Finding | `high` | `test` | [`agent_mcp_environment_findings.yml`](rules/ai-agent-mcp/agent_mcp_environment_findings.yml) |
 | MCP Server Runtime Sends Environment Values Externally | `high` | `test` | [`agent_mcp_runtime_environment_egress.yml`](rules/ai-agent-mcp/agent_mcp_runtime_environment_egress.yml) |
@@ -318,5 +322,24 @@ For runtime environment transmission, record an event with `service.type` set to
 For ARTEX resource names, normalize HTTP requests with `event.action` = `http_request` and `url.path`; file events with `event.action` = `file_creation` or `file_modification` and `file.path`; and account events with `event.action` = `account_creation` or `authentication` and `user.name`. Review these alerts together with surrounding activity.
 
 Examples are in `tests/fixtures/mcp_startup_artex.json`.
+
+Flatten nested JSON field names with dots for Sigma.
+
+## Agent Execution, Gateway Authentication, and Model Serving
+
+| Detection | Source | Zeek notice |
+| --- | --- | --- |
+| Agent Framework Runs Generated Code Without Isolation | [A2A030](https://remmap.com/tools#rule-a2a030) | `RemMap::FrameworkLocalCodeExecution` |
+| LiteLLM Allows Unverified Requests During Database Outage | [GWY007](https://remmap.com/tools#rule-gwy007) | `RemMap::LitellmRuntimeAuthFailOpen` |
+| Ollama Starts with Universal Browser Origin Access | [MDL043](https://remmap.com/tools#rule-mdl043) | `RemMap::OllamaRuntimeWildcardOrigins` |
+| vLLM Starts with Automatic Prefix Caching Disabled | [OPT028](https://remmap.com/tools#rule-opt028) | `RemMap::VllmRuntimePrefixCacheDisabled` |
+
+Normalize process creation events with `event.action` set to `process_creation` or `process_start` and record the command in `process.command_line`. For AutoGen scripts, set `labels.parent_service` to `ai-agent` only for processes started directly by an AI agent outside its sandbox. For LangChain, emit `event.action` = `tool_invocation` with `service.type` = `ai-agent` and the tool name in `labels.tool_name`. Restrict access to process command logs and remove secret values and generated program content before forwarding them.
+
+For Sigma, Splunk, and Elastic, store AutoGen warnings, LiteLLM authentication warnings, and Ollama startup configuration lines in `message`. For Wazuh and Zeek, forward those lines as plain text or as a JSON object containing `message`. Collect service logs directly from the corresponding services rather than from user prompts or request bodies.
+
+The vLLM prefix caching event is a low-severity optimization signal, not a security incident.
+
+Examples are in `tests/fixtures/serving_runtime.json`.
 
 Flatten nested JSON field names with dots for Sigma.

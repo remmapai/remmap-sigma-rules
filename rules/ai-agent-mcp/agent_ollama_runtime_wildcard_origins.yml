@@ -1,0 +1,32 @@
+title: Ollama Starts with Universal Browser Origin Access
+id: 7160b918-3a2d-46a0-9544-c030876f4747
+status: test
+description: Detects Ollama startup configuration logs in which OLLAMA_ORIGINS contains
+  a universal wildcard, allowing arbitrary websites to read responses from the Ollama
+  API. Browser-extension-specific origins and wildcards limited to a port do not match.
+  Restrict OLLAMA_ORIGINS to trusted origins or remove the setting to restore defaults.
+  (MDL043.) Also matches the corresponding RemMap Zeek notice RemMap::OllamaRuntimeWildcardOrigins.
+references:
+- https://remmap.com/tools#rule-mdl043
+- https://docs.ollama.com/faq
+author: RemMap
+date: '2026-12-31'
+tags:
+- attack.initial_access
+- attack.t1190
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    message|re: ^.*server config.*$
+  s1_2:
+    message|re: ^.*OLLAMA_ORIGINS[^A-Za-z0-9 ]{0,8}\[([A-Za-z0-9:/._*%+@~-]+ )*((https?://[*]([:][*])?)|[*])(
+      |[]]).*$
+  zeek:
+    note: RemMap::OllamaRuntimeWildcardOrigins
+  condition: (s1_1 and s1_2) or zeek
+falsepositives:
+- Explicitly approved public model server that intentionally permits browser requests
+  from every origin.
+level: medium

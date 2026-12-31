@@ -1,0 +1,36 @@
+title: vLLM Starts with Automatic Prefix Caching Disabled
+id: 5b362ad2-1126-4a37-bbaf-28b1a089365c
+status: test
+description: Low-severity optimization event for a vLLM server process started with
+  automatic prefix caching explicitly disabled. Requests sharing prompt prefixes repeat
+  computation when this cache is disabled. Enable prefix caching for shared-prefix
+  workloads unless it was disabled intentionally for benchmarking, determinism, or
+  cache isolation. (OPT028.) Also matches the corresponding RemMap Zeek notice RemMap::VllmRuntimePrefixCacheDisabled.
+references:
+- https://remmap.com/tools#rule-opt028
+- https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/
+author: RemMap
+date: '2026-12-31'
+tags:
+- optimization.vllm
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    event.action:
+    - process_creation
+    - process_start
+  s1_2:
+    process.command_line|re: ^(([^ ]*/)?vllm([.]exe)? serve|([^ ]*/)?python(3([.][0-9]{1,2})?)?
+      -m vllm[.]entrypoints[.]openai[.]api_server|docker run( [^ ]+)* (docker[.]io/)?vllm/vllm-openai([:][^
+      ]+|@sha256:[0-9a-f]+)?)( .*)?$
+  s1_3:
+    process.command_line|re: ^(.* )--no[-_]enable[-_]prefix[-_]caching(=(true|True|1))?(
+      .*)?$
+  zeek:
+    note: RemMap::VllmRuntimePrefixCacheDisabled
+  condition: (s1_1 and s1_2 and s1_3) or zeek
+falsepositives:
+- Intentional benchmarking, deterministic testing, or isolation between tenants.
+level: low

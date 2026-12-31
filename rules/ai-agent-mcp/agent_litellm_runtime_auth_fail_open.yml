@@ -1,0 +1,30 @@
+title: LiteLLM Allows Unverified Requests During Database Outage
+id: 332fab41-2cce-4460-a1f6-3e8999e3a43c
+status: test
+description: Detects LiteLLM gateway warnings issued when the authentication database
+  is unavailable and the gateway grants an unverified caller a fallback INTERNAL_USER
+  token. Restore database connectivity, review requests served during the outage,
+  and set general_settings.allow_requests_on_db_unavailable to false. (GWY007.) Also
+  matches the corresponding RemMap Zeek notice RemMap::LitellmRuntimeAuthFailOpen.
+references:
+- https://remmap.com/tools#rule-gwy007
+- https://github.com/BerriAI/litellm/blob/main/litellm/proxy/auth/auth_exception_handler.py
+- https://docs.litellm.ai/docs/proxy/config_settings
+author: RemMap
+date: '2026-12-31'
+tags:
+- attack.initial_access
+- attack.t1190
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    message|re: '^.*Auth: DB unavailable [^"]*fallback token [(]allow_requests_on_db_unavailable=True[)].*$'
+  zeek:
+    note: RemMap::LitellmRuntimeAuthFailOpen
+  condition: (s1_1) or zeek
+falsepositives:
+- Gateway intentionally configured to fail open inside a private network with separate
+  access controls.
+level: high
