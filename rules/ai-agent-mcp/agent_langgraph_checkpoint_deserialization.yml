@@ -1,0 +1,71 @@
+title: LangGraph Checkpoint Serializer Enables Unrestricted Deserialization
+id: 7ef8c325-a223-4a2c-8f2b-c4c7b807887f
+status: test
+description: Detects RemMap MCP040 findings. A LangGraph JsonPlusSerializer explicitly
+  enables pickle fallback or unrestricted JSON module loading. Restoring modified
+  agent checkpoints can execute code or instantiate unsafe objects. Disable pickle
+  fallback and restrict deserialized checkpoint types to an explicit allowlist. Restore
+  checkpoints only from trusted storage with verified integrity. Also detects the
+  corresponding process commands or normalized agent configuration events. Also matches
+  the corresponding RemMap Zeek notice RemMap::Agent_MCP040_LanggraphCheckpointDeserialization.
+references:
+- https://remmap.com/tools#rule-mcp040
+author: RemMap
+date: '2026-12-31'
+tags:
+- attack.execution
+- attack.t1059
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    rule_id: MCP040
+  s1_2:
+    help_uri|startswith: https://remmap.com/tools#rule-
+  s2_1:
+    rule_id: MCP040
+  s2_2:
+    scanner_vendor: RemMap
+  s3_1:
+    analytic.uid: MCP040
+  s3_2:
+    metadata.product.vendor_name: RemMap
+  s4_1:
+    finding_info.uid: MCP040
+  s4_2:
+    metadata.product.vendor_name: RemMap
+  s5_1:
+    rule.id: MCP040
+  s5_2:
+    event.module:
+    - remmap
+    - remmap.watch
+  s6_1:
+    rule.id: MCP040
+  s6_2:
+    vulnerability.scanner.vendor: RemMap
+  s7_1:
+    process.command_line|re: ^.*JsonPlusSerializer.*pickle_fallback=True.*$
+  s8_1:
+    process.command_line|re: ^.*JsonPlusSerializer.*allowed_json_modules=True.*$
+  s9_1:
+    service.name: langgraph
+  s9_2:
+    event.action: checkpoint_configuration
+  s9_3:
+    labels.checkpoint_policy:
+    - pickle_fallback
+    - unrestricted_json_modules
+  zeek:
+    note: RemMap::Agent_MCP040_LanggraphCheckpointDeserialization
+  filter_baselined:
+  - metadata.baselined: true
+  - unmapped.baselined: true
+  condition: ((s1_1 and s1_2) or (s2_1 and s2_2) or (s3_1 and s3_2) or (s4_1 and s4_2)
+    or (s5_1 and s5_2) or (s6_1 and s6_2) or (s7_1) or (s8_1) or (s9_1 and s9_2 and
+    s9_3) or zeek) and not filter_baselined
+falsepositives:
+- Approved configuration with equivalent compensating controls, or findings from an
+  earlier review.
+level: high

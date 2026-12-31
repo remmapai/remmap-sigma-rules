@@ -2,7 +2,7 @@
 
 Open-source Sigma 2.0 detection rule pack by [RemMap](https://remmap.com) covering Zeek network & AI protocol telemetry, AI agents/MCP runtimes, cloud IAM & credentials, network/DNS/BGP infrastructure, CI/CD supply chain, and containers/Kubernetes.
 
-All **128 rules** are validated with `pySigma`, verified with positive/negative event matching tests, and compiled cleanly to **Splunk SPL**, **Elasticsearch Lucene**, and **Microsoft Sentinel KQL**.
+All **144 rules** are validated with `pySigma`, verified with positive/negative event matching tests, and compiled cleanly to **Splunk SPL**, **Elasticsearch Lucene**, and **Microsoft Sentinel KQL**.
 
 ## ARTEX User-Agent Hunting
 
@@ -15,7 +15,7 @@ Additional ARTEX hunting rules: [ARTEX Self-Declared Assessment User-Agent](rule
 ```bash
 pip install pysigma pysigma-backend-splunk pysigma-backend-elasticsearch pysigma-backend-kusto pytest pyyaml
 
-# Validate all 128 rules and export compiled SIEM query packs to dist/
+# Validate all 144 rules and export compiled SIEM query packs to dist/
 python scripts/validate_and_compile.py --export dist
 
 # Run validation, backend compilation, and positive/negative matching tests
@@ -40,13 +40,13 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Category | Directory | Rules |
 | --- | --- | ---: |
 | Zeek Network & AI Security (paired with remmap-zeek-ai-security) | `rules/zeek/` | 14 |
-| AI Agents & MCP Runtime | `rules/ai-agent-mcp/` | 30 |
+| AI Agents & MCP Runtime | `rules/ai-agent-mcp/` | 43 |
 | Cloud Identity & Credentials (paired with `remmap iam`) | `rules/cloud-identity-credentials/` | 20 |
 | Network, DNS & BGP Infrastructure (paired with `remmap network`) | `rules/network-dns-bgp/` | 18 |
 | CI/CD & Supply Chain (paired with `remmap ci`) | `rules/cicd-supply-chain/` | 16 |
 | Containers & Kubernetes (paired with remmap-kyverno-policies) | `rules/containers-kubernetes/` | 16 |
-| Agentic Offensive Framework (AOF) Defense (ARTEX and its forks AntiFox and ScopeWeaver, CyberStrikeAI, PentAGI, HexStrike, Strix) | `rules/aof-defense/` | 14 |
-| **Total** | | **128** |
+| Agentic Offensive Framework (AOF) Defense (ARTEX and its forks AntiFox and ScopeWeaver, CyberStrikeAI, PentAGI, HexStrike, Strix) | `rules/aof-defense/` | 17 |
+| **Total** | | **144** |
 
 ## Related RemMap Ecosystem Tools
 
@@ -77,7 +77,7 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Zeek Plaintext SNMPv1 or SNMPv2c Community Traffic | `medium` | `test` | [`zeek_snmp_cleartext_v1_v2c_community.yml`](rules/zeek/zeek_snmp_cleartext_v1_v2c_community.yml) |
 | Zeek Shadow AI LLM Provider API TLS Egress | `medium` | `test` | [`zeek_ssl_shadow_ai_llm_egress.yml`](rules/zeek/zeek_ssl_shadow_ai_llm_egress.yml) |
 
-### AI Agents & MCP Runtime (30 rules)
+### AI Agents & MCP Runtime (43 rules)
 
 | Rule | Level | Status | File |
 | --- | --- | --- | --- |
@@ -109,6 +109,19 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Overprivileged Review-Only Subagent | `medium` | `test` | [`agent_review_subagent_privileges.yml`](rules/ai-agent-mcp/agent_review_subagent_privileges.yml) |
 | Risky Agent Tool Calls Reported in Threat Feed | `high` | `test` | [`agent_risky_agent_tool_calls.yml`](rules/ai-agent-mcp/agent_risky_agent_tool_calls.yml) |
 | Pullfrog Codex Configuration Change | `high` | `test` | [`agent_pullfrog_codex_config_write.yml`](rules/ai-agent-mcp/agent_pullfrog_codex_config_write.yml) |
+| MCP Form Elicitation Requests Credentials | `high` | `test` | [`agent_mcp_credential_elicitation.yml`](rules/ai-agent-mcp/agent_mcp_credential_elicitation.yml) |
+| MCP Container Launched with Weakened Host Isolation | `high` | `test` | [`agent_mcp_container_isolation.yml`](rules/ai-agent-mcp/agent_mcp_container_isolation.yml) |
+| MCP Server Returns Raw Subprocess Errors | `medium` | `test` | [`agent_mcp_subprocess_error_disclosure.yml`](rules/ai-agent-mcp/agent_mcp_subprocess_error_disclosure.yml) |
+| Agent Credential Exchange Follows HTTP Redirects | `high` | `test` | [`agent_agent_credential_redirect.yml`](rules/ai-agent-mcp/agent_agent_credential_redirect.yml) |
+| Untrusted External Content Stored in Agent Memory | `medium` | `test` | [`agent_agent_memory_untrusted_content.yml`](rules/ai-agent-mcp/agent_agent_memory_untrusted_content.yml) |
+| LangChain Dangerous Deserialization Enabled | `high` | `test` | [`agent_langchain_dangerous_loading.yml`](rules/ai-agent-mcp/agent_langchain_dangerous_loading.yml) |
+| LangGraph Checkpoint Serializer Enables Unrestricted Deserialization | `high` | `test` | [`agent_langgraph_checkpoint_deserialization.yml`](rules/ai-agent-mcp/agent_langgraph_checkpoint_deserialization.yml) |
+| Agent Disables Approval for All Tool Calls | `high` | `test` | [`agent_agent_tool_approval_disabled.yml`](rules/ai-agent-mcp/agent_agent_tool_approval_disabled.yml) |
+| Model Serving Runtime Enables Privileged Modes | `high` | `test` | [`agent_model_serving_privileged_runtime.yml`](rules/ai-agent-mcp/agent_model_serving_privileged_runtime.yml) |
+| Model Serving Accepts Caller-Supplied Chat Templates | `high` | `test` | [`agent_model_serving_request_templates.yml`](rules/ai-agent-mcp/agent_model_serving_request_templates.yml) |
+| Pulumi MCP Server Loads Provider Schema | `high` | `test` | [`agent_pulumi_mcp_provider_schema.yml`](rules/ai-agent-mcp/agent_pulumi_mcp_provider_schema.yml) |
+| Godot MCP Request Uses Path as Node Type | `high` | `test` | [`agent_godot_mcp_script_path.yml`](rules/ai-agent-mcp/agent_godot_mcp_script_path.yml) |
+| Gmail MCP Attachment Filename Traversal | `high` | `test` | [`agent_gmail_mcp_attachment_traversal.yml`](rules/ai-agent-mcp/agent_gmail_mcp_attachment_traversal.yml) |
 | ARTEX Agent Traffic Reading | `medium` | `test` | [`agent_artex_traffic_tool_access.yml`](rules/ai-agent-mcp/agent_artex_traffic_tool_access.yml) |
 | ARTEX Browser Access to Internal Destinations | `high` | `test` | [`agent_artex_browser_internal_access.yml`](rules/ai-agent-mcp/agent_artex_browser_internal_access.yml) |
 
@@ -206,7 +219,7 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 
 MIT License — Copyright (c) 2026 RemMap. See [LICENSE](LICENSE).
 
-### Agentic Offensive Framework (AOF) Defense (14 rules)
+### Agentic Offensive Framework (AOF) Defense (17 rules)
 
 | Rule | Level | Status | File |
 | --- | --- | --- | --- |
@@ -224,6 +237,9 @@ MIT License — Copyright (c) 2026 RemMap. See [LICENSE](LICENSE).
 | ARTEX User-Agent Request to Docker API Port | `critical` | `test` | [`aof_artex_docker_api_ports.yml`](rules/aof-defense/aof_artex_docker_api_ports.yml) |
 | ARTEX Task Working Directory File | `low` | `test` | [`aof_artex_task_directory_file.yml`](rules/aof-defense/aof_artex_task_directory_file.yml) |
 | ARTEX Task Working Directory in Process | `low` | `test` | [`aof_artex_task_directory_process.yml`](rules/aof-defense/aof_artex_task_directory_process.yml) |
+| ARTEX Text Plain MCP Server Registration | `high` | `test` | [`agent_artex_text_plain_mcp_registration.yml`](rules/aof-defense/agent_artex_text_plain_mcp_registration.yml) |
+| ARTEX Ask Operator Requests Sensitive File | `high` | `test` | [`agent_artex_ask_operator_sensitive_file.yml`](rules/aof-defense/agent_artex_ask_operator_sensitive_file.yml) |
+| ARTEX LLM Model Request Redirected | `high` | `test` | [`agent_artex_llm_model_redirect.yml`](rules/aof-defense/agent_artex_llm_model_redirect.yml) |
 
 ## RemMap Agent Security Findings
 
@@ -246,3 +262,39 @@ Forward structured agent audit logs and set `service.name` to `pullfrog` or `art
 - ARTEX internal access: record the destination in `destination.ip` or `url.domain`. For browser events, set `event.action` to `browser_navigation` or `browser_redirect` and record the final destination or redirect target host in `url.domain`.
 
 Positive and negative fixtures are in `tests/fixtures/agent_advisories.json`.
+
+## Agent Safeguards and Additional Threat-Feed Detections
+
+These detections report RemMap findings for agent and model-serving security rules, related runtime activity, and activity described in published advisories. Baselined RemMap findings are excluded. Investigate each alert before taking action.
+
+| Detection | Source | Zeek notice |
+| --- | --- | --- |
+| MCP Form Elicitation Requests Credentials | [MCP034](https://remmap.com/tools#rule-mcp034) | `RemMap::Agent_MCP034_McpCredentialElicitation` |
+| MCP Container Launched with Weakened Host Isolation | [MCP035](https://remmap.com/tools#rule-mcp035) | `RemMap::Agent_MCP035_McpContainerIsolation` |
+| MCP Server Returns Raw Subprocess Errors | [MCP036](https://remmap.com/tools#rule-mcp036) | `RemMap::Agent_MCP036_McpSubprocessErrorDisclosure` |
+| Agent Credential Exchange Follows HTTP Redirects | [MCP037](https://remmap.com/tools#rule-mcp037) | `RemMap::Agent_MCP037_AgentCredentialRedirect` |
+| Untrusted External Content Stored in Agent Memory | [MCP038](https://remmap.com/tools#rule-mcp038) | `RemMap::Agent_MCP038_AgentMemoryUntrustedContent` |
+| LangChain Dangerous Deserialization Enabled | [MCP039](https://remmap.com/tools#rule-mcp039) | `RemMap::Agent_MCP039_LangchainDangerousLoading` |
+| LangGraph Checkpoint Serializer Enables Unrestricted Deserialization | [MCP040](https://remmap.com/tools#rule-mcp040) | `RemMap::Agent_MCP040_LanggraphCheckpointDeserialization` |
+| Agent Disables Approval for All Tool Calls | [MCP041](https://remmap.com/tools#rule-mcp041) | `RemMap::Agent_MCP041_AgentToolApprovalDisabled` |
+| Model Serving Runtime Enables Privileged Modes | [MDL041](https://remmap.com/tools#rule-mdl041) | `RemMap::Agent_MDL041_ModelServingPrivilegedRuntime` |
+| Model Serving Accepts Caller-Supplied Chat Templates | [MDL042](https://remmap.com/tools#rule-mdl042) | `RemMap::Agent_MDL042_ModelServingRequestTemplates` |
+| Pulumi MCP Server Loads Provider Schema | [CVE-2026-82515](https://www.cve.org/CVERecord?id=CVE-2026-82515), [CVE-2026-82516](https://www.cve.org/CVERecord?id=CVE-2026-82516) | `RemMap::PulumiMcpProviderSchema` |
+| Godot MCP Request Uses Path as Node Type | [CVE-2026-161559](https://www.cve.org/CVERecord?id=CVE-2026-161559) | `RemMap::GodotMcpScriptPath` |
+| Gmail MCP Attachment Filename Traversal | [CVE-2026-161558](https://www.cve.org/CVERecord?id=CVE-2026-161558) | `RemMap::GmailMcpAttachmentTraversal` |
+| ARTEX Text Plain MCP Server Registration | [CVE-2026-147689](https://www.cve.org/CVERecord?id=CVE-2026-147689) | `RemMap::ArtexTextPlainMcpRegistration` |
+| ARTEX Ask Operator Requests Sensitive File | [CVE-2026-162806](https://www.cve.org/CVERecord?id=CVE-2026-162806) | `RemMap::ArtexAskOperatorSensitiveFile` |
+| ARTEX LLM Model Request Redirected | [CVE-2026-162840](https://www.cve.org/CVERecord?id=CVE-2026-162840) | `RemMap::ArtexLlmModelRedirect` |
+
+Forward RemMap findings in their existing JSON formats. Flatten nested JSON field names with dots for Sigma.
+
+Additional runtime and advisory detections use the following collector normalization:
+
+- Process telemetry: record the full command in `process.command_line` to detect LangChain or LangGraph commands enabling unsafe deserialization, Claude launched with `--permission-mode bypassPermissions`, and vLLM commands enabling privileged runtime modes or request-supplied chat templates.
+- Agent configuration audit events: set `service.name` to `langgraph`, `event.action` to `checkpoint_configuration`, and `labels.checkpoint_policy` to `pickle_fallback` or `unrestricted_json_modules`. For disabled approval, set `service.name` to `claude-agent-sdk` or `openai-agents-sdk`, `event.action` to `agent_configuration`, and `labels.tool_approval` to `disabled_for_all_tools`.
+- Pulumi: record `process.command_line` with either `service.name` set to `pulumi-mcp-server` and `event.action` set to `process_start` or `tool_call`, or `labels.parent_service` set to `pulumi-mcp-server`.
+- Godot: send MCP JSON-RPC requests in `message` or `http.request.body.content`, or set `service.name` to `godot-mcp`, `event.action` to `tool_call`, and record the requested type in `labels.godot_node_type`.
+- Gmail: set `service.name` to `gmail-mcp-server`, `event.action` to `download_attachment`, and record the original attachment filename in `file.name`.
+- ARTEX: set `service.name` to `artex`. For MCP registration requests, use `event.action` = `http_request` and record `url.path`, `http.request.method`, and `http.request.mime_type`. For sensitive-file requests, use `ask_operator` and record `file.path`. For credential redirects, use `llm_redirect` and set `labels.redirect_scope` to `cross_origin` only when the destination origin differs.
+
+Examples are in `tests/fixtures/agent_runtime_safeguards.json`.

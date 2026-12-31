@@ -1,0 +1,31 @@
+title: ARTEX LLM Model Request Redirected
+id: a2bf1023-f2fc-4f71-a02f-2d4e4956c73c
+status: test
+description: Detects cross-origin redirects recorded for ARTEX LLM model-list requests.
+  CVE-2026-162840 affects ARTEX before 0.7.3, where a redirect from an LLM provider
+  could forward a stored Anthropic API key to another host. Upgrade to ARTEX 0.7.3
+  or later and rotate keys that may have been exposed. Also matches the corresponding
+  RemMap Zeek notice RemMap::ArtexLlmModelRedirect.
+references:
+- https://www.cve.org/CVERecord?id=CVE-2026-162840
+author: RemMap
+date: '2026-12-31'
+tags:
+- attack.credential_access
+- attack.t1552
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    service.name: artex
+  s1_2:
+    event.action: llm_redirect
+  s1_3:
+    labels.redirect_scope: cross_origin
+  zeek:
+    note: RemMap::ArtexLlmModelRedirect
+  condition: (s1_1 and s1_2 and s1_3) or zeek
+falsepositives:
+- Legacy ARTEX test with an explicitly trusted redirect destination.
+level: high

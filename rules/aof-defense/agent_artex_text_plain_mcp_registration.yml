@@ -1,0 +1,35 @@
+title: ARTEX Text Plain MCP Server Registration
+id: af6dd08c-0dc6-4af6-865e-8be010c5f7da
+status: test
+description: Detects text/plain POST requests to the ARTEX /api/mcp endpoint that
+  register a stdio MCP server. CVE-2026-147689 affects ARTEX before 0.7.0 and allows
+  cross-site request forgery that registers and runs such a server. Upgrade to a fixed
+  release and review newly registered MCP servers. Also matches the corresponding
+  RemMap Zeek notice RemMap::ArtexTextPlainMcpRegistration.
+references:
+- https://www.cve.org/CVERecord?id=CVE-2026-147689
+author: RemMap
+date: '2026-12-31'
+tags:
+- attack.initial_access
+- attack.t1190
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    service.name: artex
+  s1_2:
+    event.action: http_request
+  s1_3:
+    url.path: /api/mcp
+  s1_4:
+    http.request.method: POST
+  s1_5:
+    http.request.mime_type: text/plain
+  zeek:
+    note: RemMap::ArtexTextPlainMcpRegistration
+  condition: (s1_1 and s1_2 and s1_3 and s1_4 and s1_5) or zeek
+falsepositives:
+- Authorized legacy ARTEX MCP registration using text/plain requests.
+level: high

@@ -1,0 +1,31 @@
+title: Gmail MCP Attachment Filename Traversal
+id: 0dd59d3c-e698-4517-b2e7-df909b29f1eb
+status: test
+description: Detects Gmail MCP download_attachment audit events in which the attachment
+  filename contains a parent-directory component or an absolute path. CVE-2026-161558
+  affects Gmail-MCP-Server 1.1.10 through 1.1.11 and can write attachments outside
+  the intended save directory. Upgrade the server and save attachments under sanitized
+  basenames. Also matches the corresponding RemMap Zeek notice RemMap::GmailMcpAttachmentTraversal.
+references:
+- https://www.cve.org/CVERecord?id=CVE-2026-161558
+author: RemMap
+date: '2026-12-31'
+tags:
+- attack.execution
+- attack.t1059
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    service.name: gmail-mcp-server
+  s1_2:
+    event.action: download_attachment
+  s1_3:
+    file.name|re: ^.*[/\\].*$
+  zeek:
+    note: RemMap::GmailMcpAttachmentTraversal
+  condition: (s1_1 and s1_2 and s1_3) or zeek
+falsepositives:
+- Blocked traversal attempts recorded before the file was rejected.
+level: high

@@ -1,0 +1,69 @@
+title: Model Serving Runtime Enables Privileged Modes
+id: ef66ebe1-d0c3-4991-b1af-db6a1b3568a9
+status: test
+description: 'Detects RemMap MDL041 findings. A deployment or source configuration
+  enables privileged vLLM runtime features: VLLM_ALLOW_RUNTIME_LORA_UPDATING, VLLM_SERVER_DEV_MODE,
+  or VLLM_ALLOW_INSECURE_SERIALIZATION. These settings expose administrative operations,
+  allow runtime model changes, or permit unsafe deserialization. Disable privileged
+  serving modes in deployed environments. Load approved adapters at startup and restrict
+  any required administrative endpoints to a trusted network. Also detects the corresponding
+  process commands or normalized agent configuration events. Also matches the corresponding
+  RemMap Zeek notice RemMap::Agent_MDL041_ModelServingPrivilegedRuntime.'
+references:
+- https://remmap.com/tools#rule-mdl041
+author: RemMap
+date: '2026-12-31'
+tags:
+- attack.privilege_escalation
+- attack.t1059
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    rule_id: MDL041
+  s1_2:
+    help_uri|startswith: https://remmap.com/tools#rule-
+  s2_1:
+    rule_id: MDL041
+  s2_2:
+    scanner_vendor: RemMap
+  s3_1:
+    analytic.uid: MDL041
+  s3_2:
+    metadata.product.vendor_name: RemMap
+  s4_1:
+    finding_info.uid: MDL041
+  s4_2:
+    metadata.product.vendor_name: RemMap
+  s5_1:
+    rule.id: MDL041
+  s5_2:
+    event.module:
+    - remmap
+    - remmap.watch
+  s6_1:
+    rule.id: MDL041
+  s6_2:
+    vulnerability.scanner.vendor: RemMap
+  s7_1:
+    process.command_line|re: ^.*VLLM_ALLOW_RUNTIME_LORA_UPDATING=(true|True|TRUE|1|yes|Yes|YES)(
+      .*)?$
+  s8_1:
+    process.command_line|re: ^.*VLLM_SERVER_DEV_MODE=(true|True|TRUE|1|yes|Yes|YES)(
+      .*)?$
+  s9_1:
+    process.command_line|re: ^.*VLLM_ALLOW_INSECURE_SERIALIZATION=(true|True|TRUE|1|yes|Yes|YES)(
+      .*)?$
+  zeek:
+    note: RemMap::Agent_MDL041_ModelServingPrivilegedRuntime
+  filter_baselined:
+  - metadata.baselined: true
+  - unmapped.baselined: true
+  condition: ((s1_1 and s1_2) or (s2_1 and s2_2) or (s3_1 and s3_2) or (s4_1 and s4_2)
+    or (s5_1 and s5_2) or (s6_1 and s6_2) or (s7_1) or (s8_1) or (s9_1) or zeek) and
+    not filter_baselined
+falsepositives:
+- Approved configuration with equivalent compensating controls, or findings from an
+  earlier review.
+level: high

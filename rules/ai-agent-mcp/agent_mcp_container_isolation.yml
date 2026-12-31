@@ -1,0 +1,59 @@
+title: MCP Container Launched with Weakened Host Isolation
+id: 24659ccf-fe90-4a74-a8d8-ba3a0f52ee29
+status: test
+description: Detects RemMap MCP035 findings. An MCP server launched with Docker or
+  Podman runs as privileged or root, mounts a container runtime socket or sensitive
+  host path, shares host network, PID, or IPC namespaces, adds dangerous capabilities,
+  or disables seccomp or AppArmor confinement. Launch the MCP container as a non-root
+  user without privileged mode or added capabilities. Mount only a dedicated project
+  directory, prefer read-only mounts, never mount container runtime sockets, keep
+  seccomp and AppArmor enabled, and use --network none or a restricted custom network.
+  Also matches the corresponding RemMap Zeek notice RemMap::Agent_MCP035_McpContainerIsolation.
+references:
+- https://remmap.com/tools#rule-mcp035
+author: RemMap
+date: '2026-12-31'
+tags:
+- attack.privilege_escalation
+- attack.t1059
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    rule_id: MCP035
+  s1_2:
+    help_uri|startswith: https://remmap.com/tools#rule-
+  s2_1:
+    rule_id: MCP035
+  s2_2:
+    scanner_vendor: RemMap
+  s3_1:
+    analytic.uid: MCP035
+  s3_2:
+    metadata.product.vendor_name: RemMap
+  s4_1:
+    finding_info.uid: MCP035
+  s4_2:
+    metadata.product.vendor_name: RemMap
+  s5_1:
+    rule.id: MCP035
+  s5_2:
+    event.module:
+    - remmap
+    - remmap.watch
+  s6_1:
+    rule.id: MCP035
+  s6_2:
+    vulnerability.scanner.vendor: RemMap
+  zeek:
+    note: RemMap::Agent_MCP035_McpContainerIsolation
+  filter_baselined:
+  - metadata.baselined: true
+  - unmapped.baselined: true
+  condition: ((s1_1 and s1_2) or (s2_1 and s2_2) or (s3_1 and s3_2) or (s4_1 and s4_2)
+    or (s5_1 and s5_2) or (s6_1 and s6_2) or zeek) and not filter_baselined
+falsepositives:
+- Approved configuration with equivalent compensating controls, or findings from an
+  earlier review.
+level: high

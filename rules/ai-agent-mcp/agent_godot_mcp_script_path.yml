@@ -1,0 +1,51 @@
+title: Godot MCP Request Uses Path as Node Type
+id: b67a0892-486b-4382-90b4-062587c746fa
+status: test
+description: Detects Godot MCP add_node and create_scene calls whose nodeType or rootNodeType
+  is not a simple class identifier. CVE-2026-161559 affects godot-mcp through 0.1.1
+  and allows a path to instantiate an arbitrary Godot script. Upgrade to a fixed version
+  and permit only approved class names. Also matches the corresponding RemMap Zeek
+  notice RemMap::GodotMcpScriptPath.
+references:
+- https://www.cve.org/CVERecord?id=CVE-2026-161559
+author: RemMap
+date: '2026-12-31'
+tags:
+- attack.execution
+- attack.t1059
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    service.name: godot-mcp
+  s1_2:
+    event.action: tool_call
+  s1_3:
+    labels.godot_node_type|re: ^.*[/.:].*$
+  s2_1:
+    message|re: "^.*\"jsonrpc\"( |\t)*:( |\t)*\"2[.]0\".*$"
+  s2_2:
+    message|re: "^.*\"method\"( |\t)*:( |\t)*\"tools/call\".*$"
+  s2_3:
+    message|re: "^.*\"name\"( |\t)*:( |\t)*\"(add_node|create_scene)\".*$"
+  s2_4:
+    message|re: "^.*\"(nodeType|rootNodeType)\"( |\t)*:( |\t)*\"[^\"]*[/.:][^\"]*\"\
+      .*$"
+  s3_1:
+    http.request.body.content|re: "^.*\"jsonrpc\"( |\t)*:( |\t)*\"2[.]0\".*$"
+  s3_2:
+    http.request.body.content|re: "^.*\"method\"( |\t)*:( |\t)*\"tools/call\".*$"
+  s3_3:
+    http.request.body.content|re: "^.*\"name\"( |\t)*:( |\t)*\"(add_node|create_scene)\"\
+      .*$"
+  s3_4:
+    http.request.body.content|re: "^.*\"(nodeType|rootNodeType)\"( |\t)*:( |\t)*\"\
+      [^\"]*[/.:][^\"]*\".*$"
+  zeek:
+    note: RemMap::GodotMcpScriptPath
+  condition: (s1_1 and s1_2 and s1_3) or (s2_1 and s2_2 and s2_3 and s2_4) or (s3_1
+    and s3_2 and s3_3 and s3_4) or zeek
+falsepositives:
+- Malformed requests from development tools that are rejected by an updated server.
+level: high

@@ -1,0 +1,39 @@
+title: Pulumi MCP Server Loads Provider Schema
+id: af633993-332f-4039-83d9-6e5c9e48cf99
+status: test
+description: 'Detects Pulumi MCP Server requests that run pulumi package get-schema.
+  CVE-2026-82515 affects Pulumi MCP Server 0.1.6 before 0.3.0: its HTTP transport
+  could start sessions without authentication and fetch and execute a caller-selected
+  provider. CVE-2026-82516 also affects registry tools before 0.3.0 through argument
+  injection. Upgrade to 0.3.0 or later and restrict HTTP access. Also matches the
+  corresponding RemMap Zeek notice RemMap::PulumiMcpProviderSchema.'
+references:
+- https://www.cve.org/CVERecord?id=CVE-2026-82515
+- https://www.cve.org/CVERecord?id=CVE-2026-82516
+author: RemMap
+date: '2026-12-31'
+tags:
+- attack.execution
+- attack.t1059
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    service.name: pulumi-mcp-server
+  s1_2:
+    event.action:
+    - process_start
+    - tool_call
+  s1_3:
+    process.command_line|contains: package get-schema
+  s2_1:
+    labels.parent_service: pulumi-mcp-server
+  s2_2:
+    process.command_line|startswith: 'pulumi package get-schema '
+  zeek:
+    note: RemMap::PulumiMcpProviderSchema
+  condition: (s1_1 and s1_2 and s1_3) or (s2_1 and s2_2) or zeek
+falsepositives:
+- Authorized provider schema lookup during infrastructure development.
+level: high

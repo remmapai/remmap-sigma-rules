@@ -1,0 +1,60 @@
+title: Model Serving Accepts Caller-Supplied Chat Templates
+id: cb1fda50-93fb-4b72-bf1f-226b7ceb78c9
+status: test
+description: Detects RemMap MDL042 findings. A vLLM serving configuration trusts chat
+  templates supplied in requests. Callers can replace the server-controlled conversation
+  template and alter the structure of messages sent to the model. Disable trust for
+  request-supplied chat templates and use a fixed, reviewed chat template on the model
+  server. Also detects the corresponding process commands or normalized agent configuration
+  events. Also matches the corresponding RemMap Zeek notice RemMap::Agent_MDL042_ModelServingRequestTemplates.
+references:
+- https://remmap.com/tools#rule-mdl042
+author: RemMap
+date: '2026-12-31'
+tags:
+- attack.initial_access
+- attack.t1190
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    rule_id: MDL042
+  s1_2:
+    help_uri|startswith: https://remmap.com/tools#rule-
+  s2_1:
+    rule_id: MDL042
+  s2_2:
+    scanner_vendor: RemMap
+  s3_1:
+    analytic.uid: MDL042
+  s3_2:
+    metadata.product.vendor_name: RemMap
+  s4_1:
+    finding_info.uid: MDL042
+  s4_2:
+    metadata.product.vendor_name: RemMap
+  s5_1:
+    rule.id: MDL042
+  s5_2:
+    event.module:
+    - remmap
+    - remmap.watch
+  s6_1:
+    rule.id: MDL042
+  s6_2:
+    vulnerability.scanner.vendor: RemMap
+  s7_1:
+    process.command_line|re: ^.* --trust[-_]request[-_]chat[-_]template(=(true|True|1))?(
+      .*)?$
+  zeek:
+    note: RemMap::Agent_MDL042_ModelServingRequestTemplates
+  filter_baselined:
+  - metadata.baselined: true
+  - unmapped.baselined: true
+  condition: ((s1_1 and s1_2) or (s2_1 and s2_2) or (s3_1 and s3_2) or (s4_1 and s4_2)
+    or (s5_1 and s5_2) or (s6_1 and s6_2) or (s7_1) or zeek) and not filter_baselined
+falsepositives:
+- Approved configuration with equivalent compensating controls, or findings from an
+  earlier review.
+level: high

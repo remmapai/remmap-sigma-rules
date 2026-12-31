@@ -1,0 +1,31 @@
+title: ARTEX Ask Operator Requests Sensitive File
+id: 1ff74f31-fb29-4e9d-a9ca-e767e16cb4cf
+status: test
+description: Detects ARTEX ask_operator audit events requesting process environment
+  files or JWT signing keys. CVE-2026-162806 affects ARTEX from 0.7.0 before 0.7.2
+  and allows a compromised worker to use a symlink and ask_operator to copy sensitive
+  files. Upgrade to 0.7.2 or later and review exposed credentials. Also matches the
+  corresponding RemMap Zeek notice RemMap::ArtexAskOperatorSensitiveFile.
+references:
+- https://www.cve.org/CVERecord?id=CVE-2026-162806
+author: RemMap
+date: '2026-12-31'
+tags:
+- attack.credential_access
+- attack.t1552
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    service.name: artex
+  s1_2:
+    event.action: ask_operator
+  s1_3:
+    file.path|re: ^(.*/)?(proc/([0-9]+|self)/environ|jwt[.]key)|/proc/([0-9]+|self)/environ$
+  zeek:
+    note: RemMap::ArtexAskOperatorSensitiveFile
+  condition: (s1_1 and s1_2 and s1_3) or zeek
+falsepositives:
+- Recorded sensitive-file requests that were denied by a fixed ARTEX server.
+level: high
