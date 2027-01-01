@@ -2,7 +2,7 @@
 
 Open-source Sigma 2.0 detection rule pack by [RemMap](https://remmap.com) covering Zeek network & AI protocol telemetry, AI agents/MCP runtimes, cloud IAM & credentials, network/DNS/BGP infrastructure, CI/CD supply chain, and containers/Kubernetes.
 
-All **171 rules** are validated with `pySigma`, verified with positive/negative event matching tests, and compiled cleanly to **Splunk SPL**, **Elasticsearch Lucene**, and **Microsoft Sentinel KQL**.
+All **180 rules** are validated with `pySigma`, verified with positive/negative event matching tests, and compiled cleanly to **Splunk SPL**, **Elasticsearch Lucene**, and **Microsoft Sentinel KQL**.
 
 ## ARTEX User-Agent Hunting
 
@@ -15,7 +15,7 @@ Additional ARTEX hunting rules: [ARTEX Self-Declared Assessment User-Agent](rule
 ```bash
 pip install pysigma pysigma-backend-splunk pysigma-backend-elasticsearch pysigma-backend-kusto pytest pyyaml
 
-# Validate all 171 rules and export compiled SIEM query packs to dist/
+# Validate all 180 rules and export compiled SIEM query packs to dist/
 python scripts/validate_and_compile.py --export dist
 
 # Run validation, backend compilation, and positive/negative matching tests
@@ -40,13 +40,13 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Category | Directory | Rules |
 | --- | --- | ---: |
 | Zeek Network & AI Security (paired with remmap-zeek-ai-security) | `rules/zeek/` | 14 |
-| AI Agents & MCP Runtime | `rules/ai-agent-mcp/` | 69 |
+| AI Agents & MCP Runtime | `rules/ai-agent-mcp/` | 78 |
 | Cloud Identity & Credentials (paired with `remmap iam`) | `rules/cloud-identity-credentials/` | 20 |
 | Network, DNS & BGP Infrastructure (paired with `remmap network`) | `rules/network-dns-bgp/` | 18 |
 | CI/CD & Supply Chain (paired with `remmap ci`) | `rules/cicd-supply-chain/` | 16 |
 | Containers & Kubernetes (paired with remmap-kyverno-policies) | `rules/containers-kubernetes/` | 16 |
 | Agentic Offensive Framework (AOF) Defense (ARTEX and its forks AntiFox and ScopeWeaver, CyberStrikeAI, PentAGI, HexStrike, Strix) | `rules/aof-defense/` | 18 |
-| **Total** | | **171** |
+| **Total** | | **180** |
 
 ## Related RemMap Ecosystem Tools
 
@@ -77,7 +77,7 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Zeek Plaintext SNMPv1 or SNMPv2c Community Traffic | `medium` | `test` | [`zeek_snmp_cleartext_v1_v2c_community.yml`](rules/zeek/zeek_snmp_cleartext_v1_v2c_community.yml) |
 | Zeek Shadow AI LLM Provider API TLS Egress | `medium` | `test` | [`zeek_ssl_shadow_ai_llm_egress.yml`](rules/zeek/zeek_ssl_shadow_ai_llm_egress.yml) |
 
-### AI Agents & MCP Runtime (69 rules)
+### AI Agents & MCP Runtime (78 rules)
 
 | Rule | Level | Status | File |
 | --- | --- | --- | --- |
@@ -109,6 +109,15 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Overprivileged Review-Only Subagent | `medium` | `test` | [`agent_review_subagent_privileges.yml`](rules/ai-agent-mcp/agent_review_subagent_privileges.yml) |
 | Risky Agent Tool Calls Reported in Threat Feed | `high` | `test` | [`agent_risky_agent_tool_calls.yml`](rules/ai-agent-mcp/agent_risky_agent_tool_calls.yml) |
 | Pullfrog Codex Configuration Change | `high` | `test` | [`agent_pullfrog_codex_config_write.yml`](rules/ai-agent-mcp/agent_pullfrog_codex_config_write.yml) |
+| Coding Agent Permission Mode Bypasses Approval | `high` | `test` | [`agent_coding_agent_approval_bypass.yml`](rules/ai-agent-mcp/agent_coding_agent_approval_bypass.yml) |
+| Unrestricted Coding Agent Allowlist | `high` | `test` | [`agent_coding_agent_unrestricted_allowlist.yml`](rules/ai-agent-mcp/agent_coding_agent_unrestricted_allowlist.yml) |
+| Coding Agent Hook Executes Remote Code | `high` | `test` | [`agent_coding_agent_remote_hook.yml`](rules/ai-agent-mcp/agent_coding_agent_remote_hook.yml) |
+| Coding Agent Grants Broad Workspace or Tool Trust | `medium` | `test` | [`agent_coding_agent_broad_trust.yml`](rules/ai-agent-mcp/agent_coding_agent_broad_trust.yml) |
+| Coding Agent Settings Weaken Runtime Safeguards | `high` | `test` | [`agent_coding_agent_weakened_safeguards.yml`](rules/ai-agent-mcp/agent_coding_agent_weakened_safeguards.yml) |
+| Unmasked Sensitive Data in Recorded Tool or Configuration | `high` | `test` | [`agent_trace_unmasked_sensitive_data.yml`](rules/ai-agent-mcp/agent_trace_unmasked_sensitive_data.yml) |
+| Agent Granted Tools Not Used in Recorded Traces | `medium` | `test` | [`agent_trace_unused_tool_grants.yml`](rules/ai-agent-mcp/agent_trace_unused_tool_grants.yml) |
+| Agent Middleware Denied Tool Operation | `medium` | `test` | [`agent_middleware_tool_operation_denied.yml`](rules/ai-agent-mcp/agent_middleware_tool_operation_denied.yml) |
+| Agent Middleware Audit Warning for Tool Operation | `medium` | `test` | [`agent_middleware_tool_policy_warning.yml`](rules/ai-agent-mcp/agent_middleware_tool_policy_warning.yml) |
 | Agent Tool Call Outside Declared Session Scope | `high` | `test` | [`agent_trace_tool_outside_session_scope.yml`](rules/ai-agent-mcp/agent_trace_tool_outside_session_scope.yml) |
 | Agent Write Action in Read-Only Session | `high` | `test` | [`agent_trace_write_in_read_only_session.yml`](rules/ai-agent-mcp/agent_trace_write_in_read_only_session.yml) |
 | Agent Tool Destination Outside Declared Session Domains | `high` | `test` | [`agent_trace_destination_outside_session_domains.yml`](rules/ai-agent-mcp/agent_trace_destination_outside_session_domains.yml) |
@@ -409,9 +418,30 @@ Inventory reports reuse existing MCP, skill, and plugin findings, which are cove
 
 Examples are in `tests/fixtures/session_findings.json`.
 
+## Coding-Agent Posture and Runtime Policy Findings
+
+| Detection | Source | Zeek notice |
+| --- | --- | --- |
+| Coding Agent Permission Mode Bypasses Approval | [AGP001](https://github.com/remmapai/remmap/blob/main/docs/CODING-AGENT-POSTURE.md) | `RemMap::Agent_AGP001_CodingAgentApprovalBypass` |
+| Unrestricted Coding Agent Allowlist | [AGP002](https://github.com/remmapai/remmap/blob/main/docs/CODING-AGENT-POSTURE.md) | `RemMap::Agent_AGP002_CodingAgentUnrestrictedAllowlist` |
+| Coding Agent Hook Executes Remote Code | [AGP003](https://github.com/remmapai/remmap/blob/main/docs/CODING-AGENT-POSTURE.md) | `RemMap::Agent_AGP003_CodingAgentRemoteHook` |
+| Coding Agent Grants Broad Workspace or Tool Trust | [AGP004](https://github.com/remmapai/remmap/blob/main/docs/CODING-AGENT-POSTURE.md) | `RemMap::Agent_AGP004_CodingAgentBroadTrust` |
+| Coding Agent Settings Weaken Runtime Safeguards | [AGP005](https://github.com/remmapai/remmap/blob/main/docs/CODING-AGENT-POSTURE.md) | `RemMap::Agent_AGP005_CodingAgentWeakenedSafeguards` |
+| Unmasked Sensitive Data in Recorded Tool or Configuration | [TRC030](https://github.com/remmapai/remmap/blob/main/docs/TOOL-DATA-MASKING.md) | `RemMap::Agent_TRC030_TraceUnmaskedSensitiveData` |
+| Agent Granted Tools Not Used in Recorded Traces | [TRC031](https://github.com/remmapai/remmap/blob/main/docs/LEAST-PRIVILEGE-POLICIES.md) | `RemMap::Agent_TRC031_TraceUnusedToolGrants` |
+| Agent Middleware Denied Tool Operation | [Middleware audit: deny](https://github.com/remmapai/remmap/blob/main/docs/MIDDLEWARE.md) | `RemMap::Agent_MW001_MiddlewareToolOperationDenied` |
+| Agent Middleware Audit Warning for Tool Operation | [Middleware audit: warn](https://github.com/remmapai/remmap/blob/main/docs/MIDDLEWARE.md) | `RemMap::Agent_MW002_MiddlewareToolPolicyWarning` |
+
+Forward individual findings from `remmap scan . --only agent_posture` and `remmap trace` as JSONL, OCSF, or ECS.
+Forward RemMap middleware and `remmap middleware proxy` audit records as JSONL or OCSF, one event per line.
+The detections also match the corresponding Splunk and Elastic SARIF ingestion events and RemMap Zeek notices. Baselined findings are excluded.
+TRC031 depends on the recorded activity; review representative traces before removing permissions.
+
+Examples are in `tests/fixtures/posture_findings.json`.
+
 ## MITRE ATLAS and ATT&CK
 
-91 AI security detections are mapped to specific techniques in MITRE ATLAS 2026.12 and MITRE ATT&CK Enterprise 20.2. See the [searchable mapping table](mappings/README.md) or the [JSON catalog](mappings/mitre-mappings.json).
+100 AI security detections are mapped to specific techniques in MITRE ATLAS 2026.12 and MITRE ATT&CK Enterprise 20.2. See the [searchable mapping table](mappings/README.md) or the [JSON catalog](mappings/mitre-mappings.json).
 
 AI detection rules carry `atlas.aml.t…` tags alongside their `attack.t…` tags. For example, `atlas.aml.t0051.001` identifies indirect LLM prompt injection.
 

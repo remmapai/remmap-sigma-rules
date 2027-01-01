@@ -1,0 +1,37 @@
+title: Agent Middleware Audit Warning for Tool Operation
+id: 0457324a-c006-461f-b880-985340287cd4
+status: test
+description: Detects policy warnings in RemMap middleware and stdio MCP proxy audit
+  logs. In audit mode, the operation may have been allowed to continue. (MW002) Review
+  the tool, agent, and policy decision before changing permissions. Also matches the
+  corresponding RemMap Zeek notice RemMap::Agent_MW002_MiddlewareToolPolicyWarning.
+references:
+- https://github.com/remmapai/remmap/blob/main/docs/STDIO-MCP-PROXY.md
+- https://github.com/remmapai/remmap/blob/main/docs/MIDDLEWARE.md
+author: RemMap
+date: '2027-01-01'
+tags:
+- attack.execution
+- attack.t1059
+- atlas.aml.t0053
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    schema: remmap.middleware.audit.v1
+  s1_2:
+    verdict: warn
+  s2_1:
+    metadata.product.vendor_name: RemMap
+  s2_2:
+    unmapped.middleware.verdict: warn
+  zeek:
+    note: RemMap::Agent_MW002_MiddlewareToolPolicyWarning
+  filter_baselined:
+  - metadata.baselined: true
+  - unmapped.baselined: true
+  condition: ((s1_1 and s1_2) or (s2_1 and s2_2) or zeek) and not filter_baselined
+falsepositives:
+- An authorized evaluation of a guard policy in audit mode.
+level: medium
