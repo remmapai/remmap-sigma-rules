@@ -10,6 +10,10 @@ date: 2026-12-25
 tags:
     - attack.credential_access
     - attack.collection
+    - atlas.aml.t0113
+    - atlas.aml.t0055
+    - attack.t1555.003
+    - attack.t1539
 logsource:
     category: process_creation
     product: linux

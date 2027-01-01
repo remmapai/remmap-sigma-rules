@@ -10,6 +10,9 @@ date: 2026-12-25
 tags:
     - attack.persistence
     - attack.execution
+    - atlas.aml.t0081
+    - atlas.aml.t0010.005
+    - attack.t1195.001
 logsource:
     category: process_creation
     product: linux

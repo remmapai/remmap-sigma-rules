@@ -10,6 +10,9 @@ date: 2026-12-25
 tags:
     - attack.execution
     - attack.persistence
+    - atlas.aml.t0103
+    - atlas.aml.t0050
+    - attack.t1105
 logsource:
     product: github
     service: audit

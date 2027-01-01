@@ -15,6 +15,9 @@ date: '2026-12-31'
 tags:
 - attack.credential_access
 - attack.t1552
+- atlas.aml.t0086
+- atlas.aml.t0053
+- attack.t1040
 logsource:
   product: remmap
   service: security_events

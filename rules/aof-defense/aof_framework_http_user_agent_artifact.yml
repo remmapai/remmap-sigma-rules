@@ -10,6 +10,9 @@ date: 2026-12-25
 tags:
     - attack.reconnaissance
     - attack.initial_access
+    - atlas.aml.t0116
+    - atlas.aml.t0006.002
+    - attack.t1595
 logsource:
     category: webserver
 detection:

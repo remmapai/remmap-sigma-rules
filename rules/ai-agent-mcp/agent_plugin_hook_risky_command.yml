@@ -1,0 +1,61 @@
+title: Agent Plugin Hook Runs a Risky Command
+id: a1ddaee2-eaf7-4c55-9a85-bfa3c4327289
+status: test
+description: Detects RemMap PLG001 findings. A hook in an agent plugin bundle pipes
+  remote content into a shell, downloads remote content without a pinned version or
+  checksum, runs an unpinned package, writes or deletes broadly outside plugin state,
+  or contacts the network when a session starts. Run only bundled, reviewed hook scripts.
+  Pin and checksum any download, avoid pipe-to-shell installers, limit writes to the
+  plugin's own state directory, and avoid network calls in session-start hooks. Also
+  matches the corresponding RemMap Zeek notice RemMap::Agent_PLG001_PluginHookRiskyCommand.
+references:
+- https://remmap.com/tools#rule-plg001
+author: RemMap
+date: '2026-12-31'
+tags:
+- attack.execution
+- attack.t1059.004
+- atlas.aml.t0142
+- atlas.aml.t0011.002
+- attack.t1546
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    rule_id: PLG001
+  s1_2:
+    help_uri|startswith: https://remmap.com/tools#rule-
+  s2_1:
+    rule_id: PLG001
+  s2_2:
+    scanner_vendor: RemMap
+  s3_1:
+    analytic.uid: PLG001
+  s3_2:
+    metadata.product.vendor_name: RemMap
+  s4_1:
+    finding_info.uid: PLG001
+  s4_2:
+    metadata.product.vendor_name: RemMap
+  s5_1:
+    rule.id: PLG001
+  s5_2:
+    event.module:
+    - remmap
+    - remmap.watch
+  s6_1:
+    rule.id: PLG001
+  s6_2:
+    vulnerability.scanner.vendor: RemMap
+  zeek:
+    note: RemMap::Agent_PLG001_PluginHookRiskyCommand
+  filter_baselined:
+  - metadata.baselined: true
+  - unmapped.baselined: true
+  condition: ((s1_1 and s1_2) or (s2_1 and s2_2) or (s3_1 and s3_2) or (s4_1 and s4_2)
+    or (s5_1 and s5_2) or (s6_1 and s6_2) or zeek) and not filter_baselined
+falsepositives:
+- Approved configuration with equivalent compensating controls, or findings from an
+  earlier review.
+level: high

@@ -14,6 +14,8 @@ date: '2026-12-31'
 tags:
 - attack.initial_access
 - attack.t1190
+- atlas.aml.t0051.000
+- atlas.aml.t0049
 logsource:
   product: remmap
   service: security_events

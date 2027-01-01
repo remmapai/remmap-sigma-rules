@@ -10,6 +10,9 @@ date: 2026-12-25
 tags:
     - attack.initial_access
     - attack.lateral_movement
+    - atlas.aml.t0132
+    - atlas.aml.t0049
+    - attack.t1190
 logsource:
     category: process_creation
     product: linux

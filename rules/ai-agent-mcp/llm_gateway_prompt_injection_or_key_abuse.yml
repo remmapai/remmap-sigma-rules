@@ -10,6 +10,10 @@ date: 2026-12-25
 tags:
     - attack.initial_access
     - attack.credential_access
+    - atlas.aml.t0093
+    - atlas.aml.t0051.000
+    - atlas.aml.t0091.001
+    - attack.t1550.001
 logsource:
     category: proxy
 detection:

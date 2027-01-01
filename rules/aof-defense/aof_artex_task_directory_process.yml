@@ -11,6 +11,8 @@ date: "2026-12-31"
 tags:
     - "attack.execution"
     - "attack.t1059"
+    - atlas.aml.t0050
+    - atlas.aml.t0124
 logsource:
     category: "process_creation"
 detection:

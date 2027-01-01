@@ -10,6 +10,9 @@ date: 2026-12-25
 tags:
     - attack.discovery
     - attack.command_and_control
+    - atlas.aml.t0084
+    - atlas.aml.t0118.001
+    - attack.t1199
 logsource:
     product: zeek
     service: http

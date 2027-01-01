@@ -12,6 +12,8 @@ date: 2026-12-31
 tags:
 - attack.lateral_movement
 - attack.t1021
+- atlas.aml.t0053
+- atlas.aml.t0156
 logsource:
   product: remmap
   service: security_events

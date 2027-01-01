@@ -12,6 +12,9 @@ date: 2026-12-31
 tags:
 - attack.privilege_escalation
 - attack.t1556
+- atlas.aml.t0073
+- atlas.aml.t0012
+- attack.t1078
 logsource:
   product: remmap
   service: security_events

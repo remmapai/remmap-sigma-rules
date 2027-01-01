@@ -10,6 +10,9 @@ date: 2026-12-25
 tags:
     - attack.command_and_control
     - attack.execution
+    - atlas.aml.t0072
+    - atlas.aml.t0050
+    - attack.t1090
 logsource:
     category: process_creation
     product: linux

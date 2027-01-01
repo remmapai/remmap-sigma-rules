@@ -10,6 +10,9 @@ date: 2026-12-25
 tags:
     - attack.persistence
     - attack.privilege_escalation
+    - atlas.aml.t0044
+    - atlas.aml.t0081
+    - attack.t1190
 logsource:
     category: webserver
 detection:

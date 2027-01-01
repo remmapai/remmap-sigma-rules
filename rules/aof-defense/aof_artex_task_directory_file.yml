@@ -11,6 +11,8 @@ date: "2026-12-31"
 tags:
     - "attack.execution"
     - "attack.t1059"
+    - atlas.aml.t0127
+    - attack.t1005
 logsource:
     category: "file_event"
 detection:

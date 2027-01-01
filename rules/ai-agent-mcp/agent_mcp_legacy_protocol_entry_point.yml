@@ -15,6 +15,8 @@ date: '2026-12-31'
 tags:
 - attack.reconnaissance
 - attack.t1595
+- atlas.aml.t0132
+- attack.t1190
 logsource:
   product: remmap
   service: security_events

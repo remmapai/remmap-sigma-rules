@@ -10,6 +10,8 @@ date: 2026-12-25
 tags:
     - attack.privilege_escalation
     - attack.defense_evasion
+    - atlas.aml.t0105
+    - attack.t1611
 logsource:
     category: process_creation
     product: linux

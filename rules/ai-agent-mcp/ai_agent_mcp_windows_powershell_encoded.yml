@@ -10,6 +10,9 @@ date: 2026-12-25
 tags:
     - attack.execution
     - attack.defense_evasion
+    - atlas.aml.t0123
+    - atlas.aml.t0050
+    - attack.t1059.001
 logsource:
     category: process_creation
     product: windows

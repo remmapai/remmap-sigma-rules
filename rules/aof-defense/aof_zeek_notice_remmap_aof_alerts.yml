@@ -12,6 +12,9 @@ modified: 2026-12-31
 tags:
     - attack.reconnaissance
     - attack.initial_access
+    - atlas.aml.t0116
+    - atlas.aml.t0124
+    - attack.t1595
 logsource:
     product: zeek
     service: notice

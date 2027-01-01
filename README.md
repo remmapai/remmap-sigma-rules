@@ -2,7 +2,7 @@
 
 Open-source Sigma 2.0 detection rule pack by [RemMap](https://remmap.com) covering Zeek network & AI protocol telemetry, AI agents/MCP runtimes, cloud IAM & credentials, network/DNS/BGP infrastructure, CI/CD supply chain, and containers/Kubernetes.
 
-All **152 rules** are validated with `pySigma`, verified with positive/negative event matching tests, and compiled cleanly to **Splunk SPL**, **Elasticsearch Lucene**, and **Microsoft Sentinel KQL**.
+All **163 rules** are validated with `pySigma`, verified with positive/negative event matching tests, and compiled cleanly to **Splunk SPL**, **Elasticsearch Lucene**, and **Microsoft Sentinel KQL**.
 
 ## ARTEX User-Agent Hunting
 
@@ -15,7 +15,7 @@ Additional ARTEX hunting rules: [ARTEX Self-Declared Assessment User-Agent](rule
 ```bash
 pip install pysigma pysigma-backend-splunk pysigma-backend-elasticsearch pysigma-backend-kusto pytest pyyaml
 
-# Validate all 152 rules and export compiled SIEM query packs to dist/
+# Validate all 163 rules and export compiled SIEM query packs to dist/
 python scripts/validate_and_compile.py --export dist
 
 # Run validation, backend compilation, and positive/negative matching tests
@@ -40,13 +40,13 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Category | Directory | Rules |
 | --- | --- | ---: |
 | Zeek Network & AI Security (paired with remmap-zeek-ai-security) | `rules/zeek/` | 14 |
-| AI Agents & MCP Runtime | `rules/ai-agent-mcp/` | 50 |
+| AI Agents & MCP Runtime | `rules/ai-agent-mcp/` | 61 |
 | Cloud Identity & Credentials (paired with `remmap iam`) | `rules/cloud-identity-credentials/` | 20 |
 | Network, DNS & BGP Infrastructure (paired with `remmap network`) | `rules/network-dns-bgp/` | 18 |
 | CI/CD & Supply Chain (paired with `remmap ci`) | `rules/cicd-supply-chain/` | 16 |
 | Containers & Kubernetes (paired with remmap-kyverno-policies) | `rules/containers-kubernetes/` | 16 |
 | Agentic Offensive Framework (AOF) Defense (ARTEX and its forks AntiFox and ScopeWeaver, CyberStrikeAI, PentAGI, HexStrike, Strix) | `rules/aof-defense/` | 18 |
-| **Total** | | **152** |
+| **Total** | | **163** |
 
 ## Related RemMap Ecosystem Tools
 
@@ -77,7 +77,7 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Zeek Plaintext SNMPv1 or SNMPv2c Community Traffic | `medium` | `test` | [`zeek_snmp_cleartext_v1_v2c_community.yml`](rules/zeek/zeek_snmp_cleartext_v1_v2c_community.yml) |
 | Zeek Shadow AI LLM Provider API TLS Egress | `medium` | `test` | [`zeek_ssl_shadow_ai_llm_egress.yml`](rules/zeek/zeek_ssl_shadow_ai_llm_egress.yml) |
 
-### AI Agents & MCP Runtime (50 rules)
+### AI Agents & MCP Runtime (61 rules)
 
 | Rule | Level | Status | File |
 | --- | --- | --- | --- |
@@ -109,6 +109,17 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Overprivileged Review-Only Subagent | `medium` | `test` | [`agent_review_subagent_privileges.yml`](rules/ai-agent-mcp/agent_review_subagent_privileges.yml) |
 | Risky Agent Tool Calls Reported in Threat Feed | `high` | `test` | [`agent_risky_agent_tool_calls.yml`](rules/ai-agent-mcp/agent_risky_agent_tool_calls.yml) |
 | Pullfrog Codex Configuration Change | `high` | `test` | [`agent_pullfrog_codex_config_write.yml`](rules/ai-agent-mcp/agent_pullfrog_codex_config_write.yml) |
+| MCP Tool Schema Uses a Non-Local Reference | `high` | `test` | [`agent_mcp_nonlocal_schema_reference.yml`](rules/ai-agent-mcp/agent_mcp_nonlocal_schema_reference.yml) |
+| MCP Client Resolves Unrestricted Schema References | `high` | `test` | [`agent_mcp_unrestricted_schema_resolution.yml`](rules/ai-agent-mcp/agent_mcp_unrestricted_schema_resolution.yml) |
+| AI Workload Mounts the Host Docker Socket | `high` | `test` | [`agent_ai_workload_docker_socket.yml`](rules/ai-agent-mcp/agent_ai_workload_docker_socket.yml) |
+| Vulnerable OAuth2 Proxy Protects an AI Service | `high` | `test` | [`agent_vulnerable_oauth2_proxy_ai.yml`](rules/ai-agent-mcp/agent_vulnerable_oauth2_proxy_ai.yml) |
+| Agent Plugin Hook Runs a Risky Command | `high` | `test` | [`agent_plugin_hook_risky_command.yml`](rules/ai-agent-mcp/agent_plugin_hook_risky_command.yml) |
+| Agent Plugin MCP Server Is Unpinned or Uses Plaintext | `high` | `test` | [`agent_plugin_mcp_unpinned_or_plaintext.yml`](rules/ai-agent-mcp/agent_plugin_mcp_unpinned_or_plaintext.yml) |
+| Agent Plugin Bundle Escapes Its Directory or Conflicts | `medium` | `test` | [`agent_plugin_bundle_boundary_conflict.yml`](rules/ai-agent-mcp/agent_plugin_bundle_boundary_conflict.yml) |
+| Affected mcp-http-server Release | `critical` | `test` | [`agent_mcp_http_server_affected_release.yml`](rules/ai-agent-mcp/agent_mcp_http_server_affected_release.yml) |
+| Vulnerable mobile-mcp SSE Server | `high` | `test` | [`agent_mobile_mcp_unauthenticated_sse.yml`](rules/ai-agent-mcp/agent_mobile_mcp_unauthenticated_sse.yml) |
+| Vulnerable DeepTutor MCP Settings | `high` | `test` | [`agent_deeptutor_permissive_cors.yml`](rules/ai-agent-mcp/agent_deeptutor_permissive_cors.yml) |
+| Vulnerable Tidewave for Rails Remote Access | `high` | `test` | [`agent_tidewave_rails_remote_access.yml`](rules/ai-agent-mcp/agent_tidewave_rails_remote_access.yml) |
 | Agent Framework Runs Generated Code Without Isolation | `medium` | `test` | [`agent_framework_local_code_execution.yml`](rules/ai-agent-mcp/agent_framework_local_code_execution.yml) |
 | LiteLLM Allows Unverified Requests During Database Outage | `high` | `test` | [`agent_litellm_runtime_auth_fail_open.yml`](rules/ai-agent-mcp/agent_litellm_runtime_auth_fail_open.yml) |
 | Ollama Starts with Universal Browser Origin Access | `medium` | `test` | [`agent_ollama_runtime_wildcard_origins.yml`](rules/ai-agent-mcp/agent_ollama_runtime_wildcard_origins.yml) |
@@ -244,6 +255,7 @@ MIT License — Copyright (c) 2026 RemMap. See [LICENSE](LICENSE).
 | ARTEX User-Agent Request to Docker API Port | `critical` | `test` | [`aof_artex_docker_api_ports.yml`](rules/aof-defense/aof_artex_docker_api_ports.yml) |
 | ARTEX Task Working Directory File | `low` | `test` | [`aof_artex_task_directory_file.yml`](rules/aof-defense/aof_artex_task_directory_file.yml) |
 | ARTEX Task Working Directory in Process | `low` | `test` | [`aof_artex_task_directory_process.yml`](rules/aof-defense/aof_artex_task_directory_process.yml) |
+
 | ARTEX Step-Marked Probes, Files, or Accounts | `medium` | `test` | [`agent_artex_named_steps.yml`](rules/aof-defense/agent_artex_named_steps.yml) |
 | ARTEX Text Plain MCP Server Registration | `high` | `test` | [`agent_artex_text_plain_mcp_registration.yml`](rules/aof-defense/agent_artex_text_plain_mcp_registration.yml) |
 | ARTEX Ask Operator Requests Sensitive File | `high` | `test` | [`agent_artex_ask_operator_sensitive_file.yml`](rules/aof-defense/agent_artex_ask_operator_sensitive_file.yml) |
@@ -343,3 +355,38 @@ The vLLM prefix caching event is a low-severity optimization signal, not a secur
 Examples are in `tests/fixtures/serving_runtime.json`.
 
 Flatten nested JSON field names with dots for Sigma.
+
+## AI Deployment and Plugin Findings
+
+| Detection | Source | Zeek notice |
+| --- | --- | --- |
+| MCP Tool Schema Uses a Non-Local Reference | [MCP045](https://remmap.com/tools#rule-mcp045) | `RemMap::Agent_MCP045_McpNonlocalSchemaReference` |
+| MCP Client Resolves Unrestricted Schema References | [MCP046](https://remmap.com/tools#rule-mcp046) | `RemMap::Agent_MCP046_McpUnrestrictedSchemaResolution` |
+| AI Workload Mounts the Host Docker Socket | [MCP047](https://remmap.com/tools#rule-mcp047) | `RemMap::Agent_MCP047_AiWorkloadDockerSocket` |
+| Vulnerable OAuth2 Proxy Protects an AI Service | [GWY008](https://remmap.com/tools#rule-gwy008) | `RemMap::Agent_GWY008_VulnerableOauth2ProxyAi` |
+| Agent Plugin Hook Runs a Risky Command | [PLG001](https://remmap.com/tools#rule-plg001) | `RemMap::Agent_PLG001_PluginHookRiskyCommand` |
+| Agent Plugin MCP Server Is Unpinned or Uses Plaintext | [PLG002](https://remmap.com/tools#rule-plg002) | `RemMap::Agent_PLG002_PluginMcpUnpinnedOrPlaintext` |
+| Agent Plugin Bundle Escapes Its Directory or Conflicts | [PLG003](https://remmap.com/tools#rule-plg003) | `RemMap::Agent_PLG003_PluginBundleBoundaryConflict` |
+| Affected mcp-http-server Release | [CVE-2026-81735](https://nvd.nist.gov/vuln/detail/CVE-2026-81735) | `RemMap::Agent_CVE_2026_81735` |
+| Vulnerable mobile-mcp SSE Server | [CVE-2026-108391](https://nvd.nist.gov/vuln/detail/CVE-2026-108391) | `RemMap::Agent_CVE_2026_108391` |
+| Vulnerable DeepTutor MCP Settings | [CVE-2026-158901](https://nvd.nist.gov/vuln/detail/CVE-2026-158901) | `RemMap::Agent_CVE_2026_158901` |
+| Vulnerable Tidewave for Rails Remote Access | [CVE-2026-158256](https://nvd.nist.gov/vuln/detail/CVE-2026-158256) | `RemMap::Agent_CVE_2026_158256` |
+
+These detections match RemMap findings and the corresponding RemMap Zeek notices. Baselined findings are excluded.
+
+The advisory detections also match ECS software inventory events with `event.kind` = `state` and the affected `package.name` and `package.version`.
+The mobile-mcp and DeepTutor detections match native Nuclei JSONL results for the corresponding RemMap HTTP templates.
+
+Examples are in `tests/fixtures/deployment_findings.json`.
+
+Flatten nested JSON field names with dots for Sigma.
+
+## MITRE ATLAS and ATT&CK
+
+83 AI security detections are mapped to specific techniques in MITRE ATLAS 2026.12 and MITRE ATT&CK Enterprise 20.2. See the [searchable mapping table](mappings/README.md) or the [JSON catalog](mappings/mitre-mappings.json).
+
+AI detection rules carry `atlas.aml.t…` tags alongside their `attack.t…` tags. For example, `atlas.aml.t0051.001` identifies indirect LLM prompt injection.
+
+The [AI advisory catalog](mappings/ai-advisories.json) lists affected products, affected versions, and sources for the AI service advisories detected by this pack.
+
+Run `python3 mappings/check_mitre_mappings.py` to verify mapped identifiers against the pinned MITRE data.

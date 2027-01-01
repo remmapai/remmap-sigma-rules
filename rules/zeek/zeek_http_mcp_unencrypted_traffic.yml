@@ -10,6 +10,8 @@ date: 2026-12-25
 tags:
     - attack.command_and_control
     - attack.credential_access
+    - atlas.aml.t0132
+    - attack.t1040
 logsource:
     product: zeek
     service: http

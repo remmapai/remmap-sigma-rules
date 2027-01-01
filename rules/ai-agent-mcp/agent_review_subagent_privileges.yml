@@ -11,6 +11,9 @@ date: 2026-12-31
 tags:
 - attack.execution
 - attack.t1059
+- atlas.aml.t0053
+- atlas.aml.t0081
+- attack.t1098
 logsource:
   product: remmap
   service: security_events

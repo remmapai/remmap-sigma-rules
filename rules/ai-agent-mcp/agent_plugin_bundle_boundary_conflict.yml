@@ -1,0 +1,60 @@
+title: Agent Plugin Bundle Escapes Its Directory or Conflicts
+id: 14008d23-5a3d-49d3-ab9f-da12be53bf2c
+status: test
+description: Detects RemMap PLG003 findings. An agent plugin manifest or hook references
+  a component outside the plugin bundle, or a hook in the bundle pipes remote content
+  into a shell while a skill in the same bundle prohibits that behavior. Keep every
+  plugin component inside the bundle directory and make hook behavior consistent with
+  the instructions in the bundled skills. Also matches the corresponding RemMap Zeek
+  notice RemMap::Agent_PLG003_PluginBundleBoundaryConflict.
+references:
+- https://remmap.com/tools#rule-plg003
+author: RemMap
+date: '2026-12-31'
+tags:
+- attack.execution
+- attack.t1059
+- atlas.aml.t0011.002
+- atlas.aml.t0142
+- attack.t1083
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    rule_id: PLG003
+  s1_2:
+    help_uri|startswith: https://remmap.com/tools#rule-
+  s2_1:
+    rule_id: PLG003
+  s2_2:
+    scanner_vendor: RemMap
+  s3_1:
+    analytic.uid: PLG003
+  s3_2:
+    metadata.product.vendor_name: RemMap
+  s4_1:
+    finding_info.uid: PLG003
+  s4_2:
+    metadata.product.vendor_name: RemMap
+  s5_1:
+    rule.id: PLG003
+  s5_2:
+    event.module:
+    - remmap
+    - remmap.watch
+  s6_1:
+    rule.id: PLG003
+  s6_2:
+    vulnerability.scanner.vendor: RemMap
+  zeek:
+    note: RemMap::Agent_PLG003_PluginBundleBoundaryConflict
+  filter_baselined:
+  - metadata.baselined: true
+  - unmapped.baselined: true
+  condition: ((s1_1 and s1_2) or (s2_1 and s2_2) or (s3_1 and s3_2) or (s4_1 and s4_2)
+    or (s5_1 and s5_2) or (s6_1 and s6_2) or zeek) and not filter_baselined
+falsepositives:
+- Approved configuration with equivalent compensating controls, or findings from an
+  earlier review.
+level: medium

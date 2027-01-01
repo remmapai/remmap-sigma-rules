@@ -9,6 +9,9 @@ date: 2026-12-25
 tags:
     - attack.execution
     - attack.command_and_control
+    - atlas.aml.t0132
+    - atlas.aml.t0016.004
+    - attack.t1190
 logsource:
     category: webserver
 detection:

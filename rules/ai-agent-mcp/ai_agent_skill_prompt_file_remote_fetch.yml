@@ -10,6 +10,9 @@ date: 2026-12-25
 tags:
     - attack.initial_access
     - attack.execution
+    - atlas.aml.t0051.001
+    - atlas.aml.t0011.002
+    - attack.t1105
 logsource:
     category: process_creation
     product: linux

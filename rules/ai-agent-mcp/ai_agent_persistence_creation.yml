@@ -9,6 +9,9 @@ author: RemMap
 date: 2026-12-25
 tags:
     - attack.persistence
+    - atlas.aml.t0142
+    - atlas.aml.t0112.000
+    - attack.t1546
 logsource:
     category: process_creation
     product: linux

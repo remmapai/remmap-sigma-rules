@@ -1,0 +1,57 @@
+title: Agent Plugin MCP Server Is Unpinned or Uses Plaintext
+id: 2bbf88a6-9167-4cfb-a851-c364fb13c014
+status: test
+description: Detects RemMap PLG002 findings. An MCP server declared by an agent plugin
+  bundle launches a package without an exact version, or connects to a remote endpoint
+  over plaintext HTTP. Pin plugin MCP server packages to exact versions and use HTTPS
+  for remote MCP endpoints. Also matches the corresponding RemMap Zeek notice RemMap::Agent_PLG002_PluginMcpUnpinnedOrPlaintext.
+references:
+- https://remmap.com/tools#rule-plg002
+author: RemMap
+date: '2026-12-31'
+tags:
+- attack.initial_access
+- attack.t1195.001
+- atlas.aml.t0010.005
+- atlas.aml.t0081
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    rule_id: PLG002
+  s1_2:
+    help_uri|startswith: https://remmap.com/tools#rule-
+  s2_1:
+    rule_id: PLG002
+  s2_2:
+    scanner_vendor: RemMap
+  s3_1:
+    analytic.uid: PLG002
+  s3_2:
+    metadata.product.vendor_name: RemMap
+  s4_1:
+    finding_info.uid: PLG002
+  s4_2:
+    metadata.product.vendor_name: RemMap
+  s5_1:
+    rule.id: PLG002
+  s5_2:
+    event.module:
+    - remmap
+    - remmap.watch
+  s6_1:
+    rule.id: PLG002
+  s6_2:
+    vulnerability.scanner.vendor: RemMap
+  zeek:
+    note: RemMap::Agent_PLG002_PluginMcpUnpinnedOrPlaintext
+  filter_baselined:
+  - metadata.baselined: true
+  - unmapped.baselined: true
+  condition: ((s1_1 and s1_2) or (s2_1 and s2_2) or (s3_1 and s3_2) or (s4_1 and s4_2)
+    or (s5_1 and s5_2) or (s6_1 and s6_2) or zeek) and not filter_baselined
+falsepositives:
+- Approved configuration with equivalent compensating controls, or findings from an
+  earlier review.
+level: high

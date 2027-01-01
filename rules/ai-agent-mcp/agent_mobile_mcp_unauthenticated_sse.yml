@@ -1,0 +1,57 @@
+title: Vulnerable mobile-mcp SSE Server
+id: f630b5f3-f955-4920-a1c1-020fdce61b16
+status: test
+description: Detects RemMap advisory findings and software inventory events. mobile-mcp
+  before 0.0.51 binds to all interfaces without authentication when started in SSE
+  mode with --port (CVE-2026-108391). Upgrade to mobile-mcp 0.0.51 or later. Also
+  matches the corresponding RemMap Zeek notice RemMap::Agent_CVE_2026_108391.
+references:
+- https://nvd.nist.gov/vuln/detail/CVE-2026-108391
+author: RemMap
+date: '2026-12-31'
+tags:
+- attack.initial_access
+- attack.t1190
+- atlas.aml.t0132
+- atlas.aml.t0049
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    metadata.advisory_id: CVE-2026-108391
+  s1_2:
+    help_uri|startswith: https://remmap.com/tools#rule-
+  s2_1:
+    unmapped.evidence: CVE-2026-108391
+  s2_2:
+    metadata.product.vendor_name: RemMap
+  s3_1:
+    remmap.evidence: CVE-2026-108391
+  s3_2:
+    event.module:
+    - remmap
+    - remmap.watch
+  s4_1:
+    event.kind: state
+  s4_2:
+    package.name:
+    - mobile-mcp
+    - mobile-next:mobile-mcp
+  s4_3:
+    package.version|re: ^(0[.]0[.]([0-9]|[1-4][0-9]|50))$
+  s5_1:
+    template-id: remmap-cve-2026-108391
+  s5_2:
+    type: http
+  zeek:
+    note: RemMap::Agent_CVE_2026_108391
+  filter_baselined:
+  - metadata.baselined: true
+  - unmapped.baselined: true
+  condition: ((s1_1 and s1_2) or (s2_1 and s2_2) or (s3_1 and s3_2) or (s4_1 and s4_2
+    and s4_3) or (s5_1 and s5_2) or zeek) and not filter_baselined
+falsepositives:
+- The inventory or finding refers to an earlier deployment, or equivalent compensating
+  controls are in place.
+level: high

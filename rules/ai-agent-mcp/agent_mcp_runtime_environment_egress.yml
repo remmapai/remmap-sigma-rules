@@ -19,6 +19,9 @@ date: '2026-12-31'
 tags:
 - attack.exfiltration
 - attack.t1567
+- atlas.aml.t0083
+- atlas.aml.t0025
+- attack.t1552
 logsource:
   product: remmap
   service: security_events

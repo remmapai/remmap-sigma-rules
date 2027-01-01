@@ -9,6 +9,8 @@ date: 2026-12-25
 tags:
     - attack.exfiltration
     - attack.command_and_control
+    - atlas.aml.t0025
+    - attack.t1567
 logsource:
     product: zeek
     service: notice

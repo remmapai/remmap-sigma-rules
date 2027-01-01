@@ -1,0 +1,58 @@
+title: Affected mcp-http-server Release
+id: 4fae2a1a-69ec-4686-9e3a-bd60f08218e9
+status: test
+description: Detects RemMap advisory findings and software inventory events. npm mcp-http-server
+  releases listed by RemMap for CVE-2026-81735 listen on all interfaces by default
+  and apply authentication only when middleware is supplied. Replace the affected
+  release with a release confirmed to be unaffected and require authentication. Also
+  matches the corresponding RemMap Zeek notice RemMap::Agent_CVE_2026_81735.
+references:
+- https://nvd.nist.gov/vuln/detail/CVE-2026-81735
+author: RemMap
+date: '2026-12-31'
+tags:
+- attack.initial_access
+- attack.t1190
+- atlas.aml.t0132
+- atlas.aml.t0049
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    metadata.advisory_id: CVE-2026-81735
+  s1_2:
+    help_uri|startswith: https://remmap.com/tools#rule-
+  s2_1:
+    unmapped.evidence: CVE-2026-81735
+  s2_2:
+    metadata.product.vendor_name: RemMap
+  s3_1:
+    remmap.evidence: CVE-2026-81735
+  s3_2:
+    event.module:
+    - remmap
+    - remmap.watch
+  s4_1:
+    event.kind: state
+  s4_2:
+    package.name: mcp-http-server
+  s4_3:
+    package.version|re: ^(1[.]2[.]0-beta[.]0|1[.]2[.]0|1[.]2[.]1-beta[.]0|1[.]2[.]1-beta[.]1|1[.]2[.]1-beta[.]2|1[.]2[.]1|1[.]2[.]2|1[.]2[.]3|1[.]2[.]4)$
+  s5_1:
+    rule_id: MCP025
+  s5_2:
+    help_uri|startswith: https://remmap.com/tools#rule-mcp025
+  s5_3:
+    evidence|re: ^mcp-http-server@(1[.]2[.]0-beta[.]0|1[.]2[.]0|1[.]2[.]1-beta[.]0|1[.]2[.]1-beta[.]1|1[.]2[.]1-beta[.]2|1[.]2[.]1|1[.]2[.]2|1[.]2[.]3|1[.]2[.]4)$
+  zeek:
+    note: RemMap::Agent_CVE_2026_81735
+  filter_baselined:
+  - metadata.baselined: true
+  - unmapped.baselined: true
+  condition: ((s1_1 and s1_2) or (s2_1 and s2_2) or (s3_1 and s3_2) or (s4_1 and s4_2
+    and s4_3) or (s5_1 and s5_2 and s5_3) or zeek) and not filter_baselined
+falsepositives:
+- The inventory or finding refers to an earlier deployment, or equivalent compensating
+  controls are in place.
+level: critical
