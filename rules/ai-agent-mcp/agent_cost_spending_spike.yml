@@ -1,0 +1,59 @@
+title: AI Spending Spike Above Session Baseline
+id: 1125e035-cf96-4f5e-b80b-0860b6ff31f6
+status: test
+description: Detects RemMap TRC032 findings. A recorded AI model or tool call costs
+  or consumes at least five times the rolling baseline of equivalent calls in the
+  same session, and exceeds a minimum absolute amount. Stop or review the session,
+  reduce the request size, and enforce a per-session budget before further calls.
+  Also matches the corresponding RemMap Zeek notice RemMap::Agent_TRC032_CostSpendingSpike.
+references:
+- https://remmap.com/tools#rule-trc032
+- https://github.com/remmapai/remmap/blob/main/docs/COST-ANOMALIES.md
+author: RemMap
+date: '2027-01-01'
+tags:
+- attack.impact
+- attack.t1499
+- atlas.aml.t0034
+- atlas.aml.t0034.002
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    rule_id: TRC032
+  s1_2:
+    help_uri|startswith: https://remmap.com/tools#rule-
+  s2_1:
+    rule_id: TRC032
+  s2_2:
+    scanner_vendor: RemMap
+  s3_1:
+    analytic.uid: TRC032
+  s3_2:
+    metadata.product.vendor_name: RemMap
+  s4_1:
+    finding_info.uid: TRC032
+  s4_2:
+    metadata.product.vendor_name: RemMap
+  s5_1:
+    rule.id: TRC032
+  s5_2:
+    event.module:
+    - remmap
+    - remmap.watch
+  s6_1:
+    rule.id: TRC032
+  s6_2:
+    vulnerability.scanner.vendor: RemMap
+  zeek:
+    note: RemMap::Agent_TRC032_CostSpendingSpike
+  filter_baselined:
+  - metadata.baselined: true
+  - unmapped.baselined: true
+  condition: ((s1_1 and s1_2) or (s2_1 and s2_2) or (s3_1 and s3_2) or (s4_1 and s4_2)
+    or (s5_1 and s5_2) or (s6_1 and s6_2) or zeek) and not filter_baselined
+falsepositives:
+- An approved batch job or intentionally larger request, or a finding forwarded from
+  before spending controls changed.
+level: medium

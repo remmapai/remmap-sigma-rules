@@ -2,7 +2,7 @@
 
 Open-source Sigma 2.0 detection rule pack by [RemMap](https://remmap.com) covering Zeek network & AI protocol telemetry, AI agents/MCP runtimes, cloud IAM & credentials, network/DNS/BGP infrastructure, CI/CD supply chain, and containers/Kubernetes.
 
-All **206 rules** are validated with `pySigma`, verified with positive/negative event matching tests, and compiled cleanly to **Splunk SPL**, **Elasticsearch Lucene**, and **Microsoft Sentinel KQL**.
+All **211 rules** are validated with `pySigma`, verified with positive/negative event matching tests, and compiled cleanly to **Splunk SPL**, **Elasticsearch Lucene**, and **Microsoft Sentinel KQL**.
 
 ## ARTEX User-Agent Hunting
 
@@ -15,7 +15,7 @@ Additional ARTEX hunting rules: [ARTEX Self-Declared Assessment User-Agent](rule
 ```bash
 pip install pysigma pysigma-backend-splunk pysigma-backend-elasticsearch pysigma-backend-kusto pytest pyyaml
 
-# Validate all 206 rules and export compiled SIEM query packs to dist/
+# Validate all 211 rules and export compiled SIEM query packs to dist/
 python scripts/validate_and_compile.py --export dist
 
 # Run validation, backend compilation, and positive/negative matching tests
@@ -40,13 +40,13 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Category | Directory | Rules |
 | --- | --- | ---: |
 | Zeek Network & AI Security (paired with remmap-zeek-ai-security) | `rules/zeek/` | 14 |
-| AI Agents & MCP Runtime | `rules/ai-agent-mcp/` | 104 |
+| AI Agents & MCP Runtime | `rules/ai-agent-mcp/` | 109 |
 | Cloud Identity & Credentials (paired with `remmap iam`) | `rules/cloud-identity-credentials/` | 20 |
 | Network, DNS & BGP Infrastructure (paired with `remmap network`) | `rules/network-dns-bgp/` | 18 |
 | CI/CD & Supply Chain (paired with `remmap ci`) | `rules/cicd-supply-chain/` | 16 |
 | Containers & Kubernetes (paired with remmap-kyverno-policies) | `rules/containers-kubernetes/` | 16 |
 | Agentic Offensive Framework (AOF) Defense (ARTEX and its forks AntiFox and ScopeWeaver, CyberStrikeAI, PentAGI, HexStrike, Strix) | `rules/aof-defense/` | 18 |
-| **Total** | | **206** |
+| **Total** | | **211** |
 
 ## Related RemMap Ecosystem Tools
 
@@ -77,7 +77,7 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Zeek Plaintext SNMPv1 or SNMPv2c Community Traffic | `medium` | `test` | [`zeek_snmp_cleartext_v1_v2c_community.yml`](rules/zeek/zeek_snmp_cleartext_v1_v2c_community.yml) |
 | Zeek Shadow AI LLM Provider API TLS Egress | `medium` | `test` | [`zeek_ssl_shadow_ai_llm_egress.yml`](rules/zeek/zeek_ssl_shadow_ai_llm_egress.yml) |
 
-### AI Agents & MCP Runtime (104 rules)
+### AI Agents & MCP Runtime (109 rules)
 
 | Rule | Level | Status | File |
 | --- | --- | --- | --- |
@@ -109,6 +109,11 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Overprivileged Review-Only Subagent | `medium` | `test` | [`agent_review_subagent_privileges.yml`](rules/ai-agent-mcp/agent_review_subagent_privileges.yml) |
 | Risky Agent Tool Calls Reported in Threat Feed | `high` | `test` | [`agent_risky_agent_tool_calls.yml`](rules/ai-agent-mcp/agent_risky_agent_tool_calls.yml) |
 | Pullfrog Codex Configuration Change | `high` | `test` | [`agent_pullfrog_codex_config_write.yml`](rules/ai-agent-mcp/agent_pullfrog_codex_config_write.yml) |
+| AI Spending Spike Above Session Baseline | `medium` | `test` | [`agent_cost_spending_spike.yml`](rules/ai-agent-mcp/agent_cost_spending_spike.yml) |
+| Expensive AI Calls Repeat Without Progress | `medium` | `test` | [`agent_cost_repeated_calls_no_progress.yml`](rules/ai-agent-mcp/agent_cost_repeated_calls_no_progress.yml) |
+| Unbounded AI Model or Tool Fan-Out | `high` | `test` | [`agent_cost_unbounded_fanout.yml`](rules/ai-agent-mcp/agent_cost_unbounded_fanout.yml) |
+| Untrusted Input Controls AI Spending | `high` | `test` | [`agent_cost_untrusted_spending_control.yml`](rules/ai-agent-mcp/agent_cost_untrusted_spending_control.yml) |
+| AI Token Amplification Across Linked Calls | `medium` | `test` | [`agent_cost_token_amplification.yml`](rules/ai-agent-mcp/agent_cost_token_amplification.yml) |
 | Network Access During AI Package Installation | `medium` | `test` | [`agent_package_install_network_access.yml`](rules/ai-agent-mcp/agent_package_install_network_access.yml) |
 | Command Execution During AI Package Installation | `medium` | `test` | [`agent_package_install_command_execution.yml`](rules/ai-agent-mcp/agent_package_install_command_execution.yml) |
 | Encoded Payload During AI Package Installation | `high` | `test` | [`agent_package_install_encoded_payload.yml`](rules/ai-agent-mcp/agent_package_install_encoded_payload.yml) |
@@ -516,9 +521,25 @@ The detections also match the corresponding Splunk and Elastic SARIF ingestion e
 
 Examples are in `tests/fixtures/package_behavior_findings.json`.
 
+## AI Cost Anomaly Findings
+
+| Detection | Source | Zeek notice |
+| --- | --- | --- |
+| AI Spending Spike Above Session Baseline | [TRC032](https://github.com/remmapai/remmap/blob/main/docs/COST-ANOMALIES.md) | `RemMap::Agent_TRC032_CostSpendingSpike` |
+| Expensive AI Calls Repeat Without Progress | [TRC033](https://github.com/remmapai/remmap/blob/main/docs/COST-ANOMALIES.md) | `RemMap::Agent_TRC033_CostRepeatedCallsNoProgress` |
+| Unbounded AI Model or Tool Fan-Out | [TRC034](https://github.com/remmapai/remmap/blob/main/docs/COST-ANOMALIES.md) | `RemMap::Agent_TRC034_CostUnboundedFanout` |
+| Untrusted Input Controls AI Spending | [TRC035](https://github.com/remmapai/remmap/blob/main/docs/COST-ANOMALIES.md) | `RemMap::Agent_TRC035_CostUntrustedSpendingControl` |
+| AI Token Amplification Across Linked Calls | [TRC037](https://github.com/remmapai/remmap/blob/main/docs/COST-ANOMALIES.md) | `RemMap::Agent_TRC037_CostTokenAmplification` |
+
+Forward individual findings as JSONL, OCSF, or ECS, one event per line, from `remmap scan . --modules cost-anomalies --format jsonl`.
+
+The detections also match the corresponding Splunk and Elastic SARIF ingestion events and RemMap Zeek notices. Baselined findings are excluded.
+
+Examples are in `tests/fixtures/cost_anomaly_findings.json`.
+
 ## MITRE ATLAS and ATT&CK
 
-126 AI security detections are mapped to specific techniques in MITRE ATLAS 2026.12 and MITRE ATT&CK Enterprise 20.2. See the [searchable mapping table](mappings/README.md) or the [JSON catalog](mappings/mitre-mappings.json).
+131 AI security detections are mapped to specific techniques in MITRE ATLAS 2026.12 and MITRE ATT&CK Enterprise 20.2. See the [searchable mapping table](mappings/README.md) or the [JSON catalog](mappings/mitre-mappings.json).
 
 AI detection rules carry `atlas.aml.t…` tags alongside their `attack.t…` tags. For example, `atlas.aml.t0051.001` identifies indirect LLM prompt injection.
 

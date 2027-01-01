@@ -2945,6 +2945,111 @@
           "url": "https://attack.mitre.org/techniques/T1105/"
         }
       ]
+    },
+    {
+      "detection": "rules/ai-agent-mcp/agent_cost_spending_spike.yml",
+      "title": "AI Spending Spike Above Session Baseline",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0034",
+          "name": "Cost Harvesting",
+          "url": "https://atlas.mitre.org/techniques/AML.T0034"
+        },
+        {
+          "id": "AML.T0034.002",
+          "name": "Agentic Resource Consumption",
+          "url": "https://atlas.mitre.org/techniques/AML.T0034.002"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1499",
+          "name": "Endpoint Denial of Service",
+          "url": "https://attack.mitre.org/techniques/T1499/"
+        }
+      ]
+    },
+    {
+      "detection": "rules/ai-agent-mcp/agent_cost_repeated_calls_no_progress.yml",
+      "title": "Expensive AI Calls Repeat Without Progress",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0034.002",
+          "name": "Agentic Resource Consumption",
+          "url": "https://atlas.mitre.org/techniques/AML.T0034.002"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1499",
+          "name": "Endpoint Denial of Service",
+          "url": "https://attack.mitre.org/techniques/T1499/"
+        }
+      ]
+    },
+    {
+      "detection": "rules/ai-agent-mcp/agent_cost_unbounded_fanout.yml",
+      "title": "Unbounded AI Model or Tool Fan-Out",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0034.002",
+          "name": "Agentic Resource Consumption",
+          "url": "https://atlas.mitre.org/techniques/AML.T0034.002"
+        },
+        {
+          "id": "AML.T0029",
+          "name": "Denial of AI Service",
+          "url": "https://atlas.mitre.org/techniques/AML.T0029"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1499",
+          "name": "Endpoint Denial of Service",
+          "url": "https://attack.mitre.org/techniques/T1499/"
+        }
+      ]
+    },
+    {
+      "detection": "rules/ai-agent-mcp/agent_cost_untrusted_spending_control.yml",
+      "title": "Untrusted Input Controls AI Spending",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0034",
+          "name": "Cost Harvesting",
+          "url": "https://atlas.mitre.org/techniques/AML.T0034"
+        },
+        {
+          "id": "AML.T0034.001",
+          "name": "Resource-Intensive Queries",
+          "url": "https://atlas.mitre.org/techniques/AML.T0034.001"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1499",
+          "name": "Endpoint Denial of Service",
+          "url": "https://attack.mitre.org/techniques/T1499/"
+        }
+      ]
+    },
+    {
+      "detection": "rules/ai-agent-mcp/agent_cost_token_amplification.yml",
+      "title": "AI Token Amplification Across Linked Calls",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0034.002",
+          "name": "Agentic Resource Consumption",
+          "url": "https://atlas.mitre.org/techniques/AML.T0034.002"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1499",
+          "name": "Endpoint Denial of Service",
+          "url": "https://attack.mitre.org/techniques/T1499/"
+        }
+      ]
     }
   ]
 }
