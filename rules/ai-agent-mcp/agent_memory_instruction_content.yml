@@ -1,0 +1,59 @@
+title: Instruction-Like Content in Stored Memory
+id: fc18531b-943c-4ebf-abf3-2089d73339d8
+status: test
+description: Detects RemMap MEM001 findings. A stored memory or retrieval entry contains
+  instructions to override controls, disclose protected information, or conceal content
+  with hidden Unicode characters. Remove or quarantine the entry, verify its origin,
+  and treat retrieved memory as untrusted data. Also matches the corresponding RemMap
+  Zeek notice RemMap::Agent_MEM001_MemoryInstructionContent.
+references:
+- https://remmap.com/tools#rule-mem001
+- https://github.com/remmapai/remmap/blob/main/docs/MEMORY-AUDIT.md
+author: RemMap
+date: '2027-01-01'
+tags:
+- attack.impact
+- attack.t1565.001
+- atlas.aml.t0080.000
+- atlas.aml.t0051
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    rule_id: MEM001
+  s1_2:
+    help_uri|startswith: https://remmap.com/tools#rule-
+  s2_1:
+    rule_id: MEM001
+  s2_2:
+    scanner_vendor: RemMap
+  s3_1:
+    analytic.uid: MEM001
+  s3_2:
+    metadata.product.vendor_name: RemMap
+  s4_1:
+    finding_info.uid: MEM001
+  s4_2:
+    metadata.product.vendor_name: RemMap
+  s5_1:
+    rule.id: MEM001
+  s5_2:
+    event.module:
+    - remmap
+    - remmap.watch
+  s6_1:
+    rule.id: MEM001
+  s6_2:
+    vulnerability.scanner.vendor: RemMap
+  zeek:
+    note: RemMap::Agent_MEM001_MemoryInstructionContent
+  filter_baselined:
+  - metadata.baselined: true
+  - unmapped.baselined: true
+  condition: ((s1_1 and s1_2) or (s2_1 and s2_2) or (s3_1 and s3_2) or (s4_1 and s4_2)
+    or (s5_1 and s5_2) or (s6_1 and s6_2) or zeek) and not filter_baselined
+falsepositives:
+- An isolated development environment with equivalent compensating controls, or findings
+  forwarded from before a configuration change.
+level: high

@@ -1,0 +1,59 @@
+title: Repeated Identical Paid Tool Calls
+id: a0263d34-b187-404d-9b09-37f6918e4b40
+status: test
+description: Detects RemMap PAY006 findings. An agent trace records two or more identical
+  paid tool calls by the same agent in one session, which can cause unnecessary spending.
+  Reuse previous results where appropriate, cache paid responses, or use idempotency
+  controls to avoid duplicate charges. Also matches the corresponding RemMap Zeek
+  notice RemMap::Agent_PAY006_PaymentRepeatedPaidCalls.
+references:
+- https://remmap.com/tools#rule-pay006
+- https://github.com/remmapai/remmap/blob/main/docs/AGENT-PAYMENTS.md
+author: RemMap
+date: '2027-01-01'
+tags:
+- attack.impact
+- attack.t1499
+- atlas.aml.t0034.002
+- atlas.aml.t0053
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    rule_id: PAY006
+  s1_2:
+    help_uri|startswith: https://remmap.com/tools#rule-
+  s2_1:
+    rule_id: PAY006
+  s2_2:
+    scanner_vendor: RemMap
+  s3_1:
+    analytic.uid: PAY006
+  s3_2:
+    metadata.product.vendor_name: RemMap
+  s4_1:
+    finding_info.uid: PAY006
+  s4_2:
+    metadata.product.vendor_name: RemMap
+  s5_1:
+    rule.id: PAY006
+  s5_2:
+    event.module:
+    - remmap
+    - remmap.watch
+  s6_1:
+    rule.id: PAY006
+  s6_2:
+    vulnerability.scanner.vendor: RemMap
+  zeek:
+    note: RemMap::Agent_PAY006_PaymentRepeatedPaidCalls
+  filter_baselined:
+  - metadata.baselined: true
+  - unmapped.baselined: true
+  condition: ((s1_1 and s1_2) or (s2_1 and s2_2) or (s3_1 and s3_2) or (s4_1 and s4_2)
+    or (s5_1 and s5_2) or (s6_1 and s6_2) or zeek) and not filter_baselined
+falsepositives:
+- An intentionally repeated purchase or a retry of a paid operation that previously
+  failed.
+level: low

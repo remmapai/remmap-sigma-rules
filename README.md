@@ -2,7 +2,7 @@
 
 Open-source Sigma 2.0 detection rule pack by [RemMap](https://remmap.com) covering Zeek network & AI protocol telemetry, AI agents/MCP runtimes, cloud IAM & credentials, network/DNS/BGP infrastructure, CI/CD supply chain, and containers/Kubernetes.
 
-All **180 rules** are validated with `pySigma`, verified with positive/negative event matching tests, and compiled cleanly to **Splunk SPL**, **Elasticsearch Lucene**, and **Microsoft Sentinel KQL**.
+All **201 rules** are validated with `pySigma`, verified with positive/negative event matching tests, and compiled cleanly to **Splunk SPL**, **Elasticsearch Lucene**, and **Microsoft Sentinel KQL**.
 
 ## ARTEX User-Agent Hunting
 
@@ -15,7 +15,7 @@ Additional ARTEX hunting rules: [ARTEX Self-Declared Assessment User-Agent](rule
 ```bash
 pip install pysigma pysigma-backend-splunk pysigma-backend-elasticsearch pysigma-backend-kusto pytest pyyaml
 
-# Validate all 180 rules and export compiled SIEM query packs to dist/
+# Validate all 201 rules and export compiled SIEM query packs to dist/
 python scripts/validate_and_compile.py --export dist
 
 # Run validation, backend compilation, and positive/negative matching tests
@@ -40,13 +40,13 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Category | Directory | Rules |
 | --- | --- | ---: |
 | Zeek Network & AI Security (paired with remmap-zeek-ai-security) | `rules/zeek/` | 14 |
-| AI Agents & MCP Runtime | `rules/ai-agent-mcp/` | 78 |
+| AI Agents & MCP Runtime | `rules/ai-agent-mcp/` | 99 |
 | Cloud Identity & Credentials (paired with `remmap iam`) | `rules/cloud-identity-credentials/` | 20 |
 | Network, DNS & BGP Infrastructure (paired with `remmap network`) | `rules/network-dns-bgp/` | 18 |
 | CI/CD & Supply Chain (paired with `remmap ci`) | `rules/cicd-supply-chain/` | 16 |
 | Containers & Kubernetes (paired with remmap-kyverno-policies) | `rules/containers-kubernetes/` | 16 |
 | Agentic Offensive Framework (AOF) Defense (ARTEX and its forks AntiFox and ScopeWeaver, CyberStrikeAI, PentAGI, HexStrike, Strix) | `rules/aof-defense/` | 18 |
-| **Total** | | **180** |
+| **Total** | | **201** |
 
 ## Related RemMap Ecosystem Tools
 
@@ -77,7 +77,7 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Zeek Plaintext SNMPv1 or SNMPv2c Community Traffic | `medium` | `test` | [`zeek_snmp_cleartext_v1_v2c_community.yml`](rules/zeek/zeek_snmp_cleartext_v1_v2c_community.yml) |
 | Zeek Shadow AI LLM Provider API TLS Egress | `medium` | `test` | [`zeek_ssl_shadow_ai_llm_egress.yml`](rules/zeek/zeek_ssl_shadow_ai_llm_egress.yml) |
 
-### AI Agents & MCP Runtime (78 rules)
+### AI Agents & MCP Runtime (99 rules)
 
 | Rule | Level | Status | File |
 | --- | --- | --- | --- |
@@ -109,6 +109,27 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Overprivileged Review-Only Subagent | `medium` | `test` | [`agent_review_subagent_privileges.yml`](rules/ai-agent-mcp/agent_review_subagent_privileges.yml) |
 | Risky Agent Tool Calls Reported in Threat Feed | `high` | `test` | [`agent_risky_agent_tool_calls.yml`](rules/ai-agent-mcp/agent_risky_agent_tool_calls.yml) |
 | Pullfrog Codex Configuration Change | `high` | `test` | [`agent_pullfrog_codex_config_write.yml`](rules/ai-agent-mcp/agent_pullfrog_codex_config_write.yml) |
+| Instruction-Like Content in Stored Memory | `high` | `test` | [`agent_memory_instruction_content.yml`](rules/ai-agent-mcp/agent_memory_instruction_content.yml) |
+| Memory Entry Has No Provenance | `medium` | `test` | [`agent_memory_missing_provenance.yml`](rules/ai-agent-mcp/agent_memory_missing_provenance.yml) |
+| Unverified Memory Entry | `medium` | `test` | [`agent_memory_unverified_entry.yml`](rules/ai-agent-mcp/agent_memory_unverified_entry.yml) |
+| Stale or Expired Memory Entry | `medium` | `test` | [`agent_memory_stale_entry.yml`](rules/ai-agent-mcp/agent_memory_stale_entry.yml) |
+| Memory Retention Is Missing or Unbounded | `low` | `test` | [`agent_memory_unbounded_retention.yml`](rules/ai-agent-mcp/agent_memory_unbounded_retention.yml) |
+| Shared Memory Has No Isolation Boundary | `high` | `test` | [`agent_memory_shared_without_isolation.yml`](rules/ai-agent-mcp/agent_memory_shared_without_isolation.yml) |
+| Retrieved Content Persisted Without Review | `high` | `test` | [`agent_memory_unreviewed_retrieval_writeback.yml`](rules/ai-agent-mcp/agent_memory_unreviewed_retrieval_writeback.yml) |
+| Agent With Destructive Tools Has No Kill Switch | `medium` | `test` | [`agent_destructive_tools_no_kill_switch.yml`](rules/ai-agent-mcp/agent_destructive_tools_no_kill_switch.yml) |
+| Agent With Destructive Tools Has No Circuit Breaker | `medium` | `test` | [`agent_destructive_tools_no_circuit_breaker.yml`](rules/ai-agent-mcp/agent_destructive_tools_no_circuit_breaker.yml) |
+| Destructive Agent Tool Does Not Require Approval | `high` | `test` | [`agent_destructive_tools_no_approval.yml`](rules/ai-agent-mcp/agent_destructive_tools_no_approval.yml) |
+| Shared Service Credential Across Agents or MCP Servers | `medium` | `test` | [`agent_shared_service_credential.yml`](rules/ai-agent-mcp/agent_shared_service_credential.yml) |
+| Agent Token Delegation Without Audience or Scope Restriction | `high` | `test` | [`agent_unrestricted_token_delegation.yml`](rules/ai-agent-mcp/agent_unrestricted_token_delegation.yml) |
+| Non-Expiring or Long-Lived Agent Token | `medium` | `test` | [`agent_long_lived_token.yml`](rules/ai-agent-mcp/agent_long_lived_token.yml) |
+| Claimed Agent Identity Has No Verifiable Signature | `high` | `test` | [`agent_identity_without_signature.yml`](rules/ai-agent-mcp/agent_identity_without_signature.yml) |
+| Subagent Inherits Full Parent Credentials | `high` | `test` | [`agent_subagent_inherits_parent_credentials.yml`](rules/ai-agent-mcp/agent_subagent_inherits_parent_credentials.yml) |
+| Agent Payment Flow Has No Spending Limit | `medium` | `test` | [`agent_payment_no_spending_limit.yml`](rules/ai-agent-mcp/agent_payment_no_spending_limit.yml) |
+| Agent Payments Bypass Human Approval | `high` | `test` | [`agent_payment_approval_bypass.yml`](rules/ai-agent-mcp/agent_payment_approval_bypass.yml) |
+| Payment Signing Secret Exposed to Agent Context | `high` | `test` | [`agent_payment_signing_secret_exposure.yml`](rules/ai-agent-mcp/agent_payment_signing_secret_exposure.yml) |
+| Payment Recipient Is Not Pinned | `high` | `test` | [`agent_payment_unpinned_recipient.yml`](rules/ai-agent-mcp/agent_payment_unpinned_recipient.yml) |
+| Agent Payments Lack Network or Asset Restrictions | `medium` | `test` | [`agent_payment_unrestricted_network_asset.yml`](rules/ai-agent-mcp/agent_payment_unrestricted_network_asset.yml) |
+| Repeated Identical Paid Tool Calls | `low` | `test` | [`agent_payment_repeated_paid_calls.yml`](rules/ai-agent-mcp/agent_payment_repeated_paid_calls.yml) |
 | Coding Agent Permission Mode Bypasses Approval | `high` | `test` | [`agent_coding_agent_approval_bypass.yml`](rules/ai-agent-mcp/agent_coding_agent_approval_bypass.yml) |
 | Unrestricted Coding Agent Allowlist | `high` | `test` | [`agent_coding_agent_unrestricted_allowlist.yml`](rules/ai-agent-mcp/agent_coding_agent_unrestricted_allowlist.yml) |
 | Coding Agent Hook Executes Remote Code | `high` | `test` | [`agent_coding_agent_remote_hook.yml`](rules/ai-agent-mcp/agent_coding_agent_remote_hook.yml) |
@@ -439,9 +460,44 @@ TRC031 depends on the recorded activity; review representative traces before rem
 
 Examples are in `tests/fixtures/posture_findings.json`.
 
+## Memory, Identity, Payment, and Runtime Safeguard Findings
+
+| Detection | Source | Zeek notice |
+| --- | --- | --- |
+| Instruction-Like Content in Stored Memory | [MEM001](https://github.com/remmapai/remmap/blob/main/docs/MEMORY-AUDIT.md) | `RemMap::Agent_MEM001_MemoryInstructionContent` |
+| Memory Entry Has No Provenance | [MEM002](https://github.com/remmapai/remmap/blob/main/docs/MEMORY-AUDIT.md) | `RemMap::Agent_MEM002_MemoryMissingProvenance` |
+| Unverified Memory Entry | [MEM003](https://github.com/remmapai/remmap/blob/main/docs/MEMORY-AUDIT.md) | `RemMap::Agent_MEM003_MemoryUnverifiedEntry` |
+| Stale or Expired Memory Entry | [MEM004](https://github.com/remmapai/remmap/blob/main/docs/MEMORY-AUDIT.md) | `RemMap::Agent_MEM004_MemoryStaleEntry` |
+| Memory Retention Is Missing or Unbounded | [MEM005](https://github.com/remmapai/remmap/blob/main/docs/MEMORY-AUDIT.md) | `RemMap::Agent_MEM005_MemoryUnboundedRetention` |
+| Shared Memory Has No Isolation Boundary | [MEM006](https://github.com/remmapai/remmap/blob/main/docs/MEMORY-AUDIT.md) | `RemMap::Agent_MEM006_MemorySharedWithoutIsolation` |
+| Retrieved Content Persisted Without Review | [MEM007](https://github.com/remmapai/remmap/blob/main/docs/MEMORY-AUDIT.md) | `RemMap::Agent_MEM007_MemoryUnreviewedRetrievalWriteback` |
+| Agent With Destructive Tools Has No Kill Switch | [GRD011](https://github.com/remmapai/remmap/blob/main/docs/RUNTIME-RESPONSE-ACTIONS.md) | `RemMap::Agent_GRD011_DestructiveToolsNoKillSwitch` |
+| Agent With Destructive Tools Has No Circuit Breaker | [GRD012](https://github.com/remmapai/remmap/blob/main/docs/RUNTIME-RESPONSE-ACTIONS.md) | `RemMap::Agent_GRD012_DestructiveToolsNoCircuitBreaker` |
+| Destructive Agent Tool Does Not Require Approval | [GRD013](https://github.com/remmapai/remmap/blob/main/docs/RUNTIME-RESPONSE-ACTIONS.md) | `RemMap::Agent_GRD013_DestructiveToolsNoApproval` |
+| Shared Service Credential Across Agents or MCP Servers | [NHI001](https://github.com/remmapai/remmap/blob/main/docs/AGENT-IDENTITY.md) | `RemMap::Agent_NHI001_SharedServiceCredential` |
+| Agent Token Delegation Without Audience or Scope Restriction | [NHI002](https://github.com/remmapai/remmap/blob/main/docs/AGENT-IDENTITY.md) | `RemMap::Agent_NHI002_UnrestrictedTokenDelegation` |
+| Non-Expiring or Long-Lived Agent Token | [NHI003](https://github.com/remmapai/remmap/blob/main/docs/AGENT-IDENTITY.md) | `RemMap::Agent_NHI003_LongLivedToken` |
+| Claimed Agent Identity Has No Verifiable Signature | [NHI004](https://github.com/remmapai/remmap/blob/main/docs/AGENT-IDENTITY.md) | `RemMap::Agent_NHI004_IdentityWithoutSignature` |
+| Subagent Inherits Full Parent Credentials | [NHI005](https://github.com/remmapai/remmap/blob/main/docs/AGENT-IDENTITY.md) | `RemMap::Agent_NHI005_SubagentInheritsParentCredentials` |
+| Agent Payment Flow Has No Spending Limit | [PAY001](https://github.com/remmapai/remmap/blob/main/docs/AGENT-PAYMENTS.md) | `RemMap::Agent_PAY001_PaymentNoSpendingLimit` |
+| Agent Payments Bypass Human Approval | [PAY002](https://github.com/remmapai/remmap/blob/main/docs/AGENT-PAYMENTS.md) | `RemMap::Agent_PAY002_PaymentApprovalBypass` |
+| Payment Signing Secret Exposed to Agent Context | [PAY003](https://github.com/remmapai/remmap/blob/main/docs/AGENT-PAYMENTS.md) | `RemMap::Agent_PAY003_PaymentSigningSecretExposure` |
+| Payment Recipient Is Not Pinned | [PAY004](https://github.com/remmapai/remmap/blob/main/docs/AGENT-PAYMENTS.md) | `RemMap::Agent_PAY004_PaymentUnpinnedRecipient` |
+| Agent Payments Lack Network or Asset Restrictions | [PAY005](https://github.com/remmapai/remmap/blob/main/docs/AGENT-PAYMENTS.md) | `RemMap::Agent_PAY005_PaymentUnrestrictedNetworkAsset` |
+| Repeated Identical Paid Tool Calls | [PAY006](https://github.com/remmapai/remmap/blob/main/docs/AGENT-PAYMENTS.md) | `RemMap::Agent_PAY006_PaymentRepeatedPaidCalls` |
+
+Forward individual findings as JSONL, OCSF, or ECS, one event per line, from these RemMap scans:
+
+- `remmap scan . --modules memory,response-actions,agent-identity --format jsonl`
+- `remmap scan . --only agent_payments --format jsonl`
+
+The detections also match the corresponding Splunk and Elastic SARIF ingestion events and RemMap Zeek notices. Baselined findings are excluded.
+
+Examples are in `tests/fixtures/memory_identity_findings.json`.
+
 ## MITRE ATLAS and ATT&CK
 
-100 AI security detections are mapped to specific techniques in MITRE ATLAS 2026.12 and MITRE ATT&CK Enterprise 20.2. See the [searchable mapping table](mappings/README.md) or the [JSON catalog](mappings/mitre-mappings.json).
+121 AI security detections are mapped to specific techniques in MITRE ATLAS 2026.12 and MITRE ATT&CK Enterprise 20.2. See the [searchable mapping table](mappings/README.md) or the [JSON catalog](mappings/mitre-mappings.json).
 
 AI detection rules carry `atlas.aml.t…` tags alongside their `attack.t…` tags. For example, `atlas.aml.t0051.001` identifies indirect LLM prompt injection.
 

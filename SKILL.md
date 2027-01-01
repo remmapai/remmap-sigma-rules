@@ -17,7 +17,7 @@ pytest -v
 
 ## Categories
 - `rules/zeek/` (14 rules): Zeek HTTP/SSL/DNS/Conn/SNMP telemetry and RemMap Zeek notices
-- `rules/ai-agent-mcp/` (78 rules): AI agent, MCP runtime, and local LLM gateway security
+- `rules/ai-agent-mcp/` (99 rules): AI agent, MCP runtime, and local LLM gateway security
 - `rules/cloud-identity-credentials/` (20 rules): AWS CloudTrail, GCP Audit, Azure Entra/Activity IAM, and secret stores
 - `rules/network-dns-bgp/` (18 rules): Router/switch syslog, DNS/DNSSEC, BGP/RPKI, OSPF, AAA/SNMP, and firewall posture
 - `rules/cicd-supply-chain/` (16 rules): CI/CD runners, GitHub/GitLab audit, workflows, and package hooks
