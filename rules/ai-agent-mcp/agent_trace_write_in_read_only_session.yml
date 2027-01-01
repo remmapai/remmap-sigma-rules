@@ -1,0 +1,59 @@
+title: Agent Write Action in Read-Only Session
+id: 32878f97-c196-46f4-9b8f-aff85d994268
+status: test
+description: Detects RemMap TRC028 findings. An agent session declared as read-only
+  records a tool call that modifies data or sends data through a mutating operation.
+  Enforce read-only permissions at the tool gateway and require a separately authorized
+  session for write operations. Also matches the corresponding RemMap Zeek notice
+  RemMap::Agent_TRC028_TraceWriteInReadOnlySession.
+references:
+- https://remmap.com/tools#rule-trc028
+- https://github.com/remmapai/remmap/blob/main/docs/TRACE-SESSION-INTENT.md
+author: RemMap
+date: '2027-01-01'
+tags:
+- attack.impact
+- attack.t1565
+- atlas.aml.t0053
+- atlas.aml.t0101
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    rule_id: TRC028
+  s1_2:
+    help_uri|startswith: https://remmap.com/tools#rule-
+  s2_1:
+    rule_id: TRC028
+  s2_2:
+    scanner_vendor: RemMap
+  s3_1:
+    analytic.uid: TRC028
+  s3_2:
+    metadata.product.vendor_name: RemMap
+  s4_1:
+    finding_info.uid: TRC028
+  s4_2:
+    metadata.product.vendor_name: RemMap
+  s5_1:
+    rule.id: TRC028
+  s5_2:
+    event.module:
+    - remmap
+    - remmap.watch
+  s6_1:
+    rule.id: TRC028
+  s6_2:
+    vulnerability.scanner.vendor: RemMap
+  zeek:
+    note: RemMap::Agent_TRC028_TraceWriteInReadOnlySession
+  filter_baselined:
+  - metadata.baselined: true
+  - unmapped.baselined: true
+  condition: ((s1_1 and s1_2) or (s2_1 and s2_2) or (s3_1 and s3_2) or (s4_1 and s4_2)
+    or (s5_1 and s5_2) or (s6_1 and s6_2) or zeek) and not filter_baselined
+falsepositives:
+- A session policy that is narrower than the intended task, or a forwarded record
+  from an earlier session.
+level: high

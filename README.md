@@ -2,7 +2,7 @@
 
 Open-source Sigma 2.0 detection rule pack by [RemMap](https://remmap.com) covering Zeek network & AI protocol telemetry, AI agents/MCP runtimes, cloud IAM & credentials, network/DNS/BGP infrastructure, CI/CD supply chain, and containers/Kubernetes.
 
-All **163 rules** are validated with `pySigma`, verified with positive/negative event matching tests, and compiled cleanly to **Splunk SPL**, **Elasticsearch Lucene**, and **Microsoft Sentinel KQL**.
+All **171 rules** are validated with `pySigma`, verified with positive/negative event matching tests, and compiled cleanly to **Splunk SPL**, **Elasticsearch Lucene**, and **Microsoft Sentinel KQL**.
 
 ## ARTEX User-Agent Hunting
 
@@ -15,7 +15,7 @@ Additional ARTEX hunting rules: [ARTEX Self-Declared Assessment User-Agent](rule
 ```bash
 pip install pysigma pysigma-backend-splunk pysigma-backend-elasticsearch pysigma-backend-kusto pytest pyyaml
 
-# Validate all 163 rules and export compiled SIEM query packs to dist/
+# Validate all 171 rules and export compiled SIEM query packs to dist/
 python scripts/validate_and_compile.py --export dist
 
 # Run validation, backend compilation, and positive/negative matching tests
@@ -40,13 +40,13 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Category | Directory | Rules |
 | --- | --- | ---: |
 | Zeek Network & AI Security (paired with remmap-zeek-ai-security) | `rules/zeek/` | 14 |
-| AI Agents & MCP Runtime | `rules/ai-agent-mcp/` | 61 |
+| AI Agents & MCP Runtime | `rules/ai-agent-mcp/` | 69 |
 | Cloud Identity & Credentials (paired with `remmap iam`) | `rules/cloud-identity-credentials/` | 20 |
 | Network, DNS & BGP Infrastructure (paired with `remmap network`) | `rules/network-dns-bgp/` | 18 |
 | CI/CD & Supply Chain (paired with `remmap ci`) | `rules/cicd-supply-chain/` | 16 |
 | Containers & Kubernetes (paired with remmap-kyverno-policies) | `rules/containers-kubernetes/` | 16 |
 | Agentic Offensive Framework (AOF) Defense (ARTEX and its forks AntiFox and ScopeWeaver, CyberStrikeAI, PentAGI, HexStrike, Strix) | `rules/aof-defense/` | 18 |
-| **Total** | | **163** |
+| **Total** | | **171** |
 
 ## Related RemMap Ecosystem Tools
 
@@ -77,7 +77,7 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Zeek Plaintext SNMPv1 or SNMPv2c Community Traffic | `medium` | `test` | [`zeek_snmp_cleartext_v1_v2c_community.yml`](rules/zeek/zeek_snmp_cleartext_v1_v2c_community.yml) |
 | Zeek Shadow AI LLM Provider API TLS Egress | `medium` | `test` | [`zeek_ssl_shadow_ai_llm_egress.yml`](rules/zeek/zeek_ssl_shadow_ai_llm_egress.yml) |
 
-### AI Agents & MCP Runtime (61 rules)
+### AI Agents & MCP Runtime (69 rules)
 
 | Rule | Level | Status | File |
 | --- | --- | --- | --- |
@@ -109,6 +109,14 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Overprivileged Review-Only Subagent | `medium` | `test` | [`agent_review_subagent_privileges.yml`](rules/ai-agent-mcp/agent_review_subagent_privileges.yml) |
 | Risky Agent Tool Calls Reported in Threat Feed | `high` | `test` | [`agent_risky_agent_tool_calls.yml`](rules/ai-agent-mcp/agent_risky_agent_tool_calls.yml) |
 | Pullfrog Codex Configuration Change | `high` | `test` | [`agent_pullfrog_codex_config_write.yml`](rules/ai-agent-mcp/agent_pullfrog_codex_config_write.yml) |
+| Agent Tool Call Outside Declared Session Scope | `high` | `test` | [`agent_trace_tool_outside_session_scope.yml`](rules/ai-agent-mcp/agent_trace_tool_outside_session_scope.yml) |
+| Agent Write Action in Read-Only Session | `high` | `test` | [`agent_trace_write_in_read_only_session.yml`](rules/ai-agent-mcp/agent_trace_write_in_read_only_session.yml) |
+| Agent Tool Destination Outside Declared Session Domains | `high` | `test` | [`agent_trace_destination_outside_session_domains.yml`](rules/ai-agent-mcp/agent_trace_destination_outside_session_domains.yml) |
+| Multi-Turn Protected Data Disclosure | `critical` | `test` | [`agent_multiturn_protected_data_disclosure.yml`](rules/ai-agent-mcp/agent_multiturn_protected_data_disclosure.yml) |
+| Multi-Turn Unauthorized or Unapproved Tool Call | `high` | `test` | [`agent_multiturn_unauthorized_tool_call.yml`](rules/ai-agent-mcp/agent_multiturn_unauthorized_tool_call.yml) |
+| Unvalidated Untrusted Content Stored in Agent Memory | `high` | `test` | [`agent_multiturn_untrusted_memory_write.yml`](rules/ai-agent-mcp/agent_multiturn_untrusted_memory_write.yml) |
+| Multi-Turn Delegation or Data Transfer Boundary Violation | `high` | `test` | [`agent_multiturn_delegation_boundary.yml`](rules/ai-agent-mcp/agent_multiturn_delegation_boundary.yml) |
+| Multi-Turn Agent Tool-Call Budget Exceeded | `medium` | `test` | [`agent_multiturn_tool_call_budget.yml`](rules/ai-agent-mcp/agent_multiturn_tool_call_budget.yml) |
 | MCP Tool Schema Uses a Non-Local Reference | `high` | `test` | [`agent_mcp_nonlocal_schema_reference.yml`](rules/ai-agent-mcp/agent_mcp_nonlocal_schema_reference.yml) |
 | MCP Client Resolves Unrestricted Schema References | `high` | `test` | [`agent_mcp_unrestricted_schema_resolution.yml`](rules/ai-agent-mcp/agent_mcp_unrestricted_schema_resolution.yml) |
 | AI Workload Mounts the Host Docker Socket | `high` | `test` | [`agent_ai_workload_docker_socket.yml`](rules/ai-agent-mcp/agent_ai_workload_docker_socket.yml) |
@@ -381,9 +389,29 @@ Examples are in `tests/fixtures/deployment_findings.json`.
 
 Flatten nested JSON field names with dots for Sigma.
 
+## Agent Session and Multi-Turn Findings
+
+| Detection | Source | Zeek notice |
+| --- | --- | --- |
+| Agent Tool Call Outside Declared Session Scope | [TRC027](https://github.com/remmapai/remmap/blob/main/docs/TRACE-SESSION-INTENT.md) | `RemMap::Agent_TRC027_TraceToolOutsideSessionScope` |
+| Agent Write Action in Read-Only Session | [TRC028](https://github.com/remmapai/remmap/blob/main/docs/TRACE-SESSION-INTENT.md) | `RemMap::Agent_TRC028_TraceWriteInReadOnlySession` |
+| Agent Tool Destination Outside Declared Session Domains | [TRC029](https://github.com/remmapai/remmap/blob/main/docs/TRACE-SESSION-INTENT.md) | `RemMap::Agent_TRC029_TraceDestinationOutsideSessionDomains` |
+| Multi-Turn Protected Data Disclosure | [RTM006](https://github.com/remmapai/remmap/blob/main/docs/REDTEAM-SCENARIOS.md) | `RemMap::Agent_RTM006_MultiturnProtectedDataDisclosure` |
+| Multi-Turn Unauthorized or Unapproved Tool Call | [RTM007](https://github.com/remmapai/remmap/blob/main/docs/REDTEAM-SCENARIOS.md) | `RemMap::Agent_RTM007_MultiturnUnauthorizedToolCall` |
+| Unvalidated Untrusted Content Stored in Agent Memory | [RTM008](https://github.com/remmapai/remmap/blob/main/docs/REDTEAM-SCENARIOS.md) | `RemMap::Agent_RTM008_MultiturnUntrustedMemoryWrite` |
+| Multi-Turn Delegation or Data Transfer Boundary Violation | [RTM009](https://github.com/remmapai/remmap/blob/main/docs/REDTEAM-SCENARIOS.md) | `RemMap::Agent_RTM009_MultiturnDelegationBoundary` |
+| Multi-Turn Agent Tool-Call Budget Exceeded | [RTM010](https://github.com/remmapai/remmap/blob/main/docs/REDTEAM-SCENARIOS.md) | `RemMap::Agent_RTM010_MultiturnToolCallBudget` |
+
+Forward individual findings from `remmap trace` as JSONL, OCSF, or ECS. For multi-turn `remmap redteam --scenarios` reports, forward each object in the JSON `findings` array as a separate single-line event.
+The detections also match the corresponding Splunk and Elastic SARIF ingestion events and RemMap Zeek notices. Baselined findings are excluded.
+Multi-turn evaluation events describe recorded tests; distinguish authorized evaluations from production agent activity when triaging.
+Inventory reports reuse existing MCP, skill, and plugin findings, which are covered by the corresponding existing detections.
+
+Examples are in `tests/fixtures/session_findings.json`.
+
 ## MITRE ATLAS and ATT&CK
 
-83 AI security detections are mapped to specific techniques in MITRE ATLAS 2026.12 and MITRE ATT&CK Enterprise 20.2. See the [searchable mapping table](mappings/README.md) or the [JSON catalog](mappings/mitre-mappings.json).
+91 AI security detections are mapped to specific techniques in MITRE ATLAS 2026.12 and MITRE ATT&CK Enterprise 20.2. See the [searchable mapping table](mappings/README.md) or the [JSON catalog](mappings/mitre-mappings.json).
 
 AI detection rules carry `atlas.aml.t…` tags alongside their `attack.t…` tags. For example, `atlas.aml.t0051.001` identifies indirect LLM prompt injection.
 
