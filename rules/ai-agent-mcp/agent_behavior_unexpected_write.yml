@@ -1,0 +1,57 @@
+title: Agent Write Action Outside Learned Behavior
+id: 11088d6c-f957-43b7-8e0a-b94406da8fdc
+status: test
+description: Detects RemMap BHV003 findings. A tool records a write action, although
+  the same tool only performed other actions in the agent's reviewed reference sessions.
+  Review the recorded change and require approval before allowing the agent to perform
+  new write actions. Also matches the corresponding RemMap Zeek notice RemMap::Agent_BHV003_BehaviorUnexpectedWrite.
+references:
+- https://remmap.com/tools#rule-bhv003
+- https://github.com/remmapai/remmap/blob/main/docs/BEHAVIOR-BASELINE.md
+author: RemMap
+date: '2027-01-02'
+tags:
+- attack.impact
+- attack.t1565.001
+- atlas.aml.t0053
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    rule_id: BHV003
+  s1_2:
+    help_uri|startswith: https://remmap.com/tools#rule-
+  s2_1:
+    rule_id: BHV003
+  s2_2:
+    scanner_vendor: RemMap
+  s3_1:
+    analytic.uid: BHV003
+  s3_2:
+    metadata.product.vendor_name: RemMap
+  s4_1:
+    finding_info.uid: BHV003
+  s4_2:
+    metadata.product.vendor_name: RemMap
+  s5_1:
+    rule.id: BHV003
+  s5_2:
+    event.module:
+    - remmap
+    - remmap.watch
+  s6_1:
+    rule.id: BHV003
+  s6_2:
+    vulnerability.scanner.vendor: RemMap
+  zeek:
+    note: RemMap::Agent_BHV003_BehaviorUnexpectedWrite
+  filter_baselined:
+  - metadata.baselined: true
+  - unmapped.baselined: true
+  condition: ((s1_1 and s1_2) or (s2_1 and s2_2) or (s3_1 and s3_2) or (s4_1 and s4_2)
+    or (s5_1 and s5_2) or (s6_1 and s6_2) or zeek) and not filter_baselined
+falsepositives:
+- A newly authorized task, tool, or destination that is not yet represented in the
+  agent's reviewed behavior baseline.
+level: medium

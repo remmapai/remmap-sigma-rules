@@ -2,7 +2,7 @@
 
 Open-source Sigma 2.0 detection rule pack by [RemMap](https://remmap.com) covering Zeek network & AI protocol telemetry, AI agents/MCP runtimes, cloud IAM & credentials, network/DNS/BGP infrastructure, CI/CD supply chain, and containers/Kubernetes.
 
-All **228 rules** are validated with `pySigma`, verified with positive/negative event matching tests, and compiled cleanly to **Splunk SPL**, **Elasticsearch Lucene**, and **Microsoft Sentinel KQL**.
+All **256 rules** are validated with `pySigma`, verified with positive/negative event matching tests, and compiled cleanly to **Splunk SPL**, **Elasticsearch Lucene**, and **Microsoft Sentinel KQL**.
 
 ## ARTEX User-Agent Hunting
 
@@ -15,7 +15,7 @@ Additional ARTEX hunting rules: [ARTEX Self-Declared Assessment User-Agent](rule
 ```bash
 pip install pysigma pysigma-backend-splunk pysigma-backend-elasticsearch pysigma-backend-kusto pytest pyyaml
 
-# Validate all 228 rules and export compiled SIEM query packs to dist/
+# Validate all 256 rules and export compiled SIEM query packs to dist/
 python scripts/validate_and_compile.py --export dist
 
 # Run validation, backend compilation, and positive/negative matching tests
@@ -40,13 +40,13 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Category | Directory | Rules |
 | --- | --- | ---: |
 | Zeek Network & AI Security (paired with remmap-zeek-ai-security) | `rules/zeek/` | 14 |
-| AI Agents & MCP Runtime | `rules/ai-agent-mcp/` | 126 |
+| AI Agents & MCP Runtime | `rules/ai-agent-mcp/` | 154 |
 | Cloud Identity & Credentials (paired with `remmap iam`) | `rules/cloud-identity-credentials/` | 20 |
 | Network, DNS & BGP Infrastructure (paired with `remmap network`) | `rules/network-dns-bgp/` | 18 |
 | CI/CD & Supply Chain (paired with `remmap ci`) | `rules/cicd-supply-chain/` | 16 |
 | Containers & Kubernetes (paired with remmap-kyverno-policies) | `rules/containers-kubernetes/` | 16 |
 | Agentic Offensive Framework (AOF) Defense (ARTEX and its forks AntiFox and ScopeWeaver, CyberStrikeAI, PentAGI, HexStrike, Strix) | `rules/aof-defense/` | 18 |
-| **Total** | | **228** |
+| **Total** | | **256** |
 
 ## Related RemMap Ecosystem Tools
 
@@ -77,7 +77,7 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Zeek Plaintext SNMPv1 or SNMPv2c Community Traffic | `medium` | `test` | [`zeek_snmp_cleartext_v1_v2c_community.yml`](rules/zeek/zeek_snmp_cleartext_v1_v2c_community.yml) |
 | Zeek Shadow AI LLM Provider API TLS Egress | `medium` | `test` | [`zeek_ssl_shadow_ai_llm_egress.yml`](rules/zeek/zeek_ssl_shadow_ai_llm_egress.yml) |
 
-### AI Agents & MCP Runtime (126 rules)
+### AI Agents & MCP Runtime (154 rules)
 
 | Rule | Level | Status | File |
 | --- | --- | --- | --- |
@@ -109,6 +109,34 @@ sigma convert -t kusto rules/cloud-identity-credentials/
 | Overprivileged Review-Only Subagent | `medium` | `test` | [`agent_review_subagent_privileges.yml`](rules/ai-agent-mcp/agent_review_subagent_privileges.yml) |
 | Risky Agent Tool Calls Reported in Threat Feed | `high` | `test` | [`agent_risky_agent_tool_calls.yml`](rules/ai-agent-mcp/agent_risky_agent_tool_calls.yml) |
 | Pullfrog Codex Configuration Change | `high` | `test` | [`agent_pullfrog_codex_config_write.yml`](rules/ai-agent-mcp/agent_pullfrog_codex_config_write.yml) |
+| Agent Uses Tool Outside Learned Behavior | `medium` | `test` | [`agent_behavior_unexpected_tool.yml`](rules/ai-agent-mcp/agent_behavior_unexpected_tool.yml) |
+| Agent Contacts Destination Outside Learned Behavior | `medium` | `test` | [`agent_behavior_unexpected_destination.yml`](rules/ai-agent-mcp/agent_behavior_unexpected_destination.yml) |
+| Agent Write Action Outside Learned Behavior | `medium` | `test` | [`agent_behavior_unexpected_write.yml`](rules/ai-agent-mcp/agent_behavior_unexpected_write.yml) |
+| Agent Session Exceeds Learned Tool-Call Volume | `low` | `test` | [`agent_behavior_excessive_tool_calls.yml`](rules/ai-agent-mcp/agent_behavior_excessive_tool_calls.yml) |
+| Missing or Unsafe Semantic Cache Similarity Threshold | `medium` | `test` | [`agent_semantic_cache_unsafe_threshold.yml`](rules/ai-agent-mcp/agent_semantic_cache_unsafe_threshold.yml) |
+| LLM Cache Key Missing Context or Isolation Scope | `high` | `test` | [`agent_cache_missing_isolation.yml`](rules/ai-agent-mcp/agent_cache_missing_isolation.yml) |
+| LLM Response Cache Without Expiration or Invalidation | `medium` | `test` | [`agent_cache_missing_expiration.yml`](rules/ai-agent-mcp/agent_cache_missing_expiration.yml) |
+| Secrets Stored in LLM Response Cache | `high` | `test` | [`agent_cache_stores_secrets.yml`](rules/ai-agent-mcp/agent_cache_stores_secrets.yml) |
+| Tool Side Effects Stored in LLM Response Cache | `high` | `test` | [`agent_cache_tool_side_effects.yml`](rules/ai-agent-mcp/agent_cache_tool_side_effects.yml) |
+| Agent Handoff or Shared Task Missing Signature | `high` | `test` | [`agent_handoff_missing_signature.yml`](rules/ai-agent-mcp/agent_handoff_missing_signature.yml) |
+| Unverified or Insecure Agent Handoff Signature | `high` | `test` | [`agent_handoff_unverified_signature.yml`](rules/ai-agent-mcp/agent_handoff_unverified_signature.yml) |
+| Agent Handoff Missing Replay Protection | `medium` | `test` | [`agent_handoff_missing_replay_protection.yml`](rules/ai-agent-mcp/agent_handoff_missing_replay_protection.yml) |
+| Agent Audit Log or Ledger Without Hash Chaining | `medium` | `test` | [`agent_handoff_audit_log_without_chain.yml`](rules/ai-agent-mcp/agent_handoff_audit_log_without_chain.yml) |
+| Agent Memory or Handoff Store Writable by Any Agent | `high` | `test` | [`agent_shared_agent_store_unrestricted_write.yml`](rules/ai-agent-mcp/agent_shared_agent_store_unrestricted_write.yml) |
+| Unreviewed Agent Self-Modification | `high` | `test` | [`agent_unreviewed_agent_self_modification.yml`](rules/ai-agent-mcp/agent_unreviewed_agent_self_modification.yml) |
+| Unbounded Agent Self-Improvement Loop | `medium` | `test` | [`agent_unbounded_agent_self_improvement.yml`](rules/ai-agent-mcp/agent_unbounded_agent_self_improvement.yml) |
+| Agent Can Grant Itself Permissions | `high` | `test` | [`agent_self_granted_permissions.yml`](rules/ai-agent-mcp/agent_self_granted_permissions.yml) |
+| Automatic Merge of Self-Generated Agent Changes | `high` | `test` | [`agent_automatic_merge_agent_changes.yml`](rules/ai-agent-mcp/agent_automatic_merge_agent_changes.yml) |
+| Independent Agent Tool Calls Executed Serially | `low` | `test` | [`agent_serial_independent_tool_calls.yml`](rules/ai-agent-mcp/agent_serial_independent_tool_calls.yml) |
+| Cumulative Agent Latency Concentrated in One Operation | `low` | `test` | [`agent_concentrated_agent_latency.yml`](rules/ai-agent-mcp/agent_concentrated_agent_latency.yml) |
+| Repeated Agent Failures with a Shared Cause | `low` | `test` | [`agent_repeated_agent_failures.yml`](rules/ai-agent-mcp/agent_repeated_agent_failures.yml) |
+| Unhandled Tool Error Forwarded to a Model | `low` | `test` | [`agent_forwarded_unhandled_tool_error.yml`](rules/ai-agent-mcp/agent_forwarded_unhandled_tool_error.yml) |
+| Tail Latency in Repeated Agent Operations | `low` | `test` | [`agent_tail_latency.yml`](rules/ai-agent-mcp/agent_tail_latency.yml) |
+| Configured Agent Fallback Did Not Trigger | `low` | `test` | [`agent_fallback_not_triggered.yml`](rules/ai-agent-mcp/agent_fallback_not_triggered.yml) |
+| Full File Delivered After a Small Change | `low` | `test` | [`agent_whole_file_after_small_change.yml`](rules/ai-agent-mcp/agent_whole_file_after_small_change.yml) |
+| Unchanged File Repeatedly Delivered to Context | `low` | `test` | [`agent_repeated_unchanged_file_context.yml`](rules/ai-agent-mcp/agent_repeated_unchanged_file_context.yml) |
+| Large File Delivered for a Localized Task | `low` | `test` | [`agent_large_file_for_localized_task.yml`](rules/ai-agent-mcp/agent_large_file_for_localized_task.yml) |
+| Coding Agent Configured to Always Deliver Whole Files | `low` | `test` | [`agent_configured_whole_file_context.yml`](rules/ai-agent-mcp/agent_configured_whole_file_context.yml) |
 | MCP Tool-List Drift Detected (Unexpected Tool Added or Removed) | `critical` | `test` | [`agent_mcp_tool_inventory_drift.yml`](rules/ai-agent-mcp/agent_mcp_tool_inventory_drift.yml) |
 | MCP Tool Definition or Schema Mutated (Rug-Pull Risk) | `critical` | `test` | [`agent_mcp_tool_definition_drift.yml`](rules/ai-agent-mcp/agent_mcp_tool_definition_drift.yml) |
 | MCP Tool Lockfile Missing, Invalid, or Unverifiable | `critical` | `test` | [`agent_mcp_tool_lockfile_unverifiable.yml`](rules/ai-agent-mcp/agent_mcp_tool_lockfile_unverifiable.yml) |
@@ -599,9 +627,48 @@ The JSON report from `remmap mcp lock --check --format json` uses a different st
 
 Examples are in `tests/fixtures/tool_drift_findings.json`.
 
+## Agent Behavior, Cache Security, Governance, and Optimization
+
+| Detection | Source | Zeek notice |
+| --- | --- | --- |
+| Agent Uses Tool Outside Learned Behavior | [BHV001](https://github.com/remmapai/remmap/blob/main/docs/BEHAVIOR-BASELINE.md) | `RemMap::Agent_BHV001_BehaviorUnexpectedTool` |
+| Agent Contacts Destination Outside Learned Behavior | [BHV002](https://github.com/remmapai/remmap/blob/main/docs/BEHAVIOR-BASELINE.md) | `RemMap::Agent_BHV002_BehaviorUnexpectedDestination` |
+| Agent Write Action Outside Learned Behavior | [BHV003](https://github.com/remmapai/remmap/blob/main/docs/BEHAVIOR-BASELINE.md) | `RemMap::Agent_BHV003_BehaviorUnexpectedWrite` |
+| Agent Session Exceeds Learned Tool-Call Volume | [BHV004](https://github.com/remmapai/remmap/blob/main/docs/BEHAVIOR-BASELINE.md) | `RemMap::Agent_BHV004_BehaviorExcessiveToolCalls` |
+| Missing or Unsafe Semantic Cache Similarity Threshold | [SMC002](https://github.com/remmapai/remmap/blob/main/docs/SEMANTIC-CACHE.md) | `RemMap::Agent_SMC002_SemanticCacheUnsafeThreshold` |
+| LLM Cache Key Missing Context or Isolation Scope | [SMC003](https://github.com/remmapai/remmap/blob/main/docs/SEMANTIC-CACHE.md) | `RemMap::Agent_SMC003_CacheMissingIsolation` |
+| LLM Response Cache Without Expiration or Invalidation | [SMC004](https://github.com/remmapai/remmap/blob/main/docs/SEMANTIC-CACHE.md) | `RemMap::Agent_SMC004_CacheMissingExpiration` |
+| Secrets Stored in LLM Response Cache | [SMC005](https://github.com/remmapai/remmap/blob/main/docs/SEMANTIC-CACHE.md) | `RemMap::Agent_SMC005_CacheStoresSecrets` |
+| Tool Side Effects Stored in LLM Response Cache | [SMC006](https://github.com/remmapai/remmap/blob/main/docs/SEMANTIC-CACHE.md) | `RemMap::Agent_SMC006_CacheToolSideEffects` |
+| Agent Handoff or Shared Task Missing Signature | [HND001](https://github.com/remmapai/remmap/blob/main/docs/SIGNED-HANDOFFS.md) | `RemMap::Agent_HND001_HandoffMissingSignature` |
+| Unverified or Insecure Agent Handoff Signature | [HND002](https://github.com/remmapai/remmap/blob/main/docs/SIGNED-HANDOFFS.md) | `RemMap::Agent_HND002_HandoffUnverifiedSignature` |
+| Agent Handoff Missing Replay Protection | [HND003](https://github.com/remmapai/remmap/blob/main/docs/SIGNED-HANDOFFS.md) | `RemMap::Agent_HND003_HandoffMissingReplayProtection` |
+| Agent Audit Log or Ledger Without Hash Chaining | [HND004](https://github.com/remmapai/remmap/blob/main/docs/SIGNED-HANDOFFS.md) | `RemMap::Agent_HND004_HandoffAuditLogWithoutChain` |
+| Agent Memory or Handoff Store Writable by Any Agent | [HND005](https://github.com/remmapai/remmap/blob/main/docs/SIGNED-HANDOFFS.md) | `RemMap::Agent_HND005_SharedAgentStoreUnrestrictedWrite` |
+| Unreviewed Agent Self-Modification | [SLF001](https://github.com/remmapai/remmap/blob/main/docs/SELF-IMPROVEMENT.md) | `RemMap::Agent_SLF001_UnreviewedAgentSelfModification` |
+| Unbounded Agent Self-Improvement Loop | [SLF002](https://github.com/remmapai/remmap/blob/main/docs/SELF-IMPROVEMENT.md) | `RemMap::Agent_SLF002_UnboundedAgentSelfImprovement` |
+| Agent Can Grant Itself Permissions | [SLF003](https://github.com/remmapai/remmap/blob/main/docs/SELF-IMPROVEMENT.md) | `RemMap::Agent_SLF003_SelfGrantedPermissions` |
+| Automatic Merge of Self-Generated Agent Changes | [SLF004](https://github.com/remmapai/remmap/blob/main/docs/SELF-IMPROVEMENT.md) | `RemMap::Agent_SLF004_AutomaticMergeAgentChanges` |
+| Independent Agent Tool Calls Executed Serially | [TRJ001](https://github.com/remmapai/remmap/blob/main/docs/TRAJECTORY-ANALYSIS.md) | `RemMap::Agent_TRJ001_SerialIndependentToolCalls` |
+| Cumulative Agent Latency Concentrated in One Operation | [TRJ002](https://github.com/remmapai/remmap/blob/main/docs/TRAJECTORY-ANALYSIS.md) | `RemMap::Agent_TRJ002_ConcentratedAgentLatency` |
+| Repeated Agent Failures with a Shared Cause | [TRJ003](https://github.com/remmapai/remmap/blob/main/docs/TRAJECTORY-ANALYSIS.md) | `RemMap::Agent_TRJ003_RepeatedAgentFailures` |
+| Unhandled Tool Error Forwarded to a Model | [TRJ004](https://github.com/remmapai/remmap/blob/main/docs/TRAJECTORY-ANALYSIS.md) | `RemMap::Agent_TRJ004_ForwardedUnhandledToolError` |
+| Tail Latency in Repeated Agent Operations | [TRJ005](https://github.com/remmapai/remmap/blob/main/docs/TRAJECTORY-ANALYSIS.md) | `RemMap::Agent_TRJ005_TailLatency` |
+| Configured Agent Fallback Did Not Trigger | [TRJ006](https://github.com/remmapai/remmap/blob/main/docs/TRAJECTORY-ANALYSIS.md) | `RemMap::Agent_TRJ006_FallbackNotTriggered` |
+| Full File Delivered After a Small Change | [CTD001](https://github.com/remmapai/remmap/blob/main/docs/CONTEXT-DELIVERY.md) | `RemMap::Agent_CTD001_WholeFileAfterSmallChange` |
+| Unchanged File Repeatedly Delivered to Context | [CTD002](https://github.com/remmapai/remmap/blob/main/docs/CONTEXT-DELIVERY.md) | `RemMap::Agent_CTD002_RepeatedUnchangedFileContext` |
+| Large File Delivered for a Localized Task | [CTD003](https://github.com/remmapai/remmap/blob/main/docs/CONTEXT-DELIVERY.md) | `RemMap::Agent_CTD003_LargeFileForLocalizedTask` |
+| Coding Agent Configured to Always Deliver Whole Files | [CTD004](https://github.com/remmapai/remmap/blob/main/docs/CONTEXT-DELIVERY.md) | `RemMap::Agent_CTD004_ConfiguredWholeFileContext` |
+
+Forward individual findings as JSONL, OCSF, or ECS, one event per line, from `remmap scan traces/ --modules behavior-baseline,semantic-cache,signed-handoffs,self-improvement,trajectory-analysis,context-delivery --format jsonl`. These optional modules must be enabled explicitly. The behavior-baseline module requires a baseline learned from reviewed reference sessions; see its linked documentation.
+
+TRJ and CTD detections are low-severity optimization events and have no attack mappings. The security detections include MITRE ATT&CK and ATLAS mappings. All of these detections also match the corresponding Splunk and Elastic SARIF ingestion events and RemMap Zeek notices. Baselined findings are excluded. SMC001, an informational semantic-caching opportunity, is not treated as a security or monitoring alert.
+
+Examples are in `tests/fixtures/agent_behavior_cache_findings.json`.
+
 ## MITRE ATLAS and ATT&CK
 
-148 AI security detections are mapped to specific techniques in MITRE ATLAS 2026.12 and MITRE ATT&CK Enterprise 20.2. See the [searchable mapping table](mappings/README.md) or the [JSON catalog](mappings/mitre-mappings.json).
+166 AI security detections are mapped to specific techniques in MITRE ATLAS 2026.12 and MITRE ATT&CK Enterprise 20.2. See the [searchable mapping table](mappings/README.md) or the [JSON catalog](mappings/mitre-mappings.json).
 
 AI detection rules carry `atlas.aml.t…` tags alongside their `attack.t…` tags. For example, `atlas.aml.t0051.001` identifies indirect LLM prompt injection.
 

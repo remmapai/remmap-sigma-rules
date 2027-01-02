@@ -1,0 +1,58 @@
+title: Agent Contacts Destination Outside Learned Behavior
+id: eb905405-c46a-43f8-a0e6-af7c137c3520
+status: test
+description: Detects RemMap BHV002 findings. A recorded tool call contacts a destination
+  that this tool did not contact in the agent's reviewed reference sessions. Verify
+  the destination and the input that led to the call. Include authorized destinations
+  only by relearning from reviewed traces. Also matches the corresponding RemMap Zeek
+  notice RemMap::Agent_BHV002_BehaviorUnexpectedDestination.
+references:
+- https://remmap.com/tools#rule-bhv002
+- https://github.com/remmapai/remmap/blob/main/docs/BEHAVIOR-BASELINE.md
+author: RemMap
+date: '2027-01-02'
+tags:
+- attack.exfiltration
+- attack.t1567
+- atlas.aml.t0086
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    rule_id: BHV002
+  s1_2:
+    help_uri|startswith: https://remmap.com/tools#rule-
+  s2_1:
+    rule_id: BHV002
+  s2_2:
+    scanner_vendor: RemMap
+  s3_1:
+    analytic.uid: BHV002
+  s3_2:
+    metadata.product.vendor_name: RemMap
+  s4_1:
+    finding_info.uid: BHV002
+  s4_2:
+    metadata.product.vendor_name: RemMap
+  s5_1:
+    rule.id: BHV002
+  s5_2:
+    event.module:
+    - remmap
+    - remmap.watch
+  s6_1:
+    rule.id: BHV002
+  s6_2:
+    vulnerability.scanner.vendor: RemMap
+  zeek:
+    note: RemMap::Agent_BHV002_BehaviorUnexpectedDestination
+  filter_baselined:
+  - metadata.baselined: true
+  - unmapped.baselined: true
+  condition: ((s1_1 and s1_2) or (s2_1 and s2_2) or (s3_1 and s3_2) or (s4_1 and s4_2)
+    or (s5_1 and s5_2) or (s6_1 and s6_2) or zeek) and not filter_baselined
+falsepositives:
+- A newly authorized task, tool, or destination that is not yet represented in the
+  agent's reviewed behavior baseline.
+level: medium

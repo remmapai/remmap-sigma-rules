@@ -1,0 +1,61 @@
+title: LLM Cache Key Missing Context or Isolation Scope
+id: e4fd751e-acc9-4716-b7eb-6d89dc4aa160
+status: test
+description: Detects RemMap SMC003 findings. An LLM response cache key omits the model,
+  system prompt, tool set, tenant, or user, which can mix incompatible responses or
+  expose one user's response to another. Include the model, system prompt, tool set,
+  tenant, and user or authorization scope in every cache key. Omit tenant and user
+  isolation only for explicitly public content. The forwarded finding retains its
+  individual severity, including medium severity when the missing cache-key scope
+  does not affect tenant or user isolation. Also matches the corresponding RemMap
+  Zeek notice RemMap::Agent_SMC003_CacheMissingIsolation.
+references:
+- https://remmap.com/tools#rule-smc003
+- https://github.com/remmapai/remmap/blob/main/docs/SEMANTIC-CACHE.md
+author: RemMap
+date: '2027-01-02'
+tags:
+- attack.collection
+- attack.t1213
+- atlas.aml.t0085.002
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    rule_id: SMC003
+  s1_2:
+    help_uri|startswith: https://remmap.com/tools#rule-
+  s2_1:
+    rule_id: SMC003
+  s2_2:
+    scanner_vendor: RemMap
+  s3_1:
+    analytic.uid: SMC003
+  s3_2:
+    metadata.product.vendor_name: RemMap
+  s4_1:
+    finding_info.uid: SMC003
+  s4_2:
+    metadata.product.vendor_name: RemMap
+  s5_1:
+    rule.id: SMC003
+  s5_2:
+    event.module:
+    - remmap
+    - remmap.watch
+  s6_1:
+    rule.id: SMC003
+  s6_2:
+    vulnerability.scanner.vendor: RemMap
+  zeek:
+    note: RemMap::Agent_SMC003_CacheMissingIsolation
+  filter_baselined:
+  - metadata.baselined: true
+  - unmapped.baselined: true
+  condition: ((s1_1 and s1_2) or (s2_1 and s2_2) or (s3_1 and s3_2) or (s4_1 and s4_2)
+    or (s5_1 and s5_2) or (s6_1 and s6_2) or zeek) and not filter_baselined
+falsepositives:
+- Findings forwarded before a cache configuration change or before affected cache
+  entries were removed.
+level: high

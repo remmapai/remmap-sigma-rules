@@ -1,0 +1,57 @@
+title: Unreviewed Agent Self-Modification
+id: 302dd584-1a3b-45bc-bc43-c6cd4fd8a718
+status: test
+description: Detects RemMap SLF001 findings. An agent can apply changes to its own
+  prompts, skills, tools, policies, or code without independent review. Save proposed
+  changes separately and require approval from a human or an independent reviewer
+  before applying them. Also matches the corresponding RemMap Zeek notice RemMap::Agent_SLF001_UnreviewedAgentSelfModification.
+references:
+- https://remmap.com/tools#rule-slf001
+- https://github.com/remmapai/remmap/blob/main/docs/SELF-IMPROVEMENT.md
+author: RemMap
+date: '2027-01-02'
+tags:
+- attack.persistence
+- attack.t1195.002
+- atlas.aml.t0081
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    rule_id: SLF001
+  s1_2:
+    help_uri|startswith: https://remmap.com/tools#rule-
+  s2_1:
+    rule_id: SLF001
+  s2_2:
+    scanner_vendor: RemMap
+  s3_1:
+    analytic.uid: SLF001
+  s3_2:
+    metadata.product.vendor_name: RemMap
+  s4_1:
+    finding_info.uid: SLF001
+  s4_2:
+    metadata.product.vendor_name: RemMap
+  s5_1:
+    rule.id: SLF001
+  s5_2:
+    event.module:
+    - remmap
+    - remmap.watch
+  s6_1:
+    rule.id: SLF001
+  s6_2:
+    vulnerability.scanner.vendor: RemMap
+  zeek:
+    note: RemMap::Agent_SLF001_UnreviewedAgentSelfModification
+  filter_baselined:
+  - metadata.baselined: true
+  - unmapped.baselined: true
+  condition: ((s1_1 and s1_2) or (s2_1 and s2_2) or (s3_1 and s3_2) or (s4_1 and s4_2)
+    or (s5_1 and s5_2) or (s6_1 and s6_2) or zeek) and not filter_baselined
+falsepositives:
+- Findings forwarded before a configuration change, or an equivalent safeguard enforced
+  outside the inspected configuration.
+level: high

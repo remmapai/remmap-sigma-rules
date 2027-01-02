@@ -1,0 +1,59 @@
+title: Agent Audit Log or Ledger Without Hash Chaining
+id: 9fa8cccd-dbf6-4800-9202-4a44cedda549
+status: test
+description: Detects RemMap HND004 findings. An agent audit log or ledger does not
+  link records into a hash chain, or permits changes without one. Append records with
+  a sequence number, the previous record hash, and a hash of the current record; keep
+  a trusted final hash separately or authenticate the chain with an HMAC. Also matches
+  the corresponding RemMap Zeek notice RemMap::Agent_HND004_HandoffAuditLogWithoutChain.
+references:
+- https://remmap.com/tools#rule-hnd004
+- https://github.com/remmapai/remmap/blob/main/docs/SIGNED-HANDOFFS.md
+author: RemMap
+date: '2027-01-02'
+tags:
+- attack.defense_evasion
+- attack.t1070
+- atlas.aml.t0138
+- atlas.aml.t0154
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    rule_id: HND004
+  s1_2:
+    help_uri|startswith: https://remmap.com/tools#rule-
+  s2_1:
+    rule_id: HND004
+  s2_2:
+    scanner_vendor: RemMap
+  s3_1:
+    analytic.uid: HND004
+  s3_2:
+    metadata.product.vendor_name: RemMap
+  s4_1:
+    finding_info.uid: HND004
+  s4_2:
+    metadata.product.vendor_name: RemMap
+  s5_1:
+    rule.id: HND004
+  s5_2:
+    event.module:
+    - remmap
+    - remmap.watch
+  s6_1:
+    rule.id: HND004
+  s6_2:
+    vulnerability.scanner.vendor: RemMap
+  zeek:
+    note: RemMap::Agent_HND004_HandoffAuditLogWithoutChain
+  filter_baselined:
+  - metadata.baselined: true
+  - unmapped.baselined: true
+  condition: ((s1_1 and s1_2) or (s2_1 and s2_2) or (s3_1 and s3_2) or (s4_1 and s4_2)
+    or (s5_1 and s5_2) or (s6_1 and s6_2) or zeek) and not filter_baselined
+falsepositives:
+- Findings forwarded before a configuration change, or an equivalent safeguard enforced
+  outside the inspected configuration.
+level: medium

@@ -1,0 +1,56 @@
+title: Tail Latency in Repeated Agent Operations
+id: 95cdee42-8cb4-4e4e-bf0a-eb58586ef414
+status: test
+description: Low-severity optimization event. Detects RemMap TRJ005 findings. Repeated
+  calls to the same tool or model show tail latency substantially higher than their
+  median duration. Investigate queueing, cold starts, input size, and provider variability
+  for the affected operation; consider caching or a timeout appropriate to its latency
+  distribution. Also matches the corresponding RemMap Zeek notice RemMap::Agent_TRJ005_TailLatency.
+references:
+- https://remmap.com/tools#rule-trj005
+- https://github.com/remmapai/remmap/blob/main/docs/TRAJECTORY-ANALYSIS.md
+author: RemMap
+date: '2027-01-02'
+tags:
+- optimization.trajectory
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    rule_id: TRJ005
+  s1_2:
+    help_uri|startswith: https://remmap.com/tools#rule-
+  s2_1:
+    rule_id: TRJ005
+  s2_2:
+    scanner_vendor: RemMap
+  s3_1:
+    analytic.uid: TRJ005
+  s3_2:
+    metadata.product.vendor_name: RemMap
+  s4_1:
+    finding_info.uid: TRJ005
+  s4_2:
+    metadata.product.vendor_name: RemMap
+  s5_1:
+    rule.id: TRJ005
+  s5_2:
+    event.module:
+    - remmap
+    - remmap.watch
+  s6_1:
+    rule.id: TRJ005
+  s6_2:
+    vulnerability.scanner.vendor: RemMap
+  zeek:
+    note: RemMap::Agent_TRJ005_TailLatency
+  filter_baselined:
+  - metadata.baselined: true
+  - unmapped.baselined: true
+  condition: ((s1_1 and s1_2) or (s2_1 and s2_2) or (s3_1 and s3_2) or (s4_1 and s4_2)
+    or (s5_1 and s5_2) or (s6_1 and s6_2) or zeek) and not filter_baselined
+falsepositives:
+- An intentional workflow, or a performance characteristic accepted after reviewing
+  the recorded agent session.
+level: low

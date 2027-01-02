@@ -1,0 +1,57 @@
+title: Unverified or Insecure Agent Handoff Signature
+id: 4fb2ac53-506b-4c0c-ab60-06ce6217aa1d
+status: test
+description: Detects RemMap HND002 findings. An agent handoff accepts unverified signatures,
+  permits an insecure algorithm, or uses a hardcoded signing secret. Require verification
+  with an allowlist of secure algorithms and load signing keys from an environment
+  variable or secret manager. Also matches the corresponding RemMap Zeek notice RemMap::Agent_HND002_HandoffUnverifiedSignature.
+references:
+- https://remmap.com/tools#rule-hnd002
+- https://github.com/remmapai/remmap/blob/main/docs/SIGNED-HANDOFFS.md
+author: RemMap
+date: '2027-01-02'
+tags:
+- attack.defense_evasion
+- attack.t1565.002
+- atlas.aml.t0118.001
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    rule_id: HND002
+  s1_2:
+    help_uri|startswith: https://remmap.com/tools#rule-
+  s2_1:
+    rule_id: HND002
+  s2_2:
+    scanner_vendor: RemMap
+  s3_1:
+    analytic.uid: HND002
+  s3_2:
+    metadata.product.vendor_name: RemMap
+  s4_1:
+    finding_info.uid: HND002
+  s4_2:
+    metadata.product.vendor_name: RemMap
+  s5_1:
+    rule.id: HND002
+  s5_2:
+    event.module:
+    - remmap
+    - remmap.watch
+  s6_1:
+    rule.id: HND002
+  s6_2:
+    vulnerability.scanner.vendor: RemMap
+  zeek:
+    note: RemMap::Agent_HND002_HandoffUnverifiedSignature
+  filter_baselined:
+  - metadata.baselined: true
+  - unmapped.baselined: true
+  condition: ((s1_1 and s1_2) or (s2_1 and s2_2) or (s3_1 and s3_2) or (s4_1 and s4_2)
+    or (s5_1 and s5_2) or (s6_1 and s6_2) or zeek) and not filter_baselined
+falsepositives:
+- Findings forwarded before a configuration change, or an equivalent safeguard enforced
+  outside the inspected configuration.
+level: high

@@ -1,0 +1,56 @@
+title: Unhandled Tool Error Forwarded to a Model
+id: a1811c28-0286-41e8-a22f-d6e4aec81cc2
+status: test
+description: 'Low-severity optimization event. Detects RemMap TRJ004 findings. A tool
+  error was passed to a subsequent model call without a recorded handling, recovery,
+  or fallback step. Handle tool errors before sending them to a model: sanitize the
+  error, provide a bounded recovery instruction, use a fallback, or stop the run.
+  Also matches the corresponding RemMap Zeek notice RemMap::Agent_TRJ004_ForwardedUnhandledToolError.'
+references:
+- https://remmap.com/tools#rule-trj004
+- https://github.com/remmapai/remmap/blob/main/docs/TRAJECTORY-ANALYSIS.md
+author: RemMap
+date: '2027-01-02'
+tags:
+- optimization.trajectory
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    rule_id: TRJ004
+  s1_2:
+    help_uri|startswith: https://remmap.com/tools#rule-
+  s2_1:
+    rule_id: TRJ004
+  s2_2:
+    scanner_vendor: RemMap
+  s3_1:
+    analytic.uid: TRJ004
+  s3_2:
+    metadata.product.vendor_name: RemMap
+  s4_1:
+    finding_info.uid: TRJ004
+  s4_2:
+    metadata.product.vendor_name: RemMap
+  s5_1:
+    rule.id: TRJ004
+  s5_2:
+    event.module:
+    - remmap
+    - remmap.watch
+  s6_1:
+    rule.id: TRJ004
+  s6_2:
+    vulnerability.scanner.vendor: RemMap
+  zeek:
+    note: RemMap::Agent_TRJ004_ForwardedUnhandledToolError
+  filter_baselined:
+  - metadata.baselined: true
+  - unmapped.baselined: true
+  condition: ((s1_1 and s1_2) or (s2_1 and s2_2) or (s3_1 and s3_2) or (s4_1 and s4_2)
+    or (s5_1 and s5_2) or (s6_1 and s6_2) or zeek) and not filter_baselined
+falsepositives:
+- An intentional workflow, or a performance characteristic accepted after reviewing
+  the recorded agent session.
+level: low

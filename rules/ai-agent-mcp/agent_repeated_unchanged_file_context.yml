@@ -1,0 +1,55 @@
+title: Unchanged File Repeatedly Delivered to Context
+id: 2904a217-7792-4b1b-8651-95aba400a3cf
+status: test
+description: Low-severity optimization event. Detects RemMap CTD002 findings. A coding
+  agent received the same complete file content more than once without a recorded
+  context reset. Reuse the content already in context or return a short notice that
+  the file has not changed. Also matches the corresponding RemMap Zeek notice RemMap::Agent_CTD002_RepeatedUnchangedFileContext.
+references:
+- https://remmap.com/tools#rule-ctd002
+- https://github.com/remmapai/remmap/blob/main/docs/CONTEXT-DELIVERY.md
+author: RemMap
+date: '2027-01-02'
+tags:
+- optimization.context-delivery
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    rule_id: CTD002
+  s1_2:
+    help_uri|startswith: https://remmap.com/tools#rule-
+  s2_1:
+    rule_id: CTD002
+  s2_2:
+    scanner_vendor: RemMap
+  s3_1:
+    analytic.uid: CTD002
+  s3_2:
+    metadata.product.vendor_name: RemMap
+  s4_1:
+    finding_info.uid: CTD002
+  s4_2:
+    metadata.product.vendor_name: RemMap
+  s5_1:
+    rule.id: CTD002
+  s5_2:
+    event.module:
+    - remmap
+    - remmap.watch
+  s6_1:
+    rule.id: CTD002
+  s6_2:
+    vulnerability.scanner.vendor: RemMap
+  zeek:
+    note: RemMap::Agent_CTD002_RepeatedUnchangedFileContext
+  filter_baselined:
+  - metadata.baselined: true
+  - unmapped.baselined: true
+  condition: ((s1_1 and s1_2) or (s2_1 and s2_2) or (s3_1 and s3_2) or (s4_1 and s4_2)
+    or (s5_1 and s5_2) or (s6_1 and s6_2) or zeek) and not filter_baselined
+falsepositives:
+- An intentional workflow, or a performance characteristic accepted after reviewing
+  the recorded agent session.
+level: low

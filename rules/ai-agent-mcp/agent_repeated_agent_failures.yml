@@ -1,0 +1,56 @@
+title: Repeated Agent Failures with a Shared Cause
+id: d06d952a-d3d0-45fc-b8be-3b30623270cb
+status: test
+description: Low-severity optimization event. Detects RemMap TRJ003 findings. Recorded
+  tool or model failures repeat the same failure class and normalized root cause,
+  outside retry storms. Address the shared cause, such as request timeouts, provider
+  rate limits, or input and output schemas, before rerunning affected operations.
+  Also matches the corresponding RemMap Zeek notice RemMap::Agent_TRJ003_RepeatedAgentFailures.
+references:
+- https://remmap.com/tools#rule-trj003
+- https://github.com/remmapai/remmap/blob/main/docs/TRAJECTORY-ANALYSIS.md
+author: RemMap
+date: '2027-01-02'
+tags:
+- optimization.trajectory
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    rule_id: TRJ003
+  s1_2:
+    help_uri|startswith: https://remmap.com/tools#rule-
+  s2_1:
+    rule_id: TRJ003
+  s2_2:
+    scanner_vendor: RemMap
+  s3_1:
+    analytic.uid: TRJ003
+  s3_2:
+    metadata.product.vendor_name: RemMap
+  s4_1:
+    finding_info.uid: TRJ003
+  s4_2:
+    metadata.product.vendor_name: RemMap
+  s5_1:
+    rule.id: TRJ003
+  s5_2:
+    event.module:
+    - remmap
+    - remmap.watch
+  s6_1:
+    rule.id: TRJ003
+  s6_2:
+    vulnerability.scanner.vendor: RemMap
+  zeek:
+    note: RemMap::Agent_TRJ003_RepeatedAgentFailures
+  filter_baselined:
+  - metadata.baselined: true
+  - unmapped.baselined: true
+  condition: ((s1_1 and s1_2) or (s2_1 and s2_2) or (s3_1 and s3_2) or (s4_1 and s4_2)
+    or (s5_1 and s5_2) or (s6_1 and s6_2) or zeek) and not filter_baselined
+falsepositives:
+- An intentional workflow, or a performance characteristic accepted after reviewing
+  the recorded agent session.
+level: low

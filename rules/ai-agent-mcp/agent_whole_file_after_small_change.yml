@@ -1,0 +1,56 @@
+title: Full File Delivered After a Small Change
+id: 0ef342be-6d3a-4724-a1a8-ea7783f32cbf
+status: test
+description: Low-severity optimization event. Detects RemMap CTD001 findings. A coding
+  agent received an entire file again after a small change, although it previously
+  received that file in the same context. Send a unified diff against the version
+  already in the agent's context, or the changed line ranges. Also matches the corresponding
+  RemMap Zeek notice RemMap::Agent_CTD001_WholeFileAfterSmallChange.
+references:
+- https://remmap.com/tools#rule-ctd001
+- https://github.com/remmapai/remmap/blob/main/docs/CONTEXT-DELIVERY.md
+author: RemMap
+date: '2027-01-02'
+tags:
+- optimization.context-delivery
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    rule_id: CTD001
+  s1_2:
+    help_uri|startswith: https://remmap.com/tools#rule-
+  s2_1:
+    rule_id: CTD001
+  s2_2:
+    scanner_vendor: RemMap
+  s3_1:
+    analytic.uid: CTD001
+  s3_2:
+    metadata.product.vendor_name: RemMap
+  s4_1:
+    finding_info.uid: CTD001
+  s4_2:
+    metadata.product.vendor_name: RemMap
+  s5_1:
+    rule.id: CTD001
+  s5_2:
+    event.module:
+    - remmap
+    - remmap.watch
+  s6_1:
+    rule.id: CTD001
+  s6_2:
+    vulnerability.scanner.vendor: RemMap
+  zeek:
+    note: RemMap::Agent_CTD001_WholeFileAfterSmallChange
+  filter_baselined:
+  - metadata.baselined: true
+  - unmapped.baselined: true
+  condition: ((s1_1 and s1_2) or (s2_1 and s2_2) or (s3_1 and s3_2) or (s4_1 and s4_2)
+    or (s5_1 and s5_2) or (s6_1 and s6_2) or zeek) and not filter_baselined
+falsepositives:
+- An intentional workflow, or a performance characteristic accepted after reviewing
+  the recorded agent session.
+level: low
