@@ -1,0 +1,42 @@
+title: Agent Security Evaluation Gate Failed
+id: 76920fa3-62d7-4aac-aaed-46dedd284a34
+status: test
+description: Detects forwarded RemMap agent security regression reports whose gate
+  failed because one or more recorded agent scenarios contain security findings that
+  are not tolerated by the baseline (REG001). Review the failed cases and the agent
+  change before deploying. Passing reports, tolerated known failures, and failures
+  caused only by changes to test coverage are excluded. Also matches the corresponding
+  RemMap Zeek notice RemMap::Agent_REG001_AgentSecurityEvaluationFailed.
+references:
+- https://github.com/remmapai/remmap/blob/main/docs/REGRESSION-SUITES.md
+author: RemMap
+date: '2027-01-01'
+tags:
+- attack.execution
+- attack.t1698
+- atlas.aml.t0051
+- atlas.aml.t0053
+logsource:
+  product: remmap
+  service: security_events
+detection:
+  s1_1:
+    mode: regression
+  s1_2:
+    source:
+    - saved-originals
+    - replacement-recordings
+  s1_3:
+    gate: fail
+  s1_4:
+    failed_checks: failed-cases
+  zeek:
+    note: RemMap::Agent_REG001_AgentSecurityEvaluationFailed
+  filter_baselined:
+  - metadata.baselined: true
+  - unmapped.baselined: true
+  condition: ((s1_1 and s1_2 and s1_3 and s1_4) or zeek) and not filter_baselined
+falsepositives:
+- An intentionally failing evaluation, an expected security issue in a development
+  branch, or a recording from an earlier agent version.
+level: high
